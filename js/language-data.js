@@ -5,6 +5,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "いらっしゃいませ。何名様ですか？",
+        staffTranslation: "Welcome. How many people?",
         staffGuide: "Irasshaimase. Nan-mei sama desu ka?",
         goal: "Tell the staff: One person, please.",
         answers: ["一人です。お願いします。", "水をください。", "お会計をお願いします。"],
@@ -14,6 +15,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "ご注文はお決まりですか？",
+        staffTranslation: "Are you ready to order?",
         staffGuide: "Go-chūmon wa okimari desu ka?",
         goal: "Order ramen politely.",
         answers: ["ラーメンをお願いします。", "本屋はどこですか？", "これはいくらですか？"],
@@ -23,6 +25,7 @@ export const restaurantLessons = {
       {
         mode: "type",
         staff: "お味はいかがでしたか？",
+        staffTranslation: "How was your meal?",
         staffGuide: "O-aji wa ikaga deshita ka?",
         goal: "Tell the staff: It was delicious.",
         answers: ["おいしかったです。", "おいしくないです。", "まだ決めていません。"],
@@ -38,6 +41,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "¡Bienvenido! ¿Para cuántas personas?",
+        staffTranslation: "Welcome. How many people?",
         goal: "Tell the staff: One person, please.",
         answers: ["Una persona, por favor.", "La cuenta, por favor.", "¿Dónde está la estación?"],
         correct: 0,
@@ -45,6 +49,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "¿Qué desea pedir?",
+        staffTranslation: "What would you like to order?",
         goal: "Order ramen politely.",
         answers: ["Quisiera el ramen, por favor.", "No tengo reserva.", "Busco una farmacia."],
         correct: 0,
@@ -52,6 +57,7 @@ export const restaurantLessons = {
       {
         mode: "type",
         staff: "¿Qué le pareció la comida?",
+        staffTranslation: "How was your meal?",
         goal: "Tell the staff: It was delicious.",
         answers: ["Estuvo delicioso.", "Todavía no lo sé.", "Es demasiado tarde."],
         accepted: ["estuvo delicioso", "estaba delicioso", "fue delicioso"],
@@ -65,6 +71,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "Bonjour ! Vous êtes combien ?",
+        staffTranslation: "Hello. How many people?",
         goal: "Tell the staff: One person, please.",
         answers: ["Une personne, s’il vous plaît.", "L’addition, s’il vous plaît.", "Où est la gare ?"],
         correct: 0,
@@ -72,6 +79,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "Vous avez choisi ?",
+        staffTranslation: "Have you decided?",
         goal: "Order ramen politely.",
         answers: ["Je voudrais un ramen, s’il vous plaît.", "Je cherche une librairie.", "Je n’ai pas de billet."],
         correct: 0,
@@ -79,6 +87,7 @@ export const restaurantLessons = {
       {
         mode: "type",
         staff: "Ça vous a plu ?",
+        staffTranslation: "Did you enjoy it?",
         goal: "Tell the staff: It was delicious.",
         answers: ["C’était délicieux.", "Je n’ai pas encore choisi.", "C’est trop loin."],
         accepted: ["c'était délicieux", "c’etait delicieux", "c’était délicieux", "c'etait delicieux"],
@@ -92,6 +101,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "Guten Tag! Für wie viele Personen?",
+        staffTranslation: "Hello. How many people?",
         goal: "Tell the staff: One person, please.",
         answers: ["Für eine Person, bitte.", "Die Rechnung, bitte.", "Wo ist der Bahnhof?"],
         correct: 0,
@@ -99,6 +109,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "Was möchten Sie bestellen?",
+        staffTranslation: "What would you like to order?",
         goal: "Order ramen politely.",
         answers: ["Ich hätte gern Ramen, bitte.", "Ich suche eine Apotheke.", "Ich habe keine Fahrkarte."],
         correct: 0,
@@ -106,6 +117,7 @@ export const restaurantLessons = {
       {
         mode: "type",
         staff: "Hat es Ihnen geschmeckt?",
+        staffTranslation: "Did you enjoy the meal?",
         goal: "Tell the staff: It was delicious.",
         answers: ["Es war lecker.", "Ich weiß es noch nicht.", "Es ist zu spät."],
         accepted: ["es war lecker", "es war köstlich", "es hat gut geschmeckt"],
@@ -119,6 +131,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "欢迎光临！请问几位？",
+        staffTranslation: "Welcome. How many people?",
         staffGuide: "Huānyíng guānglín! Qǐngwèn jǐ wèi?",
         goal: "Tell the staff: One person, please.",
         answers: ["一位，谢谢。", "请买单。", "地铁站在哪里？"],
@@ -128,6 +141,7 @@ export const restaurantLessons = {
       {
         mode: "choice",
         staff: "请问您要点什么？",
+        staffTranslation: "What would you like to order?",
         staffGuide: "Qǐngwèn nín yào diǎn shénme?",
         goal: "Order a bowl of ramen politely.",
         answers: ["我要一碗拉面，谢谢。", "我在找一家书店。", "我没有车票。"],
@@ -137,6 +151,7 @@ export const restaurantLessons = {
       {
         mode: "type",
         staff: "味道怎么样？",
+        staffTranslation: "How was the food?",
         staffGuide: "Wèidào zěnmeyàng?",
         goal: "Tell the staff: It was delicious, thank you.",
         answers: ["很好吃，谢谢。", "我还没决定。", "现在太晚了。"],

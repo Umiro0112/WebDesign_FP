@@ -6,54 +6,44 @@ const screenNames = ["welcome", "language", "game"];
 
 const encounters = {
   restaurant: {
-    eyebrow: "Restaurant encounter",
-    title: "Order something you want.",
-    description: "Practice a useful ordering conversation with the restaurant staff.",
+    Japanese: "ご注文はお決まりですか？", Spanish: "¿Qué desea pedir?", French: "Vous avez choisi ?", German: "Was möchten Sie bestellen?", Chinese: "请问您要点什么？",
+    en: "Are you ready to order?",
   },
   market: {
-    eyebrow: "Market encounter",
-    title: "Find an item in the market.",
-    description: "Ask where something is, understand the answer, and continue shopping.",
+    Japanese: "何をお探しですか？", Spanish: "¿Qué está buscando?", French: "Vous cherchez quelque chose ?", German: "Was suchen Sie?", Chinese: "您在找什么？",
+    en: "What are you looking for?",
   },
   bookstore: {
-    eyebrow: "Bookstore encounter",
-    title: "Ask for a recommendation.",
-    description: "Describe what you like and practice asking a bookseller for help.",
+    Japanese: "どんな本をお探しですか？", Spanish: "¿Qué tipo de libro busca?", French: "Quel genre de livre cherchez-vous ?", German: "Was für ein Buch suchen Sie?", Chinese: "您在找什么样的书？",
+    en: "What kind of book are you looking for?",
   },
   pharmacy: {
-    eyebrow: "Pharmacy encounter",
-    title: "Explain what you need.",
-    description: "Practice asking for medicine and understanding basic directions.",
+    Japanese: "今日はどうされましたか？", Spanish: "¿En qué puedo ayudarle?", French: "Comment puis-je vous aider ?", German: "Wie kann ich Ihnen helfen?", Chinese: "请问哪里不舒服？",
+    en: "How can I help you today?",
   },
   cafe: {
-    eyebrow: "Café encounter",
-    title: "Order a drink your way.",
-    description: "Ask about the menu, choose a size, and customize your order.",
+    Japanese: "ご注文をどうぞ。", Spanish: "¿Qué desea tomar?", French: "Qu'est-ce que vous désirez ?", German: "Was darf es sein?", Chinese: "请问您想喝什么？",
+    en: "What would you like?",
   },
   karaoke: {
-    eyebrow: "Karaoke encounter",
-    title: "Book a karaoke room.",
-    description: "Ask about room sizes, prices, and how long you can stay.",
+    Japanese: "何時間ご利用ですか？", Spanish: "¿Cuántas horas desea?", French: "Pour combien d'heures ?", German: "Für wie viele Stunden?", Chinese: "请问您要唱几个小时？",
+    en: "How many hours would you like?",
   },
   "shopping-mall": {
-    eyebrow: "Shopping encounter",
-    title: "Find what you are looking for.",
-    description: "Ask for a store, check a size, and understand the price.",
+    Japanese: "何かお探しですか？", Spanish: "¿Busca algo en particular?", French: "Vous cherchez quelque chose en particulier ?", German: "Suchen Sie etwas Bestimmtes?", Chinese: "您在找什么吗？",
+    en: "Are you looking for something?",
   },
   hotel: {
-    eyebrow: "Hotel encounter",
-    title: "Check in at the hotel.",
-    description: "Give your name, confirm your booking, and ask about the room.",
+    Japanese: "ご予約のお名前をお願いします。", Spanish: "¿A nombre de quién está la reserva?", French: "À quel nom est la réservation ?", German: "Auf welchen Namen ist die Reservierung?", Chinese: "请问预订人姓名？",
+    en: "May I have the name on the reservation?",
   },
   station: {
-    eyebrow: "Station encounter",
-    title: "Catch the right train.",
-    description: "Ask about tickets, platforms, and departure times.",
+    Japanese: "どちらまで行かれますか？", Spanish: "¿Adónde quiere ir?", French: "Vous allez où ?", German: "Wohin möchten Sie fahren?", Chinese: "请问您要去哪里？",
+    en: "Where are you traveling to?",
   },
   passerby: {
-    eyebrow: "Street encounter",
-    title: "Ask a local for directions.",
-    description: "Start a short, practical conversation with someone in the neighborhood.",
+    Japanese: "どうされましたか？", Spanish: "¿Necesita ayuda?", French: "Vous avez besoin d'aide ?", German: "Brauchen Sie Hilfe?", Chinese: "需要帮忙吗？",
+    en: "Do you need some help?",
   },
 };
 
@@ -128,9 +118,10 @@ export function initializeUI(app) {
     const encounter = encounters[name];
     if (!encounter) return;
 
-    app.querySelector("[data-dialogue-eyebrow]").textContent = encounter.eyebrow;
-    app.querySelector("[data-dialogue-title]").textContent = encounter.title;
-    app.querySelector("[data-dialogue-description]").textContent = encounter.description;
+    const primary = app.querySelector("[data-dialogue-primary]");
+    primary.textContent = encounter[selectedLanguage] || encounter.Japanese;
+    primary.lang = { Japanese: "ja", Spanish: "es", French: "fr", German: "de", Chinese: "zh" }[selectedLanguage] || "ja";
+    app.querySelector("[data-dialogue-translation]").textContent = encounter.en;
     openPanel("dialogue");
   }
 

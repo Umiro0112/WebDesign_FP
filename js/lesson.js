@@ -69,13 +69,13 @@ export function initializeLesson(app, { onSaved, onComplete }) {
     if (useChoices) return renderChoices(step);
     return `
       <form class="typing-form" data-typing-form>
-        <label for="typed-answer">Type your answer in ${language}</label>
+        <label class="visually-hidden" for="typed-answer">Your reply in ${language}</label>
         <div class="typing-row">
-          <input id="typed-answer" name="answer" autocomplete="off" lang="${lesson.locale}" placeholder="Type your sentence…" required>
-          <button class="secondary-button" type="submit">Check</button>
+          <input id="typed-answer" name="answer" autocomplete="off" lang="${lesson.locale}" placeholder="…" required>
+          <button class="secondary-button reply-button" type="submit" aria-label="Send reply">→</button>
         </div>
       </form>
-      <button class="help-answer-button" type="button" data-lesson-show-choices>Need help? Show choices</button>`;
+      <button class="help-answer-button" type="button" data-lesson-show-choices aria-label="Show answer choices">•••</button>`;
   }
 
   function render() {
@@ -85,18 +85,14 @@ export function initializeLesson(app, { onSaved, onComplete }) {
     const saved = isSaved(step);
 
     content.innerHTML = `
-      <div class="staff-line">
-        <span class="speaker-label">Staff</span>
-        <p lang="${lesson.locale}">${step.staff}</p>
+      <div class="staff-line conversation-line">
+        <h2 class="dialogue-primary" lang="${lesson.locale}">${step.staff}</h2>
+        <p class="dialogue-translation" lang="en">${step.staffTranslation}</p>
         ${step.staffGuide ? `<small>${step.staffGuide}</small>` : ""}
-      </div>
-      <div class="lesson-goal">
-        <p class="eyebrow">Your goal</p>
-        <h3>${step.goal}</h3>
       </div>
       ${step.mode === "type" ? renderTyping(step) : renderChoices(step)}
       <p class="answer-feedback ${isCorrect ? "is-success" : selectedAnswer !== null ? "is-error" : ""}" data-answer-feedback role="status">
-        ${isCorrect ? "Correct — that sounds natural and polite." : selectedAnswer !== null ? "Not quite. Look at the situation and try again." : "Choose an answer to continue."}
+        ${isCorrect ? '<span aria-hidden="true">✓</span><span class="visually-hidden">Correct</span>' : selectedAnswer !== null ? '<span aria-hidden="true">×</span><span class="visually-hidden">Try again</span>' : ""}
       </p>
       ${
         isCorrect
@@ -130,7 +126,7 @@ export function initializeLesson(app, { onSaved, onComplete }) {
     const feedback = content.querySelector("[data-answer-feedback]");
     input.setAttribute("aria-invalid", "true");
     feedback.className = "answer-feedback is-error";
-    feedback.textContent = "Not quite. Check the wording or use the choices for help.";
+    feedback.innerHTML = '<span aria-hidden="true">×</span><span class="visually-hidden">Try again</span>';
   }
 
   function saveCurrentPhrase() {

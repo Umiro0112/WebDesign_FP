@@ -139,8 +139,10 @@ export function initializeRestaurant(app) {
     return { start() {}, closeOverlay() { return false; } };
   }
 
-  function translated(value) {
-    return value?.[menuLanguage] ?? "";
+  function bilingualLine(value, { id = "", compact = false } = {}) {
+    const primaryTag = compact ? "span" : "h2";
+    const idAttribute = id ? ` id="${id}"` : "";
+    return `<div class="conversation-line${compact ? " is-compact" : ""}"><${primaryTag}${idAttribute} class="dialogue-primary" lang="ja">${value.ja}</${primaryTag}><p class="dialogue-translation" lang="en">${value.en}</p></div>`;
   }
 
   function isActive() {
@@ -261,6 +263,7 @@ export function initializeRestaurant(app) {
     title.textContent = content[0];
     status.textContent = content[1];
     if (["seated", "ordering", "waiting"].includes(stage)) hud.classList.add("is-minimal");
+    if (!overlay.hidden) hud.classList.add("is-hidden");
   }
 
   function setBubble(key) {
@@ -268,9 +271,8 @@ export function initializeRestaurant(app) {
       staffBubble.hidden = true;
       return;
     }
-    staffBubble.textContent = translated(lines[key]);
-    staffBubble.lang = menuLanguage === "ja" ? "ja" : "en";
-    staffBubble.hidden = false;
+    staffBubble.innerHTML = bilingualLine(lines[key], { compact: true });
+    staffBubble.hidden = !overlay.hidden;
   }
 
   function positionServiceElements() {
@@ -313,23 +315,20 @@ export function initializeRestaurant(app) {
   }
 
   function dialoguePaneMarkup() {
-    const isJapanese = menuLanguage === "ja";
     if (stage === "seated") {
-      return `<div class="server-waiting"><div><span>●</span><strong>${isJapanese ? "店員がまもなく伺います" : "The staff will be with you shortly"}</strong></div></div>`;
+      return `<div class="server-waiting" aria-label="Waiting for the staff"><span aria-hidden="true">•••</span></div>`;
     }
     if (stage === "ordering") {
       return `
-        <p class="eyebrow">${isJapanese ? "ご注文" : "Your order"}</p>
-        <h2 id="restaurant-modal-title">${translated(lines.orderQuestion)}</h2>
-        <div class="staff-question">${translated(lines.orderQuestion)}<small>${isJapanese ? lines.orderQuestion.en : lines.orderQuestion.ja}</small></div>
+        ${bilingualLine(lines.orderQuestion)}
         <form class="order-form" data-order-form>
-          <label for="restaurant-order-input">${isJapanese ? "料理または飲み物を入力してください" : "Type a food or drink"}</label>
-          <div class="order-input-row"><input id="restaurant-order-input" name="order" autocomplete="off" placeholder="${isJapanese ? "例：味噌ラーメン" : "e.g. Miso ramen"}" required><button class="primary-button" type="submit">${isJapanese ? "注文" : "Order"}</button></div>
+          <label class="visually-hidden" for="restaurant-order-input">Your reply</label>
+          <div class="order-input-row"><input id="restaurant-order-input" name="order" autocomplete="off" placeholder="…" required><button class="primary-button bilingual-control" type="submit"><span lang="ja">注文する</span><small lang="en">Order</small></button></div>
         </form>
-        <p class="order-feedback" data-order-feedback role="status">${isJapanese ? "日本語または英語で入力できます。" : "Japanese and English names both work."}</p>`;
+        <div class="order-feedback" data-order-feedback role="status"></div>`;
     }
     if (stage === "waiting") {
-      return `<div class="server-waiting"><div><span>✓</span><strong>${translated(lines.accepted)}</strong><p>${isJapanese ? "ただいまご用意しております。" : "Your order is being prepared."}</p></div></div>`;
+      return `<div class="server-response"><span class="response-mark" aria-hidden="true">✓</span>${bilingualLine(lines.accepted)}</div>`;
     }
     return "";
   }
@@ -348,19 +347,19 @@ export function initializeRestaurant(app) {
   }
 
   function renderPaymentPanel() {
-    const isJapanese = menuLanguage === "ja";
     modalContent.innerHTML = `
       <div class="payment-dialog">
-        <p class="eyebrow">${isJapanese ? "お会計" : "Checkout"}</p>
-        <h2 id="restaurant-modal-title">${translated(lines.payment)}</h2>
-        <div class="payment-options">${paymentMethods.map((method) => `<button class="payment-option" type="button" data-payment-method="${method.id}" ${paymentProcessing ? "disabled" : ""}><span class="payment-icon">${method.icon}</span><span>${isJapanese ? method.ja : method.en}</span></button>`).join("")}</div>
-        <p class="order-feedback" role="status">${paymentProcessing ? (isJapanese ? "お支払いを処理しています…" : "Processing payment…") : ""}</p>
+        ${bilingualLine(lines.payment, { id: "restaurant-modal-title" })}
+        <div class="payment-options">${paymentMethods.map((method) => `<button class="payment-option" type="button" data-payment-method="${method.id}" ${paymentProcessing ? "disabled" : ""}><span class="payment-icon">${method.icon}</span><span class="choice-primary" lang="ja">${method.ja}</span><small class="choice-translation" lang="en">${method.en}</small></button>`).join("")}</div>
+        <div class="payment-pending" role="status" aria-label="${paymentProcessing ? "Processing payment" : ""}">${paymentProcessing ? "•••" : ""}</div>
       </div>`;
   }
 
   function openOverlay(mode) {
     overlayMode = mode;
     overlay.hidden = false;
+    staffBubble.hidden = true;
+    hud.classList.add("is-hidden");
     pressedDirections.clear();
     if (mode === "service") renderServicePanel();
     if (mode === "payment") renderPaymentPanel();
@@ -370,6 +369,10 @@ export function initializeRestaurant(app) {
     if (overlay.hidden) return false;
     overlay.hidden = true;
     overlayMode = null;
+    renderHud();
+    if (stage === "ordering") setBubble("orderQuestion");
+    if (stage === "payment") setBubble("payment");
+    if (stage === "complete") setBubble("goodbye");
     return true;
   }
 
@@ -506,7 +509,7 @@ export function initializeRestaurant(app) {
       paymentProcessing = false;
       setBubble("goodbye");
       renderHud();
-      modalContent.innerHTML = `<div class="payment-dialog"><p class="eyebrow">${menuLanguage === "ja" ? "お支払い完了" : "Payment complete"}</p><h2 id="restaurant-modal-title">${translated(lines.goodbye)}</h2><div class="payment-result"><strong>✓ ${menuLanguage === "ja" ? method.ja : method.en}</strong>${menuLanguage === "ja" ? "お支払いが完了しました。" : "Your payment was successful."}</div></div>`;
+      modalContent.innerHTML = `<div class="payment-dialog payment-complete">${bilingualLine(lines.goodbye, { id: "restaurant-modal-title" })}<div class="payment-result" aria-label="Paid with ${method.en}"><strong aria-hidden="true">✓</strong></div></div>`;
     }, 1_250);
   }
 
@@ -565,7 +568,7 @@ export function initializeRestaurant(app) {
     if (item) confirmOrder(item);
     else {
       feedback.className = "order-feedback is-error";
-      feedback.textContent = translated(lines.unavailable);
+      feedback.innerHTML = bilingualLine(lines.unavailable, { compact: true });
       modalContent.querySelector("input")?.select();
     }
   });
