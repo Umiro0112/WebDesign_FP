@@ -1,5 +1,6 @@
 import { initializeGame } from "./game.js";
-import { initializeLesson, readSavedPhrases } from "./lesson.js";
+import { readSavedPhrases } from "./lesson.js";
+import { initializeRestaurant } from "./restaurant.js";
 
 const screenNames = ["welcome", "language", "game"];
 
@@ -108,24 +109,19 @@ export function initializeUI(app) {
     const isMap = name === "map";
     app.querySelector("[data-scene-controls]").innerHTML = isMap
       ? "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move"
-      : "Restaurant lesson";
+      : "<kbd>E</kbd> interact · <kbd>R</kbd> switch menu language";
     app.querySelector("[data-scene-instructions]").textContent = isMap
       ? "Walk up to a person or a door to interact."
-      : "Complete each exchange and keep the phrases you need.";
+      : "Order, eat, and pay at your own pace.";
   }
 
-  const lesson = initializeLesson(app, {
-    onSaved: renderBag,
-    onComplete: (shouldExit = false) => {
-      if (shouldExit) showScene("map");
-    },
-  });
+  const restaurant = initializeRestaurant(app);
 
   function openEncounter(name) {
     if (name === "restaurant") {
       closePanel();
       showScene("restaurant");
-      lesson.start(selectedLanguage);
+      restaurant.start();
       return;
     }
 
@@ -220,7 +216,10 @@ export function initializeUI(app) {
       "go-home": () => showScreen("welcome"),
       "close-panel": closePanel,
       "game-interact": game.interact,
-      "exit-interior": () => showScene("map"),
+      "exit-interior": () => {
+        restaurant.closeOverlay();
+        showScene("map");
+      },
     };
 
     actions[actionButton.dataset.action]?.();
@@ -229,6 +228,7 @@ export function initializeUI(app) {
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     if (activePanel) closePanel();
+    else if (currentScene === "restaurant" && restaurant.closeOverlay()) return;
     else if (currentScene !== "map") showScene("map");
   });
 

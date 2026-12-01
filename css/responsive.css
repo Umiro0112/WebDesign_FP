@@ -17,9 +17,14 @@
   .mobile-controls button { border: 1px solid var(--ink); border-radius: .55rem; background: rgb(255 253 247 / 88%); font-weight: 900; }
   .mobile-controls button:nth-child(1) { grid-column: 2; }.mobile-controls button:nth-child(2) { grid-column: 1; grid-row: 2; }.mobile-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }.mobile-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
   .dialogue-panel { grid-template-columns: auto 1fr; }.dialogue-panel .secondary-button { grid-column: 1 / -1; }
-  .interior-world { display: block; overflow-y: auto; }
-  .restaurant-room { position: absolute; inset: 0; border: 0; opacity: .32; }
-  .lesson-card { position: relative; width: calc(100% - 1.25rem); max-height: calc(100% - 5.2rem); margin: 4.5rem auto .7rem; }
+  .restaurant-counter { width: 60%; }
+  .restaurant-hud { top: auto; right: .7rem; bottom: .7rem; left: .7rem; width: auto; padding: 1rem; }
+  .restaurant-hud h2 { font-size: 1.6rem; }.restaurant-status { margin: .4rem 0 .7rem; font-size: .8rem; }
+  .service-table { right: 7%; bottom: 34%; width: 12rem; height: 8.5rem; }.seated-player { right: 34%; bottom: 29%; }
+  .restaurant-staff.is-at-table, .restaurant-staff.is-serving, .restaurant-staff.is-paying { top: 45%; left: 42%; }
+  .staff-bubble { top: 34%; left: 24%; max-width: 68vw; }
+  .menu-grid { grid-template-columns: 1fr; }.restaurant-modal { padding: 1rem; }.restaurant-modal-header { gap: 1rem; }.menu-language-hint { margin-right: 2rem; }
+  .payment-options { grid-template-columns: 1fr; }.payment-option { min-height: 4.5rem; grid-template-columns: auto 1fr; gap: .7rem; justify-content: start; }
   .exit-scene-button { top: .75rem; left: .75rem; }
 }
 
@@ -35,14 +40,23 @@
   .game-header { padding: .65rem; }
   .map-status { top: .65rem; left: .65rem; }
   .dialogue-panel { bottom: .6rem; grid-template-columns: 1fr; gap: .9rem; width: calc(100% - 1.2rem); padding: 1.1rem; }.speaker-avatar { display: none; }.dialogue-panel .secondary-button { grid-column: auto; }.dialogue-copy { padding-right: 1.5rem; }
-  .lesson-card { padding: 1rem; border-radius: 1rem; }.lesson-header h2 { font-size: 1.65rem; }.staff-line p { font-size: 1.2rem; }.typing-row { grid-template-columns: 1fr; }.lesson-actions { align-items: stretch; flex-direction: column; }.lesson-actions > button { width: 100%; }.answer-option { padding: .72rem .8rem; }
+  .restaurant-counter { left: 3%; width: 72%; }.restaurant-stool { transform: scale(.8); }.stool-one { left: 9%; }.stool-two { left: 28%; }.stool-three { left: 47%; }
+  .restaurant-hud .eyebrow { display: none; }.restaurant-control-hint { padding: .55rem .7rem; }.restaurant-order-summary { display: none; }
+  .service-table { right: 4%; bottom: 32%; width: 9.5rem; height: 7rem; }.seated-player { right: 34%; bottom: 27%; }
+  .restaurant-staff { transform: scale(.82); }.restaurant-staff.is-at-table, .restaurant-staff.is-serving, .restaurant-staff.is-paying { top: 43%; left: 33%; transform: scale(.82); }.restaurant-staff.is-placing { transform: translate(1rem, .8rem) rotate(7deg) scale(.82); }
+  .staff-bubble { top: 32%; left: 12%; max-width: 77vw; padding: .65rem .75rem; font-size: .72rem; }
+  .order-input-row { grid-template-columns: 1fr; }.order-dialog-actions { flex-direction: column; }.order-dialog-actions button { width: 100%; }
+  .restaurant-modal-header { display: block; }.restaurant-modal-header h2 { font-size: 1.8rem; }.menu-language-hint { margin: .5rem 2.5rem 0 0; }.menu-item { font-size: .74rem; }
 }
 
 @media (orientation: landscape) and (max-height: 34rem) {
   .welcome-screen { grid-template-columns: .9fr 1.1fr; padding-block: 1.25rem; }
   .welcome-screen h1 { font-size: clamp(2.8rem, 8vw, 5rem); }.welcome-screen .lede { margin: 1rem 0; font-size: .9rem; }.neighborhood-preview { min-height: calc(100vh - 2.5rem); }
   .language-screen { align-content: center; padding-block: 1rem; }.language-heading { margin-bottom: 1rem; }.text-button { margin-bottom: .75rem; }.language-heading > p:last-child { display: none; }.language-grid { grid-template-columns: repeat(5, 1fr); }.language-card { min-height: 7rem; }
-  .lesson-card { max-height: calc(100% - 1rem); margin: .5rem 1rem .5rem auto; width: min(58%, 34rem); padding: .85rem; }.exit-scene-button { top: .6rem; left: .6rem; }.lesson-header { padding-bottom: .6rem; }.lesson-content { gap: .65rem; padding-top: .65rem; }.staff-line { padding: .55rem .7rem; }.staff-line p { font-size: 1.05rem; }.answer-grid { gap: .35rem; }.answer-option { padding: .48rem .65rem; font-size: .8rem; }.answer-feedback { min-height: 0; }.lesson-goal h3 { font-size: .9rem; }
+  .restaurant-hud { top: .5rem; right: .5rem; bottom: auto; left: auto; width: min(22rem, 46vw); padding: .7rem; }.restaurant-hud h2 { font-size: 1.35rem; }.restaurant-status { margin: .25rem 0 .45rem; font-size: .7rem; }.restaurant-control-hint { min-height: 2rem; padding: .35rem .5rem; }
+  .restaurant-counter { top: 10%; height: 22%; }.restaurant-stool { top: 37%; transform: scale(.7); }.service-table { right: 8%; bottom: 7%; width: 10rem; height: 6.5rem; }.seated-player { right: 30%; bottom: 2%; }.staff-bubble { top: 39%; }
+  .restaurant-modal { max-height: calc(100vh - 1rem); padding: .8rem; }.menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1rem; padding-top: .7rem; }.menu-item { padding: .25rem 0; font-size: .68rem; }
+  .exit-scene-button { top: .6rem; left: .6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

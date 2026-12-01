@@ -102,17 +102,34 @@
             <div class="restaurant-room" aria-hidden="true">
               <div class="restaurant-counter"><span>RAMEN</span></div>
               <div class="restaurant-stool stool-one"></div><div class="restaurant-stool stool-two"></div><div class="restaurant-stool stool-three"></div>
-              <div class="restaurant-table table-one"></div><div class="restaurant-table table-two"></div>
-              <div class="restaurant-staff"><span></span></div>
+              <div class="restaurant-table table-one"></div>
+              <div class="restaurant-table service-table">
+                <span class="table-number">TABLE 02</span>
+                <div class="meal-display" data-meal-display hidden></div>
+              </div>
+              <div class="seated-player"><span></span><small>You</small></div>
+              <div class="restaurant-staff" data-restaurant-staff><span></span><small>Staff</small></div>
+              <div class="staff-tray" data-staff-tray hidden></div>
+              <div class="staff-bubble" data-staff-bubble hidden></div>
             </div>
             <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
-            <section class="lesson-card" aria-live="polite">
-              <header class="lesson-header">
-                <div><p class="eyebrow">Restaurant practice</p><h2 id="restaurant-title">Order a meal</h2></div>
-                <p class="lesson-progress"><span data-lesson-step>1</span> / <span data-lesson-total>3</span></p>
-              </header>
-              <div class="lesson-content" data-lesson-content></div>
+            <section class="restaurant-hud" aria-live="polite">
+              <p class="eyebrow">Restaurant experience</p>
+              <h2 id="restaurant-title" data-restaurant-title>A table for one</h2>
+              <p class="restaurant-status" data-restaurant-status>You are seated. Take a look at the menu when you are ready.</p>
+              <div class="restaurant-order-summary" data-order-summary hidden></div>
+              <div class="eating-progress" data-eating-progress hidden>
+                <div class="progress-ring" data-progress-ring><span data-progress-value>0%</span></div>
+                <p>Keep holding <kbd>E</kbd> to eat</p>
+              </div>
+              <button class="restaurant-control-hint" type="button" data-restaurant-control-hint><kbd>E</kbd><span>View menu</span></button>
             </section>
+            <div class="restaurant-overlay" data-restaurant-overlay hidden>
+              <section class="restaurant-modal" role="dialog" aria-modal="true" aria-labelledby="restaurant-modal-title">
+                <button class="close-button restaurant-modal-close" type="button" data-restaurant-close aria-label="Close">×</button>
+                <div data-restaurant-modal-content></div>
+              </section>
+            </div>
           </section>
         </div>
 
