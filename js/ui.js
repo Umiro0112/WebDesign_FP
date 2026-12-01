@@ -19,6 +19,36 @@ const encounters = {
     title: "Ask for a recommendation.",
     description: "Describe what you like and practice asking a bookseller for help.",
   },
+  pharmacy: {
+    eyebrow: "Pharmacy encounter",
+    title: "Explain what you need.",
+    description: "Practice asking for medicine and understanding basic directions.",
+  },
+  cafe: {
+    eyebrow: "Café encounter",
+    title: "Order a drink your way.",
+    description: "Ask about the menu, choose a size, and customize your order.",
+  },
+  karaoke: {
+    eyebrow: "Karaoke encounter",
+    title: "Book a karaoke room.",
+    description: "Ask about room sizes, prices, and how long you can stay.",
+  },
+  "shopping-mall": {
+    eyebrow: "Shopping encounter",
+    title: "Find what you are looking for.",
+    description: "Ask for a store, check a size, and understand the price.",
+  },
+  hotel: {
+    eyebrow: "Hotel encounter",
+    title: "Check in at the hotel.",
+    description: "Give your name, confirm your booking, and ask about the room.",
+  },
+  station: {
+    eyebrow: "Station encounter",
+    title: "Catch the right train.",
+    description: "Ask about tickets, platforms, and departure times.",
+  },
   passerby: {
     eyebrow: "Street encounter",
     title: "Ask a local for directions.",

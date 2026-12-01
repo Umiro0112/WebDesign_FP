@@ -1,16 +1,8 @@
 const MOVE_KEYS = {
-  ArrowUp: "up",
-  w: "up",
-  W: "up",
-  ArrowDown: "down",
-  s: "down",
-  S: "down",
-  ArrowLeft: "left",
-  a: "left",
-  A: "left",
-  ArrowRight: "right",
-  d: "right",
-  D: "right",
+  ArrowUp: "up", w: "up", W: "up",
+  ArrowDown: "down", s: "down", S: "down",
+  ArrowLeft: "left", a: "left", A: "left",
+  ArrowRight: "right", d: "right", D: "right",
 };
 
 const VECTORS = {
@@ -24,65 +16,123 @@ const INTERACTION_LABELS = {
   restaurant: "Enter the restaurant",
   market: "Enter the market",
   bookstore: "Enter the bookstore",
+  pharmacy: "Enter the pharmacy",
+  cafe: "Enter the café",
+  karaoke: "Enter karaoke",
+  "shopping-mall": "Enter the shopping mall",
+  hotel: "Enter the hotel",
+  station: "Enter the station",
   passerby: "Talk to the passerby",
 };
 
+const START_POSITION = { x: 1680, y: 900 };
+const MOVE_SPEED = 285;
+const CAMERA_EASING = 9;
+
+function clamp(value, minimum, maximum) {
+  return Math.min(Math.max(value, minimum), maximum);
+}
+
 export function initializeGame(app, { onEncounter, isPaused }) {
-  const world = app.querySelector(".game-world");
+  const viewport = app.querySelector(".game-world");
+  const mapWorld = app.querySelector("[data-map-world]");
   const player = app.querySelector(".player");
   const playerBody = player?.querySelector("span");
   const prompt = app.querySelector(".interaction-prompt");
   const promptLabel = app.querySelector("[data-interaction-label]");
   const status = app.querySelector("[data-map-status]");
-  const obstacles = [...app.querySelectorAll("[data-obstacle]")];
-  const encounters = [...app.querySelectorAll("[data-encounter]")];
+  const obstacles = [...(mapWorld?.querySelectorAll("[data-obstacle]") ?? [])];
+  const encounters = [...(mapWorld?.querySelectorAll("[data-encounter]") ?? [])];
   const pressedDirections = new Set();
-  let position = { x: 52, y: 54 };
+  let position = { ...START_POSITION };
   let nearbyEncounter = null;
-  let animationFrame = null;
-  let previousTime = 0;
+  let previousTime = performance.now();
+  let worldScale = 1;
+  let camera = { x: 0, y: 0 };
 
-  if (!world || !player || !playerBody || !prompt || !status) {
-    return { interact() {}, reset() {} };
+  if (!viewport || !mapWorld || !player || !playerBody || !prompt || !status) {
+    return { interact() {}, reset() {}, updateNearbyEncounter() {} };
+  }
+
+  function getWorldScale() {
+    if (viewport.clientWidth < 600) return 0.6;
+    if (viewport.clientWidth < 900) return 0.72;
+    return 0.85;
+  }
+
+  function updateWorldScale() {
+    worldScale = getWorldScale();
+    mapWorld.style.setProperty("--world-scale", worldScale);
   }
 
   function renderPosition() {
-    player.style.setProperty("--player-x", `${position.x}%`);
-    player.style.setProperty("--player-y", `${position.y}%`);
+    player.style.setProperty("--player-x", `${position.x}px`);
+    player.style.setProperty("--player-y", `${position.y}px`);
   }
 
-  function getPlayerCenter(nextPosition = position) {
-    const worldRect = world.getBoundingClientRect();
+  function getElementBounds(element) {
     return {
-      x: worldRect.left + (nextPosition.x / 100) * worldRect.width,
-      y: worldRect.top + (nextPosition.y / 100) * worldRect.height,
-      worldRect,
+      left: element.offsetLeft,
+      top: element.offsetTop,
+      right: element.offsetLeft + element.offsetWidth,
+      bottom: element.offsetTop + element.offsetHeight,
     };
   }
 
   function isBlocked(nextPosition) {
-    const { x, y, worldRect } = getPlayerCenter(nextPosition);
-    const halfWidth = playerBody.offsetWidth / 2 + 3;
-    const halfHeight = playerBody.offsetHeight / 2 + 3;
+    const halfWidth = player.offsetWidth / 2 + 6;
+    const halfHeight = player.offsetHeight / 2 + 6;
+    const mapWidth = mapWorld.offsetWidth;
+    const mapHeight = mapWorld.offsetHeight;
 
     if (
-      x - halfWidth < worldRect.left ||
-      x + halfWidth > worldRect.right ||
-      y - halfHeight < worldRect.top ||
-      y + halfHeight > worldRect.bottom
+      nextPosition.x - halfWidth < 0 ||
+      nextPosition.x + halfWidth > mapWidth ||
+      nextPosition.y - halfHeight < 0 ||
+      nextPosition.y + halfHeight > mapHeight
     ) {
       return true;
     }
 
     return obstacles.some((obstacle) => {
-      const rect = obstacle.getBoundingClientRect();
+      const rect = getElementBounds(obstacle);
       return (
-        x + halfWidth > rect.left &&
-        x - halfWidth < rect.right &&
-        y + halfHeight > rect.top &&
-        y - halfHeight < rect.bottom
+        nextPosition.x + halfWidth > rect.left &&
+        nextPosition.x - halfWidth < rect.right &&
+        nextPosition.y + halfHeight > rect.top &&
+        nextPosition.y - halfHeight < rect.bottom
       );
     });
+  }
+
+  function distanceTo(rect, point) {
+    const nearestX = Math.max(rect.left, Math.min(point.x, rect.right));
+    const nearestY = Math.max(rect.top, Math.min(point.y, rect.bottom));
+    return Math.hypot(point.x - nearestX, point.y - nearestY);
+  }
+
+  function updateNearbyEncounter() {
+    let closest = null;
+    let closestDistance = Infinity;
+
+    encounters.forEach((encounter) => {
+      const distance = distanceTo(getElementBounds(encounter), position);
+      if (distance < closestDistance) {
+        closest = encounter;
+        closestDistance = distance;
+      }
+    });
+
+    nearbyEncounter = closestDistance <= 58 ? closest : null;
+    prompt.hidden = !nearbyEncounter;
+
+    if (nearbyEncounter) {
+      const label = INTERACTION_LABELS[nearbyEncounter.dataset.encounter] ?? "Interact";
+      promptLabel.textContent = label;
+      status.textContent = `${label} — press E`;
+    } else {
+      status.textContent = "Explore the neighborhood";
+    }
   }
 
   function moveBy(deltaX, deltaY) {
@@ -105,51 +155,33 @@ export function initializeGame(app, { onEncounter, isPaused }) {
 
     renderPosition();
     updateNearbyEncounter();
-
-    if (!moved && (deltaX || deltaY)) {
-      status.textContent = "That path is blocked";
-    }
+    if (!moved && !nearbyEncounter && (deltaX || deltaY)) status.textContent = "That path is blocked";
   }
 
-  function distanceTo(rect, point) {
-    const nearestX = Math.max(rect.left, Math.min(point.x, rect.right));
-    const nearestY = Math.max(rect.top, Math.min(point.y, rect.bottom));
-    return Math.hypot(point.x - nearestX, point.y - nearestY);
+  function getCameraTarget() {
+    const viewportWidth = viewport.clientWidth;
+    const viewportHeight = viewport.clientHeight;
+    const scaledMapWidth = mapWorld.offsetWidth * worldScale;
+    const scaledMapHeight = mapWorld.offsetHeight * worldScale;
+    const minimumX = Math.min(0, viewportWidth - scaledMapWidth);
+    const minimumY = Math.min(0, viewportHeight - scaledMapHeight);
+
+    return {
+      x: clamp(viewportWidth / 2 - position.x * worldScale, minimumX, 0),
+      y: clamp(viewportHeight / 2 - position.y * worldScale, minimumY, 0),
+    };
   }
 
-  function updateNearbyEncounter() {
-    const center = getPlayerCenter();
-    const threshold = Math.max(38, Math.min(center.worldRect.width, center.worldRect.height) * 0.065);
-    let closest = null;
-    let closestDistance = Infinity;
-
-    encounters.forEach((encounter) => {
-      const distance = distanceTo(encounter.getBoundingClientRect(), center);
-      if (distance < closestDistance) {
-        closest = encounter;
-        closestDistance = distance;
-      }
-    });
-
-    nearbyEncounter = closestDistance <= threshold ? closest : null;
-    prompt.hidden = !nearbyEncounter;
-
-    if (nearbyEncounter) {
-      const label = INTERACTION_LABELS[nearbyEncounter.dataset.encounter];
-      promptLabel.textContent = label;
-      status.textContent = `${label} — press E`;
-    } else {
-      status.textContent = "Explore the neighborhood";
-    }
+  function renderCamera() {
+    mapWorld.style.setProperty("--camera-x", `${camera.x}px`);
+    mapWorld.style.setProperty("--camera-y", `${camera.y}px`);
   }
 
   function interact() {
-    if (nearbyEncounter && !isPaused()) {
-      onEncounter(nearbyEncounter.dataset.encounter);
-    }
+    if (nearbyEncounter && !isPaused()) onEncounter(nearbyEncounter.dataset.encounter);
   }
 
-  function movementLoop(time) {
+  function animationLoop(time) {
     const elapsed = Math.min((time - previousTime) / 1000 || 0, 0.04);
     previousTime = time;
 
@@ -162,24 +194,23 @@ export function initializeGame(app, { onEncounter, isPaused }) {
         { x: 0, y: 0 },
       );
       const length = Math.hypot(vector.x, vector.y) || 1;
-      const speed = 21;
-      moveBy((vector.x / length) * speed * elapsed, (vector.y / length) * speed * elapsed);
+      moveBy((vector.x / length) * MOVE_SPEED * elapsed, (vector.y / length) * MOVE_SPEED * elapsed);
     }
 
-    animationFrame = pressedDirections.size ? requestAnimationFrame(movementLoop) : null;
+    const target = getCameraTarget();
+    const cameraProgress = 1 - Math.exp(-CAMERA_EASING * elapsed);
+    camera.x += (target.x - camera.x) * cameraProgress;
+    camera.y += (target.y - camera.y) * cameraProgress;
+    renderCamera();
+    requestAnimationFrame(animationLoop);
   }
 
   function beginMoving(direction, moveImmediately = false) {
     if (!VECTORS[direction] || isPaused()) return;
-    const wasIdle = pressedDirections.size === 0;
     if (moveImmediately && !pressedDirections.has(direction)) {
-      moveBy(VECTORS[direction].x * 1.1, VECTORS[direction].y * 1.1);
+      moveBy(VECTORS[direction].x * 12, VECTORS[direction].y * 12);
     }
     pressedDirections.add(direction);
-    if (wasIdle && !animationFrame) {
-      previousTime = performance.now();
-      animationFrame = requestAnimationFrame(movementLoop);
-    }
   }
 
   function stopMoving(direction) {
@@ -211,7 +242,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     const direction = button.dataset.direction;
     button.addEventListener("pointerdown", (event) => {
       event.preventDefault();
-      moveBy(VECTORS[direction].x * 1.8, VECTORS[direction].y * 1.8);
+      moveBy(VECTORS[direction].x * 20, VECTORS[direction].y * 20);
       beginMoving(direction);
       button.setPointerCapture?.(event.pointerId);
     });
@@ -219,26 +250,30 @@ export function initializeGame(app, { onEncounter, isPaused }) {
       button.addEventListener(eventName, () => stopMoving(direction));
     });
     button.addEventListener("click", (event) => {
-      if (event.detail === 0) moveBy(VECTORS[direction].x * 1.8, VECTORS[direction].y * 1.8);
+      if (event.detail === 0) moveBy(VECTORS[direction].x * 20, VECTORS[direction].y * 20);
     });
   });
 
   window.addEventListener("blur", () => pressedDirections.clear());
   window.addEventListener("resize", () => {
-    if (isBlocked(position)) {
-      reset();
-    } else {
-      updateNearbyEncounter();
-    }
+    updateWorldScale();
+    updateNearbyEncounter();
   });
 
   function reset() {
-    position = { x: 52, y: 54 };
+    position = { ...START_POSITION };
     pressedDirections.clear();
+    updateWorldScale();
     renderPosition();
-    requestAnimationFrame(updateNearbyEncounter);
+    requestAnimationFrame(() => {
+      camera = getCameraTarget();
+      renderCamera();
+      updateNearbyEncounter();
+    });
   }
 
+  updateWorldScale();
   renderPosition();
+  requestAnimationFrame(animationLoop);
   return { interact, reset, updateNearbyEncounter };
 }
