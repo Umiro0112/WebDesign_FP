@@ -109,10 +109,10 @@ export function initializeUI(app) {
     const isMap = name === "map";
     app.querySelector("[data-scene-controls]").innerHTML = isMap
       ? "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move"
-      : "<kbd>E</kbd> interact · <kbd>R</kbd> switch menu language";
+      : "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact · <kbd>R</kbd> switch menu language";
     app.querySelector("[data-scene-instructions]").textContent = isMap
       ? "Walk up to a person or a door to interact."
-      : "Order, eat, and pay at your own pace.";
+      : "Choose a table, order, eat, then pay by the exit.";
   }
 
   const restaurant = initializeRestaurant(app);

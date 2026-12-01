@@ -99,31 +99,33 @@
           </div>
 
           <section class="interior-world" data-scene="restaurant" aria-labelledby="restaurant-title" hidden>
-            <div class="restaurant-room" aria-hidden="true">
+            <div class="restaurant-room">
               <div class="restaurant-counter"><span>RAMEN</span></div>
               <div class="restaurant-stool stool-one"></div><div class="restaurant-stool stool-two"></div><div class="restaurant-stool stool-three"></div>
-              <div class="restaurant-table table-one"></div>
-              <div class="restaurant-table service-table">
-                <span class="table-number">TABLE 02</span>
-                <div class="meal-display" data-meal-display hidden></div>
-              </div>
-              <div class="seated-player"><span></span><small>You</small></div>
+              <div class="restaurant-table dining-table table-one" data-restaurant-table="1"><span class="table-number">TABLE 01</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
+              <div class="restaurant-table dining-table table-two" data-restaurant-table="2"><span class="table-number">TABLE 02</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
+              <div class="restaurant-table dining-table table-three" data-restaurant-table="3"><span class="table-number">TABLE 03</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
+              <div class="restaurant-table dining-table table-four" data-restaurant-table="4"><span class="table-number">TABLE 04</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
+              <div class="meal-display" data-meal-display hidden><div class="food-plate"><span></span></div><button class="food-action" type="button" data-food-action><kbd>E</kbd></button></div>
+              <div class="restaurant-player" data-restaurant-player><span></span><small>You</small></div>
               <div class="restaurant-staff" data-restaurant-staff><span></span><small>Staff</small></div>
               <div class="staff-tray" data-staff-tray hidden></div>
               <div class="staff-bubble" data-staff-bubble hidden></div>
+              <div class="restaurant-cashier" data-restaurant-cashier><span>CHECKOUT</span><button class="cashier-action" type="button" data-cashier-action hidden><kbd>E</kbd><span>Pay</span></button></div>
+              <div class="restaurant-entrance"><span>EXIT</span></div>
             </div>
             <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <section class="restaurant-hud" aria-live="polite">
-              <p class="eyebrow">Restaurant experience</p>
-              <h2 id="restaurant-title" data-restaurant-title>A table for one</h2>
-              <p class="restaurant-status" data-restaurant-status>You are seated. Take a look at the menu when you are ready.</p>
+              <h2 id="restaurant-title" data-restaurant-title>Find a table</h2>
+              <p class="restaurant-status" data-restaurant-status>Walk close to any open table.</p>
               <div class="restaurant-order-summary" data-order-summary hidden></div>
-              <div class="eating-progress" data-eating-progress hidden>
-                <div class="progress-ring" data-progress-ring><span data-progress-value>0%</span></div>
-                <p>Keep holding <kbd>E</kbd> to eat</p>
-              </div>
-              <button class="restaurant-control-hint" type="button" data-restaurant-control-hint><kbd>E</kbd><span>View menu</span></button>
             </section>
+            <div class="restaurant-mobile-controls" aria-label="Restaurant movement controls">
+              <button type="button" data-restaurant-direction="up" aria-label="Move up">↑</button>
+              <button type="button" data-restaurant-direction="left" aria-label="Move left">←</button>
+              <button type="button" data-restaurant-direction="down" aria-label="Move down">↓</button>
+              <button type="button" data-restaurant-direction="right" aria-label="Move right">→</button>
+            </div>
             <div class="restaurant-overlay" data-restaurant-overlay hidden>
               <section class="restaurant-modal" role="dialog" aria-modal="true" aria-labelledby="restaurant-modal-title">
                 <button class="close-button restaurant-modal-close" type="button" data-restaurant-close aria-label="Close">×</button>

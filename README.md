@@ -6,7 +6,7 @@ The project will let learners explore a shared neighborhood, choose the situatio
 
 ## Current status
 
-Phase 5 is in progress: the project now has a camera-following 2,500 × 1,800 neighborhood with nine reachable buildings, narrower connected roads, desktop and mobile controls, and a wider exploratory field of view. The restaurant includes a complete Japanese/English visit: a 28-item bilingual menu, typed ordering with fuzzy item matching, timed staff service, order-specific food and drink models, hold-to-eat interaction, and three payment choices. The scene keeps its current stage when menus or dialogs are closed.
+Phase 5 is in progress: the project now has a camera-following 2,500 × 1,800 neighborhood with nine reachable buildings, narrower connected roads, desktop and mobile controls, and a wider exploratory field of view. The restaurant is also fully walkable: players enter at the bottom doorway, choose one of four tables, browse a 28-item bilingual menu while ordering, watch the staff deliver a meal, hold E to eat, and walk to the checkout beside the exit. Typed orders still support fuzzy Japanese and English item matching, and closing a menu or dialog does not reset the visit.
 
 ## Run locally
 
