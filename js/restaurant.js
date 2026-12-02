@@ -150,7 +150,7 @@ export function initializeRestaurant(app) {
   }
 
   function canMove() {
-    return isActive() && overlay.hidden && (stage === "exploring" || stage === "checkout-walk");
+    return isActive() && overlay.hidden && !app.dataset.inventoryOpen && (stage === "exploring" || stage === "checkout-walk");
   }
 
   function elementBounds(element) {
@@ -584,7 +584,7 @@ export function initializeRestaurant(app) {
   ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => foodAction.addEventListener(eventName, stopEating));
 
   document.addEventListener("keydown", (event) => {
-    if (!isActive() || event.target.matches("input, textarea, select")) return;
+    if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return;
     if ((event.key === "r" || event.key === "R") && overlayMode === "service") {
       event.preventDefault();
       toggleLanguage();

@@ -133,6 +133,43 @@
               </section>
             </div>
           </section>
+
+          <section class="interior-world market-world" data-scene="market" aria-label="Convenience store" hidden>
+            <div class="market-room" data-market-room>
+              <div class="market-stripe" aria-hidden="true"></div>
+              <button class="market-fixture fixture-drinks" type="button" data-market-fixture="drinks"><span>DRINKS</span></button>
+              <button class="market-fixture fixture-frozen" type="button" data-market-fixture="frozen"><span>FROZEN · DAILY</span></button>
+              <button class="market-fixture fixture-snacks" type="button" data-market-fixture="snacks"><span>SNACKS</span></button>
+              <button class="market-fixture fixture-fresh" type="button" data-market-fixture="fresh"><span>FRESH FOOD</span></button>
+              <button class="market-fixture fixture-instant" type="button" data-market-fixture="instant"><span>QUICK MEALS</span></button>
+              <div class="market-decoration market-microwave"><span>HOT</span></div>
+              <div class="market-decoration market-magazines"><span>MAGAZINES</span></div>
+              <div class="market-counter" data-market-counter><span>CHECKOUT</span><button class="market-counter-action" type="button" data-market-counter-action hidden><kbd>E</kbd><span>店員と話す</span></button></div>
+              <div class="market-staff" data-market-staff><span></span><small>Staff</small></div>
+              <div class="market-player" data-market-player><span></span><small>You</small></div>
+              <div class="market-entrance"><span>EXIT</span></div>
+              <button class="market-nearby-action" type="button" data-market-nearby-action hidden><kbd>E</kbd><span>商品を見る</span></button>
+            </div>
+            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
+            <div class="market-toast" data-market-toast role="status" hidden></div>
+            <div class="market-mobile-controls" aria-label="Market movement controls">
+              <button type="button" data-market-direction="up" aria-label="Move up">↑</button>
+              <button type="button" data-market-direction="left" aria-label="Move left">←</button>
+              <button type="button" data-market-direction="down" aria-label="Move down">↓</button>
+              <button type="button" data-market-direction="right" aria-label="Move right">→</button>
+            </div>
+            <div class="market-overlay" data-market-overlay hidden>
+              <section class="market-modal" role="dialog" aria-modal="true" aria-label="Market interaction">
+                <button class="close-button market-modal-close" type="button" data-market-close aria-label="Close">×</button>
+                <div data-market-modal-content></div>
+              </section>
+            </div>
+          </section>
+
+          <nav class="item-hotbar" data-item-hotbar aria-label="Item hotbar">
+            <div class="quick-slots" data-quick-slots aria-label="Quick items"></div>
+            <button class="inventory-button" type="button" data-inventory-open aria-label="Open backpack"><span aria-hidden="true">🎒</span><small>Tab</small><b data-inventory-count>0/10</b></button>
+          </nav>
         </div>
 
         <footer class="game-footer">
@@ -140,6 +177,15 @@
           <p data-scene-instructions>Walk up to a person or a door to interact.</p>
         </footer>
       </section>
+
+      <div class="inventory-overlay" data-inventory-overlay hidden>
+        <section class="inventory-modal" role="dialog" aria-modal="true" aria-labelledby="inventory-title">
+          <button class="close-button inventory-close" type="button" data-inventory-close aria-label="Close backpack">×</button>
+          <header><p class="eyebrow">Items</p><h2 id="inventory-title">Backpack</h2><p><span data-inventory-total>0</span>/10</p></header>
+          <div class="inventory-grid" data-inventory-grid></div>
+          <div class="inventory-detail" data-inventory-detail hidden></div>
+        </section>
+      </div>
 
       <div class="backdrop" data-action="close-panel" hidden></div>
 

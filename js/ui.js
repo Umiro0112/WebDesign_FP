@@ -1,5 +1,7 @@
 import { initializeGame } from "./game.js";
+import { initializeInventory } from "./inventory.js";
 import { readSavedPhrases } from "./lesson.js";
+import { initializeMarket } from "./market.js";
 import { initializeRestaurant } from "./restaurant.js";
 
 const screenNames = ["welcome", "language", "game"];
@@ -96,22 +98,31 @@ export function initializeUI(app) {
       scene.hidden = scene.dataset.scene !== name;
     });
 
-    const isMap = name === "map";
-    app.querySelector("[data-scene-controls]").innerHTML = isMap
-      ? "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move"
-      : "<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact · <kbd>R</kbd> switch menu language";
-    app.querySelector("[data-scene-instructions]").textContent = isMap
-      ? "Walk up to a person or a door to interact."
-      : "Choose a table, order, eat, then pay by the exit.";
+    const copy = name === "map"
+      ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move", "Walk up to a person or a door to interact."]
+      : name === "market"
+        ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> view · <kbd>B</kbd> take", "Browse shelves, check out, then open your backpack with Tab."]
+        : ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact · <kbd>R</kbd> switch menu language", "Choose a table, order, eat, then pay by the exit."];
+    app.querySelector("[data-scene-controls]").innerHTML = copy[0];
+    app.querySelector("[data-scene-instructions]").textContent = copy[1];
   }
 
   const restaurant = initializeRestaurant(app);
+  let market;
+  const inventory = initializeInventory(app, { onBeforeOpen: () => { market?.closeOverlay(); restaurant.closeOverlay(); closePanel(); } });
+  market = initializeMarket(app, { inventory, getLanguage: () => selectedLanguage });
 
   function openEncounter(name) {
     if (name === "restaurant") {
       closePanel();
       showScene("restaurant");
       restaurant.start();
+      return;
+    }
+    if (name === "market") {
+      closePanel();
+      showScene("market");
+      market.start();
       return;
     }
 
@@ -127,7 +138,7 @@ export function initializeUI(app) {
 
   const game = initializeGame(app, {
     onEncounter: openEncounter,
-    isPaused: () => activePanel !== null || currentScene !== "map" || !app.querySelector('[data-screen="game"]').classList.contains("is-active"),
+    isPaused: () => inventory.isOpen() || activePanel !== null || currentScene !== "map" || !app.querySelector('[data-screen="game"]').classList.contains("is-active"),
   });
 
   function showScreen(name) {
@@ -209,6 +220,7 @@ export function initializeUI(app) {
       "game-interact": game.interact,
       "exit-interior": () => {
         restaurant.closeOverlay();
+        market.closeOverlay();
         showScene("map");
       },
     };
@@ -218,8 +230,10 @@ export function initializeUI(app) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (inventory.isOpen()) return;
     if (activePanel) closePanel();
     else if (currentScene === "restaurant" && restaurant.closeOverlay()) return;
+    else if (currentScene === "market" && market.closeOverlay()) return;
     else if (currentScene !== "map") showScene("map");
   });
 
