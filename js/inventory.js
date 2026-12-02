@@ -1,4 +1,4 @@
-import { productById } from "./market-data.js";
+import { productById } from "./catalog.js";
 
 const STORAGE_KEY = "neighborhood-item-inventory";
 const CAPACITY = 10;
@@ -44,7 +44,7 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
       return;
     }
     const product = productById(stack.productId);
-    const usable = product.type === "food" || product.type === "drink";
+    const usable = product.type === "food" || product.type === "drink" || product.type === "medicine";
     detail.hidden = false;
     detail.innerHTML = `<div class="inventory-confirm"><span class="item-icon" aria-hidden="true">${product.icon}</span><div><h3 lang="ja">${usable ? "この商品を使いますか？" : "この商品は使用できません。"}</h3><p>${usable ? "Use this item?" : "This item cannot be used."}</p><strong>${product.ja}</strong><small>${product.en} · ${stack.quantity}</small></div><div class="inventory-actions">${usable ? '<button class="primary-button" type="button" data-inventory-use>使う <small>Use</small></button>' : ""}<button class="secondary-button" type="button" data-inventory-cancel>キャンセル <small>Cancel</small></button><button class="text-button" type="button" data-inventory-discard>捨てる / Discard</button></div></div>`;
   }

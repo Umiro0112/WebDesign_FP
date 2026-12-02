@@ -3,6 +3,7 @@ import { initializeInventory } from "./inventory.js";
 import { readSavedPhrases } from "./lesson.js";
 import { initializeMarket } from "./market.js";
 import { initializeRestaurant } from "./restaurant.js";
+import { initializeVenue } from "./venue.js";
 
 const screenNames = ["welcome", "language", "game"];
 
@@ -102,15 +103,19 @@ export function initializeUI(app) {
       ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move", "Walk up to a person or a door to interact."]
       : name === "market"
         ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> view · <kbd>B</kbd> take", "Browse shelves, check out, then open your backpack with Tab."]
-        : ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact · <kbd>R</kbd> switch menu language", "Choose a table, order, eat, then pay by the exit."];
+        : name === "venue"
+          ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact", "Explore displays, speak with staff, and complete the visit at the counter."]
+          : ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact · <kbd>R</kbd> switch menu language", "Choose a table, order, eat, then pay by the exit."];
     app.querySelector("[data-scene-controls]").innerHTML = copy[0];
     app.querySelector("[data-scene-instructions]").textContent = copy[1];
   }
 
   const restaurant = initializeRestaurant(app);
   let market;
-  const inventory = initializeInventory(app, { onBeforeOpen: () => { market?.closeOverlay(); restaurant.closeOverlay(); closePanel(); } });
+  let venue;
+  const inventory = initializeInventory(app, { onBeforeOpen: () => { market?.closeOverlay(); venue?.closeOverlay(); restaurant.closeOverlay(); closePanel(); } });
   market = initializeMarket(app, { inventory, getLanguage: () => selectedLanguage });
+  venue = initializeVenue(app, { inventory });
 
   function openEncounter(name) {
     if (name === "restaurant") {
@@ -123,6 +128,12 @@ export function initializeUI(app) {
       closePanel();
       showScene("market");
       market.start();
+      return;
+    }
+    if (["cafe", "bookstore", "pharmacy"].includes(name)) {
+      closePanel();
+      showScene("venue");
+      venue.start(name);
       return;
     }
 
@@ -221,6 +232,7 @@ export function initializeUI(app) {
       "exit-interior": () => {
         restaurant.closeOverlay();
         market.closeOverlay();
+        venue.closeOverlay();
         showScene("map");
       },
     };
@@ -234,6 +246,7 @@ export function initializeUI(app) {
     if (activePanel) closePanel();
     else if (currentScene === "restaurant" && restaurant.closeOverlay()) return;
     else if (currentScene === "market" && market.closeOverlay()) return;
+    else if (currentScene === "venue" && venue.closeOverlay()) return;
     else if (currentScene !== "map") showScene("map");
   });
 
