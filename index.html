@@ -166,6 +166,33 @@
             </div>
           </section>
 
+          <section class="interior-world karaoke-world" data-scene="karaoke" aria-label="Interactive karaoke interior" hidden>
+            <div class="karaoke-room is-reception" data-karaoke-room>
+              <div class="karaoke-reception" data-karaoke-reception>
+                <div class="karaoke-desk"><span>受付 · RECEPTION</span><button class="karaoke-desk-action" type="button" data-karaoke-desk-action hidden><kbd>E</kbd><span>受付する</span></button></div>
+                <div class="karaoke-staff"><span></span><small>Staff</small></div>
+                <div class="karaoke-lounge"><i></i><i></i><i></i><span>WAITING AREA</span></div>
+                <div class="karaoke-room-door" data-karaoke-door><span>ROOM 3</span><button type="button" data-karaoke-door-action hidden><kbd>E</kbd><span>入室する</span></button></div>
+              </div>
+              <div class="karaoke-private-room" data-karaoke-private hidden>
+                <div class="karaoke-tv" data-karaoke-tv><span data-karaoke-tv-title>曲を選んでください</span><small data-karaoke-tv-subtitle>Choose a song</small><div class="karaoke-song-progress"><i data-karaoke-song-progress></i></div></div>
+                <button class="karaoke-tablet" type="button" data-karaoke-tablet><span>SONG TABLET</span><b data-karaoke-tablet-action hidden><kbd>E</kbd> 曲を選ぶ</b></button>
+                <div class="karaoke-mic" data-karaoke-mic><span>🎤</span><button type="button" data-karaoke-mic-action hidden><kbd>E</kbd><span>長押し</span></button><div class="karaoke-sing-ring"><i data-karaoke-sing-progress></i></div></div>
+                <button class="karaoke-room-exit" type="button" data-karaoke-room-exit><span>退出</span><small>Leave room</small></button>
+              </div>
+              <div class="karaoke-player" data-karaoke-player><span></span><small>You</small></div>
+              <div class="karaoke-entrance"><span>EXIT</span></div>
+            </div>
+            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
+            <div class="karaoke-toast" data-karaoke-toast role="status" hidden></div>
+            <div class="karaoke-mobile-controls" aria-label="Karaoke movement controls">
+              <button type="button" data-karaoke-direction="up" aria-label="Move up">↑</button><button type="button" data-karaoke-direction="left" aria-label="Move left">←</button><button type="button" data-karaoke-direction="down" aria-label="Move down">↓</button><button type="button" data-karaoke-direction="right" aria-label="Move right">→</button>
+            </div>
+            <div class="karaoke-overlay" data-karaoke-overlay hidden>
+              <section class="karaoke-modal" role="dialog" aria-modal="true" aria-label="Karaoke interaction"><button class="close-button karaoke-modal-close" type="button" data-karaoke-close aria-label="Close">×</button><div data-karaoke-modal-content></div></section>
+            </div>
+          </section>
+
           <section class="interior-world venue-world" data-scene="venue" aria-label="Interactive interior" hidden>
             <div class="venue-room" data-venue-room>
               <div class="venue-accent" aria-hidden="true"></div>
