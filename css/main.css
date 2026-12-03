@@ -150,12 +150,15 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .road-h-one { top: 520px; }.road-h-two { top: 1120px; }
 .map-building { position: absolute; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; width: 320px; height: 240px; min-width: 0; min-height: 0; border: 3px solid var(--ink); border-radius: 1rem; padding: 1rem; box-shadow: .8rem .8rem 0 rgb(32 37 31 / 18%); font-weight: 800; cursor: pointer; transition: filter .16s ease, transform .16s ease; }
 .map-building:hover { filter: brightness(1.04); transform: translateY(-3px); }
+.map-building.facade-building { border: 0; border-radius: 0; background-color: transparent; background-position: center bottom; background-repeat: no-repeat; background-size: contain; box-shadow: none; padding: 0; filter: drop-shadow(.65rem .75rem .2rem rgb(32 37 31 / 24%)); }
+.map-building.facade-building:hover { filter: brightness(1.04) drop-shadow(.65rem .9rem .24rem rgb(32 37 31 / 30%)); }
+.map-building.facade-building:focus-visible { outline: 4px solid var(--surface); outline-offset: 5px; filter: drop-shadow(0 0 .4rem var(--accent)); }
 .building-sign { align-self: flex-start; border-radius: 999px; background: var(--surface); padding: .45rem .75rem; color: var(--ink); font-size: .85rem; }
 .building-detail { align-self: flex-start; border-radius: .4rem; background: rgb(255 253 247 / 74%); padding: .3rem .5rem; color: var(--ink); font-size: .65rem; letter-spacing: .02em; }
 .building-door { align-self: center; min-width: 4.5rem; border: 3px solid var(--ink); border-bottom: 0; background: var(--surface); padding: 1.4rem .75rem .3rem; color: var(--ink); font-size: .72rem; }
-.restaurant { top: 130px; left: 150px; background: var(--yellow); }
-.market { top: 110px; left: 1050px; background: var(--accent); color: #fff; }
-.bookstore { top: 140px; left: 1950px; background: var(--sky); }
+.map-building.restaurant { top: 120px; left: 135px; width: 350px; height: 235px; background-image: url("../assets/buildings/restaurant-facade-v2.png"); }
+.map-building.market { top: 145px; left: 1030px; width: 360px; height: 180px; background-image: url("../assets/buildings/convenience-store-facade-v2.png"); }
+.map-building.bookstore { top: 90px; left: 2015px; width: 190px; height: 285px; background-image: url("../assets/buildings/bookstore-facade-v2.png"); }
 .pharmacy { top: 730px; left: 150px; background: #f0b4ae; }
 .cafe { top: 710px; left: 1050px; background: #d59d67; }
 .karaoke { top: 740px; left: 1950px; background: #a99bd4; }
