@@ -91,6 +91,9 @@
   .karaoke-desk { right: 4%; width: 38%; }.karaoke-room-door { left: 5%; width: 30%; }.karaoke-lounge { right: 4%; width: 37%; }.karaoke-staff { right: 16%; transform: scale(.82); }.karaoke-entrance { width: 7rem; height: 3rem; }
   .karaoke-mobile-controls { position: absolute; z-index: 10; right: .65rem; bottom: 4.2rem; display: grid; grid-template-columns: repeat(3, 2.55rem); grid-template-rows: repeat(2, 2.55rem); gap: .2rem; }.karaoke-mobile-controls button { border: 1px solid var(--ink); border-radius: .5rem; background: rgb(255 253 247 / 88%); font-weight: 900; }.karaoke-mobile-controls button:nth-child(1) { grid-column: 2; }.karaoke-mobile-controls button:nth-child(2) { grid-column: 1; grid-row: 2; }.karaoke-mobile-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }.karaoke-mobile-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
   .karaoke-catalog { grid-template-columns: 1fr; }.karaoke-song-screen { min-height: 22rem; border-radius: 1rem 1rem 0 0; }.karaoke-song-detail { min-height: 14rem; border-radius: 0 0 1rem 1rem; }.karaoke-choice-grid { grid-template-columns: repeat(2, 1fr); }.karaoke-booking { grid-template-columns: repeat(2, 1fr); }.karaoke-booking b { grid-column: 1 / -1; }
+  .mall-store { width: 28%; }.mall-store-fashion { left: 3%; }.mall-store-gifts { left: 36%; }.mall-store-lifestyle { right: 3%; }.mall-directory { left: 4%; transform: scale(.82); }.mall-info-desk { right: 4%; width: 25%; }.mall-planter { transform: scale(.75); }.mall-entrance { width: 7rem; height: 3rem; }
+  .mall-mobile-controls { position: absolute; z-index: 10; right: .65rem; bottom: 4.2rem; display: grid; grid-template-columns: repeat(3, 2.55rem); grid-template-rows: repeat(2, 2.55rem); gap: .2rem; }.mall-mobile-controls button { border: 1px solid var(--ink); border-radius: .5rem; background: rgb(255 253 247 / 88%); font-weight: 900; }.mall-mobile-controls button:nth-child(1) { grid-column: 2; }.mall-mobile-controls button:nth-child(2) { grid-column: 1; grid-row: 2; }.mall-mobile-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }.mall-mobile-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .mall-directory-panel { grid-template-columns: 1fr; }.mall-directory-map { min-height: 20rem; }.mall-product-grid { grid-template-columns: 1fr; }.mall-product-grid button { min-height: 10rem; }.mall-option-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 36rem) {
@@ -98,6 +101,7 @@
   .inventory-grid { grid-template-columns: repeat(2, 1fr); }.inventory-slot { min-height: 6.5rem; }.market-modal { padding: .75rem; }.fixture-view header { padding-right: 2.5rem; }.product-detail { padding: 1rem; }.checkout-item { grid-template-columns: 2rem minmax(0, 1fr) auto; }.checkout-item em { grid-column: 2 / -1; }
   .venue-modal { padding: .75rem; }.venue-dialogue { padding: 1.1rem; }.venue-selected-item { grid-template-columns: 2.5rem 1fr; }.venue-selected-item > b { grid-column: 2; }
   .karaoke-modal { padding: .75rem; }.karaoke-dialogue { padding: 1.1rem; }.karaoke-plan-grid { grid-template-columns: 1fr; }.karaoke-tablet { left: 58%; transform: scale(.8) rotate(-3deg); }.karaoke-mic { left: 34%; transform: scale(.8); }
+  .mall-modal { padding: .75rem; }.mall-directory-map { grid-template-columns: 1fr; }.mall-directory-map button { min-height: 5rem; }.mall-product-hero { grid-template-columns: 5rem 1fr; }.mall-product-hero > span { font-size: 4rem; }.mall-selected-product { grid-template-columns: 2.5rem 1fr; }.mall-selected-product > b { grid-column: 2; }
 }
 
 @media (orientation: landscape) and (max-height: 34rem) {
@@ -106,6 +110,7 @@
   .inventory-grid { grid-template-columns: repeat(5, 1fr); }.inventory-slot { min-height: 5rem; }.inventory-detail { margin-top: .6rem; padding-top: .6rem; }
   .venue-mobile-controls { right: 11rem; bottom: .35rem; }.venue-dialogue { min-height: calc(100vh - 3rem); }.venue-recommendations, .venue-choice-grid { grid-template-columns: repeat(3, 1fr); }
   .karaoke-mobile-controls { right: 11rem; bottom: .35rem; }.karaoke-dialogue { min-height: calc(100vh - 3rem); }.karaoke-catalog { grid-template-columns: minmax(0, 1.7fr) minmax(14rem, .55fr); min-height: calc(100vh - 3rem); }.karaoke-song-screen { min-height: calc(100vh - 4.5rem); }.karaoke-song-detail { min-height: 0; }
+  .mall-mobile-controls { right: 11rem; bottom: .35rem; }.mall-directory-panel { grid-template-columns: minmax(15rem, .7fr) minmax(24rem, 1.3fr); min-height: calc(100vh - 3rem); }.mall-directory-map { min-height: calc(100vh - 5rem); }.mall-product-grid { grid-template-columns: repeat(3, 1fr); }.mall-product-grid button { min-height: calc(100vh - 9rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

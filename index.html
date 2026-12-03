@@ -166,6 +166,28 @@
             </div>
           </section>
 
+          <section class="interior-world mall-world" data-scene="mall" aria-label="Interactive shopping mall interior" hidden>
+            <div class="mall-room" data-mall-room>
+              <div class="mall-skylight" aria-hidden="true"></div><div class="mall-planter planter-one" aria-hidden="true"></div><div class="mall-planter planter-two" aria-hidden="true"></div>
+              <button class="mall-store mall-store-fashion" type="button" data-mall-store="fashion"><span>ファッション</span><small>FASHION</small><b data-mall-store-action hidden><kbd>E</kbd> 入る</b></button>
+              <button class="mall-store mall-store-gifts" type="button" data-mall-store="gifts"><span>ギフト</span><small>GIFTS</small><b data-mall-store-action hidden><kbd>E</kbd> 入る</b></button>
+              <button class="mall-store mall-store-lifestyle" type="button" data-mall-store="lifestyle"><span>ライフスタイル</span><small>LIFESTYLE</small><b data-mall-store-action hidden><kbd>E</kbd> 入る</b></button>
+              <button class="mall-directory" type="button" data-mall-directory><span>館内案内</span><small>DIRECTORY</small><b data-mall-directory-action hidden><kbd>E</kbd> 調べる</b></button>
+              <div class="mall-info-desk"><span>INFORMATION</span><i></i></div>
+              <div class="mall-route" data-mall-route hidden><i></i><span data-mall-route-label></span></div>
+              <div class="mall-player" data-mall-player><span></span><small>You</small></div>
+              <div class="mall-entrance"><span>EXIT</span></div>
+            </div>
+            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
+            <div class="mall-toast" data-mall-toast role="status" hidden></div>
+            <div class="mall-mobile-controls" aria-label="Mall movement controls">
+              <button type="button" data-mall-direction="up" aria-label="Move up">↑</button><button type="button" data-mall-direction="left" aria-label="Move left">←</button><button type="button" data-mall-direction="down" aria-label="Move down">↓</button><button type="button" data-mall-direction="right" aria-label="Move right">→</button>
+            </div>
+            <div class="mall-overlay" data-mall-overlay hidden>
+              <section class="mall-modal" role="dialog" aria-modal="true" aria-label="Shopping mall interaction"><button class="close-button mall-modal-close" type="button" data-mall-close aria-label="Close">×</button><div data-mall-modal-content></div></section>
+            </div>
+          </section>
+
           <section class="interior-world karaoke-world" data-scene="karaoke" aria-label="Interactive karaoke interior" hidden>
             <div class="karaoke-room is-reception" data-karaoke-room>
               <div class="karaoke-reception" data-karaoke-reception>
