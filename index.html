@@ -166,6 +166,38 @@
             </div>
           </section>
 
+          <section class="interior-world station-world" data-scene="station" aria-label="Interactive train station interior" hidden>
+            <div class="station-room is-concourse" data-station-room>
+              <div class="station-concourse" data-station-concourse>
+                <div class="station-departures"><span>DEPARTURES</span><div data-station-departure-board><b>山手線</b><small>Yamanote Line · On time</small></div></div>
+                <button class="station-map" type="button" data-station-map><span>路線図</span><small>ROUTE MAP</small><b data-station-map-action hidden><kbd>E</kbd> 調べる</b></button>
+                <div class="station-machine" data-station-machine><span>きっぷ</span><small>TICKETS</small><button type="button" data-station-machine-action hidden><kbd>E</kbd><span>買う</span></button></div>
+                <div class="station-gates" data-station-gates><i></i><i></i><i></i><span data-station-gate-label>改札 · GATES</span><button type="button" data-station-gate-action hidden><kbd>E</kbd><span>通る</span></button></div>
+                <div class="station-staff"><span></span><small>Staff</small></div>
+                <div class="station-route" data-station-route hidden><i></i><span data-station-route-label></span></div>
+              </div>
+              <div class="station-platform" data-station-platform hidden>
+                <div class="platform-sign"><strong data-platform-number>2</strong><span data-platform-line>山手線</span><small data-platform-direction>for Shinjuku</small></div>
+                <div class="platform-track" aria-hidden="true"><i></i><i></i></div>
+                <div class="station-train" data-station-train><div><span></span><span></span><span></span></div><b data-station-train-label>まもなく到着</b></div>
+                <div class="platform-bench" aria-hidden="true"><i></i><i></i></div>
+                <button class="platform-board" type="button" data-platform-board><span data-platform-wait>次の電車：8秒</span><small>Next train</small></button>
+                <button class="station-board-action" type="button" data-station-board-action hidden><kbd>E</kbd><span>確認</span></button>
+                <button class="station-board-train" type="button" data-station-board-train hidden><kbd>E</kbd><span>乗る</span></button>
+              </div>
+              <div class="station-player" data-station-player><span></span><small>You</small></div>
+              <div class="station-entrance"><span>EXIT</span></div>
+            </div>
+            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
+            <div class="station-toast" data-station-toast role="status" hidden></div>
+            <div class="station-mobile-controls" aria-label="Station movement controls">
+              <button type="button" data-station-direction="up" aria-label="Move up">↑</button><button type="button" data-station-direction="left" aria-label="Move left">←</button><button type="button" data-station-direction="down" aria-label="Move down">↓</button><button type="button" data-station-direction="right" aria-label="Move right">→</button>
+            </div>
+            <div class="station-overlay" data-station-overlay hidden>
+              <section class="station-modal" role="dialog" aria-modal="true" aria-label="Station interaction"><button class="close-button station-modal-close" type="button" data-station-close aria-label="Close">×</button><div data-station-modal-content></div></section>
+            </div>
+          </section>
+
           <section class="interior-world hotel-world" data-scene="hotel" aria-label="Interactive hotel interior" hidden>
             <div class="hotel-room is-lobby" data-hotel-room>
               <div class="hotel-lobby" data-hotel-lobby>

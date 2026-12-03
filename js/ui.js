@@ -6,6 +6,7 @@ import { initializeMall } from "./mall.js";
 import { readSavedPhrases } from "./lesson.js";
 import { initializeMarket } from "./market.js";
 import { initializeRestaurant } from "./restaurant.js";
+import { initializeStation } from "./station.js";
 import { initializeVenue } from "./venue.js";
 
 const screenNames = ["welcome", "language", "game"];
@@ -114,6 +115,8 @@ export function initializeUI(app) {
               ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact", "Use the directory, follow the route, enter a store, and speak with staff to complete a purchase."]
               : name === "hotel"
                 ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact / hold to rest", "Check in at the desk, take the elevator, use your room, then return to check out."]
+                : name === "station"
+                  ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact", "Check the route, buy a ticket, pass the gate, and board the correct train."]
           : ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact · <kbd>R</kbd> switch menu language", "Choose a table, order, eat, then pay by the exit."];
     app.querySelector("[data-scene-controls]").innerHTML = copy[0];
     app.querySelector("[data-scene-instructions]").textContent = copy[1];
@@ -125,12 +128,14 @@ export function initializeUI(app) {
   let karaoke;
   let mall;
   let hotel;
-  const inventory = initializeInventory(app, { onBeforeOpen: () => { market?.closeOverlay(); venue?.closeOverlay(); karaoke?.closeOverlay(); mall?.closeOverlay(); hotel?.closeOverlay(); restaurant.closeOverlay(); closePanel(); } });
+  let station;
+  const inventory = initializeInventory(app, { onBeforeOpen: () => { market?.closeOverlay(); venue?.closeOverlay(); karaoke?.closeOverlay(); mall?.closeOverlay(); hotel?.closeOverlay(); station?.closeOverlay(); restaurant.closeOverlay(); closePanel(); } });
   market = initializeMarket(app, { inventory, getLanguage: () => selectedLanguage });
   venue = initializeVenue(app, { inventory });
   karaoke = initializeKaraoke(app, { inventory });
   mall = initializeMall(app, { inventory });
   hotel = initializeHotel(app, { inventory });
+  station = initializeStation(app, { inventory, onExit: () => showScene("map") });
 
   function openEncounter(name) {
     if (name === "restaurant") {
@@ -167,6 +172,12 @@ export function initializeUI(app) {
       closePanel();
       showScene("hotel");
       hotel.start();
+      return;
+    }
+    if (name === "station") {
+      closePanel();
+      showScene("station");
+      station.start();
       return;
     }
 
@@ -269,6 +280,7 @@ export function initializeUI(app) {
         karaoke.closeOverlay();
         mall.closeOverlay();
         hotel.closeOverlay();
+        station.closeOverlay();
         showScene("map");
       },
     };
@@ -286,6 +298,7 @@ export function initializeUI(app) {
     else if (currentScene === "karaoke" && karaoke.closeOverlay()) return;
     else if (currentScene === "mall" && mall.closeOverlay()) return;
     else if (currentScene === "hotel" && hotel.closeOverlay()) return;
+    else if (currentScene === "station" && station.closeOverlay()) return;
     else if (currentScene !== "map") showScene("map");
   });
 

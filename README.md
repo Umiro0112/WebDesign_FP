@@ -6,7 +6,7 @@ The project will let learners explore a shared neighborhood, choose the situatio
 
 ## Current status
 
-Phase 5 is in progress: the project now has a camera-following 2,500 × 1,800 neighborhood with nine reachable buildings, narrower connected roads, desktop and mobile controls, and a wider exploratory field of view. The restaurant is fully walkable and supports bilingual ordering, timed table service, eating, and checkout. The Market is a complete convenience-store experience with illustrated product displays, a cart, checkout, and a persistent backpack. The Café supports ordering, drink customization, preparation, and pickup; the Bookstore supports shelf browsing and staff recommendations; and the Pharmacy supports product browsing and symptom-based recommendations. The Karaoke has a complete check-in and singing flow. The Shopping Mall includes directory-guided shopping across three stores. The Hotel now supports reservation and walk-in check-in, room selection, a gated elevator, room-service calls, delayed towel delivery, temperature controls, hold-to-rest interaction, and itemized check-out.
+Phase 5 now includes complete interactive interiors for all nine reachable buildings. The Restaurant supports ordering, timed table service, eating, and checkout. The Market has illustrated product displays, a cart, checkout, and a persistent backpack. The Café supports drink customization and pickup; the Bookstore supports shelf browsing and recommendations; and the Pharmacy supports symptom-based recommendations. The Karaoke has a complete check-in and singing flow. The Shopping Mall includes directory-guided shopping across three stores. The Hotel supports a full stay and checkout. The Station now supports route lookup, dynamic fares, ticket purchase, gated platform access, live arrival countdown, train boarding, and destination arrival.
 
 ## Run locally
 
@@ -35,6 +35,7 @@ Open `index.html` in a browser, or serve the repository with any local static se
     ├── main.js
     ├── restaurant-menu.js
     ├── restaurant.js
+    ├── station.js
     ├── venue-data.js
     ├── venue.js
     └── ui.js

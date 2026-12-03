@@ -97,6 +97,9 @@
   .hotel-front-desk { right: 4%; width: 43%; }.hotel-elevator { left: 5%; width: 28%; }.hotel-seating { left: 31%; width: 32%; }.hotel-staff { right: 20%; transform: scale(.82); }.hotel-luggage { right: 4%; width: 19%; }.hotel-entrance { width: 7rem; height: 3rem; }
   .hotel-mobile-controls { position: absolute; z-index: 10; right: .65rem; bottom: 4.2rem; display: grid; grid-template-columns: repeat(3, 2.55rem); grid-template-rows: repeat(2, 2.55rem); gap: .2rem; }.hotel-mobile-controls button { border: 1px solid var(--ink); border-radius: .5rem; background: rgb(255 253 247 / 88%); font-weight: 900; }.hotel-mobile-controls button:nth-child(1) { grid-column: 2; }.hotel-mobile-controls button:nth-child(2) { grid-column: 1; grid-row: 2; }.hotel-mobile-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }.hotel-mobile-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
   .hotel-room-grid, .hotel-request-grid { grid-template-columns: 1fr; }.hotel-name-form { grid-template-columns: 1fr; }.hotel-bed { width: 32%; }.hotel-room-door { width: 7rem; height: 10rem; }.hotel-phone { left: 42%; }.hotel-thermostat { right: 5%; }
+  .station-map, .station-machine { width: 18%; }.station-map { left: 4%; }.station-machine { right: 4%; }.station-gates { width: 52%; }.station-departures { width: 40%; }.station-staff { left: 72%; }.station-entrance { width: 7rem; height: 3rem; }
+  .station-mobile-controls { position: absolute; z-index: 10; right: .65rem; bottom: 4.2rem; display: grid; grid-template-columns: repeat(3, 2.55rem); grid-template-rows: repeat(2, 2.55rem); gap: .2rem; }.station-mobile-controls button { border: 1px solid var(--ink); border-radius: .5rem; background: rgb(255 253 247 / 88%); font-weight: 900; }.station-mobile-controls button:nth-child(1) { grid-column: 2; }.station-mobile-controls button:nth-child(2) { grid-column: 1; grid-row: 2; }.station-mobile-controls button:nth-child(3) { grid-column: 2; grid-row: 2; }.station-mobile-controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .station-route-panel { grid-template-columns: 1fr; }.station-destination-grid { grid-template-columns: 1fr; }.station-destination-grid button { min-height: 7rem; }.platform-sign { width: 16rem; }.platform-bench { left: 8%; transform: scale(.8); }.platform-board { right: 4%; width: 12rem; }
 }
 
 @media (max-width: 36rem) {
@@ -106,6 +109,7 @@
   .karaoke-modal { padding: .75rem; }.karaoke-dialogue { padding: 1.1rem; }.karaoke-plan-grid { grid-template-columns: 1fr; }.karaoke-tablet { left: 58%; transform: scale(.8) rotate(-3deg); }.karaoke-mic { left: 34%; transform: scale(.8); }
   .mall-modal { padding: .75rem; }.mall-directory-map { grid-template-columns: 1fr; }.mall-directory-map button { min-height: 5rem; }.mall-product-hero { grid-template-columns: 5rem 1fr; }.mall-product-hero > span { font-size: 4rem; }.mall-selected-product { grid-template-columns: 2.5rem 1fr; }.mall-selected-product > b { grid-column: 2; }
   .hotel-modal { padding: .75rem; }.hotel-dialogue { padding: 1.1rem; }.hotel-choice-grid { grid-template-columns: 1fr; }.hotel-temperature-control { grid-template-columns: 4rem 1fr 4rem; }.hotel-temperature-control strong { font-size: 2.2rem; }.hotel-bed { left: 4%; width: 38%; }.hotel-phone { left: 46%; transform: scale(.85); }.hotel-towels { right: 4%; transform: scale(.8); }
+  .station-modal { padding: .75rem; }.station-dialogue { padding: 1.1rem; }.station-passenger-grid { grid-template-columns: 1fr; }.station-departures { width: 52%; }.station-map, .station-machine { transform: scale(.82); }.station-gates { width: 58%; }.platform-sign { left: 3%; transform: scale(.82); transform-origin: left top; }.platform-board { transform: scale(.82); transform-origin: right bottom; }
 }
 
 @media (orientation: landscape) and (max-height: 34rem) {
@@ -116,6 +120,7 @@
   .karaoke-mobile-controls { right: 11rem; bottom: .35rem; }.karaoke-dialogue { min-height: calc(100vh - 3rem); }.karaoke-catalog { grid-template-columns: minmax(0, 1.7fr) minmax(14rem, .55fr); min-height: calc(100vh - 3rem); }.karaoke-song-screen { min-height: calc(100vh - 4.5rem); }.karaoke-song-detail { min-height: 0; }
   .mall-mobile-controls { right: 11rem; bottom: .35rem; }.mall-directory-panel { grid-template-columns: minmax(15rem, .7fr) minmax(24rem, 1.3fr); min-height: calc(100vh - 3rem); }.mall-directory-map { min-height: calc(100vh - 5rem); }.mall-product-grid { grid-template-columns: repeat(3, 1fr); }.mall-product-grid button { min-height: calc(100vh - 9rem); }
   .hotel-mobile-controls { right: 11rem; bottom: .35rem; }.hotel-dialogue { min-height: calc(100vh - 3rem); }.hotel-room-grid, .hotel-request-grid { grid-template-columns: repeat(3, 1fr); }
+  .station-mobile-controls { right: 11rem; bottom: .35rem; }.station-route-panel { grid-template-columns: minmax(15rem, .7fr) minmax(24rem, 1.3fr); min-height: calc(100vh - 3rem); }.station-destination-grid { grid-template-columns: repeat(3, 1fr); }.station-destination-grid button { min-height: calc(100vh - 8rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
