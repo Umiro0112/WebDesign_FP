@@ -156,9 +156,9 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .building-sign { align-self: flex-start; border-radius: 999px; background: var(--surface); padding: .45rem .75rem; color: var(--ink); font-size: .85rem; }
 .building-detail { align-self: flex-start; border-radius: .4rem; background: rgb(255 253 247 / 74%); padding: .3rem .5rem; color: var(--ink); font-size: .65rem; letter-spacing: .02em; }
 .building-door { align-self: center; min-width: 4.5rem; border: 3px solid var(--ink); border-bottom: 0; background: var(--surface); padding: 1.4rem .75rem .3rem; color: var(--ink); font-size: .72rem; }
-.map-building.restaurant { top: 120px; left: 135px; width: 350px; height: 235px; background-image: url("../assets/buildings/restaurant-facade-v2.png?v=20261203-2"); }
-.map-building.market { top: 145px; left: 1030px; width: 360px; height: 180px; background-image: url("../assets/buildings/convenience-store-facade-v2.png?v=20261203-2"); }
-.map-building.bookstore { top: 90px; left: 2015px; width: 190px; height: 285px; background-image: url("../assets/buildings/bookstore-facade-v2.png?v=20261203-2"); }
+.map-building.restaurant { top: 105px; left: 125px; width: 400px; height: 268px; background-image: url("../assets/buildings/restaurant-facade-v2.png?v=20261203-3"); }
+.map-building.market { top: 130px; left: 1000px; width: 420px; height: 210px; background-image: url("../assets/buildings/convenience-store-facade-v2.png?v=20261203-3"); }
+.map-building.bookstore { top: 65px; left: 2000px; width: 220px; height: 330px; background-image: url("../assets/buildings/bookstore-facade-v2.png?v=20261203-3"); }
 .pharmacy { top: 730px; left: 150px; background: #f0b4ae; }
 .cafe { top: 710px; left: 1050px; background: #d59d67; }
 .karaoke { top: 740px; left: 1950px; background: #a99bd4; }
