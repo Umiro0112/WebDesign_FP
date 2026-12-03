@@ -6,7 +6,7 @@ The project will let learners explore a shared neighborhood, choose the situatio
 
 ## Current status
 
-Phase 5 is in progress: the project now has a camera-following 2,500 × 1,800 neighborhood with nine reachable buildings, narrower connected roads, desktop and mobile controls, and a wider exploratory field of view. The restaurant is fully walkable and supports bilingual ordering, timed table service, eating, and checkout. The Market is a complete convenience-store experience with illustrated product displays, a cart, checkout, and a persistent backpack. The Café supports ordering, drink customization, preparation, and pickup; the Bookstore supports shelf browsing and staff recommendations; and the Pharmacy supports product browsing and symptom-based recommendations. The Karaoke has a complete check-in and singing flow. The Shopping Mall now includes a walkable concourse, interactive directory and route guidance, three distinct stores, product comparison, clothing fitting, gift wrapping, item options, checkout, and shared backpack storage.
+Phase 5 is in progress: the project now has a camera-following 2,500 × 1,800 neighborhood with nine reachable buildings, narrower connected roads, desktop and mobile controls, and a wider exploratory field of view. The restaurant is fully walkable and supports bilingual ordering, timed table service, eating, and checkout. The Market is a complete convenience-store experience with illustrated product displays, a cart, checkout, and a persistent backpack. The Café supports ordering, drink customization, preparation, and pickup; the Bookstore supports shelf browsing and staff recommendations; and the Pharmacy supports product browsing and symptom-based recommendations. The Karaoke has a complete check-in and singing flow. The Shopping Mall includes directory-guided shopping across three stores. The Hotel now supports reservation and walk-in check-in, room selection, a gated elevator, room-service calls, delayed towel delivery, temperature controls, hold-to-rest interaction, and itemized check-out.
 
 ## Run locally
 
@@ -22,6 +22,7 @@ Open `index.html` in a browser, or serve the repository with any local static se
 │   └── responsive.css
 └── js/
     ├── game.js
+    ├── hotel.js
     ├── language-data.js
     ├── lesson.js
     ├── inventory.js

@@ -166,6 +166,36 @@
             </div>
           </section>
 
+          <section class="interior-world hotel-world" data-scene="hotel" aria-label="Interactive hotel interior" hidden>
+            <div class="hotel-room is-lobby" data-hotel-room>
+              <div class="hotel-lobby" data-hotel-lobby>
+                <div class="hotel-front-desk" data-hotel-desk><span>FRONT DESK</span><button type="button" data-hotel-desk-action hidden><kbd>E</kbd><span>話す</span></button></div>
+                <div class="hotel-staff"><span></span><small>Staff</small></div>
+                <div class="hotel-luggage"><span>🧳</span><small>LUGGAGE</small></div>
+                <div class="hotel-seating"><i></i><i></i><span>LOBBY</span></div>
+                <div class="hotel-elevator" data-hotel-elevator><b>5</b><span>ELEVATOR</span><button type="button" data-hotel-elevator-action hidden><kbd>E</kbd><span>乗る</span></button></div>
+              </div>
+              <div class="hotel-guest-room" data-hotel-guest-room hidden>
+                <div class="hotel-window" aria-hidden="true"><i></i><i></i></div>
+                <div class="hotel-bed" data-hotel-bed><span>BED</span><button type="button" data-hotel-bed-action hidden><kbd>E</kbd></button><div class="hotel-rest-progress"><i data-hotel-rest-progress></i></div></div>
+                <div class="hotel-phone" data-hotel-phone><span>☎</span><button type="button" data-hotel-phone-action hidden><kbd>E</kbd><span>電話する</span></button></div>
+                <div class="hotel-thermostat" data-hotel-thermostat><b data-hotel-temperature>22°C</b><button type="button" data-hotel-thermostat-action hidden><kbd>E</kbd><span>調整</span></button></div>
+                <div class="hotel-towels" data-hotel-towels hidden><span>▱ ▱</span><small>Extra towels</small></div>
+                <div class="hotel-room-door" data-hotel-room-door><span>502</span><button type="button" data-hotel-room-door-action hidden><kbd>E</kbd><span>ロビーへ</span></button></div>
+              </div>
+              <div class="hotel-player" data-hotel-player><span></span><small>You</small></div>
+              <div class="hotel-entrance"><span>EXIT</span></div>
+            </div>
+            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
+            <div class="hotel-toast" data-hotel-toast role="status" hidden></div>
+            <div class="hotel-mobile-controls" aria-label="Hotel movement controls">
+              <button type="button" data-hotel-direction="up" aria-label="Move up">↑</button><button type="button" data-hotel-direction="left" aria-label="Move left">←</button><button type="button" data-hotel-direction="down" aria-label="Move down">↓</button><button type="button" data-hotel-direction="right" aria-label="Move right">→</button>
+            </div>
+            <div class="hotel-overlay" data-hotel-overlay hidden>
+              <section class="hotel-modal" role="dialog" aria-modal="true" aria-label="Hotel interaction"><button class="close-button hotel-modal-close" type="button" data-hotel-close aria-label="Close">×</button><div data-hotel-modal-content></div></section>
+            </div>
+          </section>
+
           <section class="interior-world mall-world" data-scene="mall" aria-label="Interactive shopping mall interior" hidden>
             <div class="mall-room" data-mall-room>
               <div class="mall-skylight" aria-hidden="true"></div><div class="mall-planter planter-one" aria-hidden="true"></div><div class="mall-planter planter-two" aria-hidden="true"></div>
