@@ -347,5 +347,54 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .dialogue-panel.is-open { transform: translate(-50%, 0); }
 .dialogue-panel .dialogue-primary { padding-right: 2rem; font-size: clamp(1.7rem, 3vw, 2.7rem); }.dialogue-panel .dialogue-translation { font-size: .82rem; }
 .dialogue-close { position: absolute; top: .65rem; right: .65rem; width: 2rem; height: 2rem; font-size: 1rem; }
+
+/* Japanese immersion mode: the neighborhood shows only Japanese learning content. */
+#app[data-learning-language="Japanese"] [data-screen="game"] .game-footer,
+#app[data-learning-language="Japanese"] [data-screen="game"] .current-language > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .brand-button > span:last-child,
+#app[data-learning-language="Japanese"] [data-screen="game"] .bag-button > span:nth-child(2),
+#app[data-learning-language="Japanese"] [data-screen="game"] .key-lead,
+#app[data-learning-language="Japanese"] [data-screen="game"] .key-to,
+#app[data-learning-language="Japanese"] [data-screen="game"] [lang="en"],
+#app[data-learning-language="Japanese"] [data-screen="game"] .dialogue-translation,
+#app[data-learning-language="Japanese"] [data-screen="game"] .product-english,
+#app[data-learning-language="Japanese"] [data-screen="game"] small,
+#app[data-learning-language="Japanese"] [data-screen="game"] .map-park > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .restaurant-counter > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .table-number,
+#app[data-learning-language="Japanese"] [data-screen="game"] .restaurant-cashier > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .restaurant-entrance > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .market-fixture > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .market-decoration > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .market-counter > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .market-entrance > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .station-entrance > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .station-departures > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-front-desk > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-luggage,
+#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-seating > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-elevator > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-bed > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-key-card > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-entrance > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .mall-info-desk > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .mall-entrance > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .mall-you-are-here,
+#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-lounge > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-room-door > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-tablet > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-score > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-entrance > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .venue-counter > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .venue-pickup > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .venue-entrance > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .fixture-view .eyebrow,
+#app[data-learning-language="Japanese"] [data-screen="game"] .mall-shop header > div > span,
+#app[data-learning-language="Japanese"] [data-screen="game"] .mall-product-hero p,
+#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-song-detail > p,
+#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-song-detail dl {
+  display: none !important;
+}
+#app[data-learning-language="Japanese"] [data-screen="game"] .venue-zone { color: transparent !important; }
 .speaker-avatar { display: grid; width: 5rem; height: 5rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); place-items: center; }.speaker-avatar span { width: 1.8rem; height: 2.5rem; border: 2px solid var(--ink); border-radius: 50% 50% 40% 40%; background: var(--surface); }
 [hidden] { display: none !important; }

@@ -1,15 +1,15 @@
-import { initializeGame } from "./game.js?v=20261207-3";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261207-5";
+import { initializeGame } from "./game.js?v=20261207-11";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261207-11";
 import { initializeInventory } from "./inventory.js";
-import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=20261207-7";
-import { initializeHotel } from "./hotel.js?v=20261207-2";
-import { initializeKaraoke } from "./karaoke.js?v=20261207-2";
-import { initializeMall } from "./mall.js?v=20261207-2";
+import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=20261207-11";
+import { initializeHotel } from "./hotel.js?v=20261207-11";
+import { initializeKaraoke } from "./karaoke.js?v=20261207-11";
+import { initializeMall } from "./mall.js?v=20261207-11";
 import { readSavedPhrases } from "./lesson.js";
-import { initializeMarket } from "./market.js?v=20261207-2";
-import { initializeRestaurant } from "./restaurant.js?v=20261207-9";
-import { initializeStation } from "./station.js?v=20261207-3";
-import { initializeVenue } from "./venue.js?v=20261207-9";
+import { initializeMarket } from "./market.js?v=20261207-11";
+import { initializeRestaurant } from "./restaurant.js?v=20261207-11";
+import { initializeStation } from "./station.js?v=20261207-11";
+import { initializeVenue } from "./venue.js?v=20261207-11";
 
 const screenNames = ["welcome", "language", "game"];
 
@@ -57,10 +57,11 @@ const encounters = {
 };
 
 export function initializeUI(app) {
+  let selectedLanguage = "Japanese";
+  app.dataset.learningLanguage = selectedLanguage;
   initializeInteractionUI(app);
   const backdrop = app.querySelector(".backdrop");
   let activePanel = null;
-  let selectedLanguage = "Japanese";
   let currentScene = "map";
   let practice = null;
 
@@ -269,8 +270,9 @@ export function initializeUI(app) {
 
     if (languageButton) {
       selectedLanguage = languageButton.dataset.language;
+      app.dataset.learningLanguage = selectedLanguage;
       app.querySelectorAll("[data-selected-language]").forEach((label) => {
-        label.textContent = selectedLanguage;
+        label.textContent = { Japanese: "日本語", Spanish: "Español", French: "Français", German: "Deutsch", Chinese: "中文" }[selectedLanguage] || selectedLanguage;
       });
       showScene("map");
       showScreen("game");

@@ -214,7 +214,7 @@ export function initializeRestaurant(app) {
   }
 
   function updateNearbyAction() {
-    tables.forEach((table) => setTableAction(table, "Take a seat", false));
+    tables.forEach((table) => setTableAction(table, "座る", false));
     cashierAction.hidden = true;
     nearestTable = null;
     nearbyCashier = false;
@@ -228,7 +228,7 @@ export function initializeRestaurant(app) {
           nearestTable = table;
         }
       });
-      if (distance <= 62 && nearestTable) setTableAction(nearestTable, "Take a seat", true);
+      if (distance <= 62 && nearestTable) setTableAction(nearestTable, "座る", true);
       else nearestTable = null;
     }
 
@@ -247,14 +247,14 @@ export function initializeRestaurant(app) {
     hud.classList.remove("is-hidden", "is-minimal");
     const tableNumber = selectedTable?.dataset.restaurantTable;
     const content = {
-      exploring: ["Find a table", "Walk close to any open table."],
-      seated: [`Table ${tableNumber}`, "The menu is on the table."],
-      ordering: ["Order at your table", "Browse the menu and type your order."],
-      waiting: ["Order sent", "The staff will bring it to your table."],
+      exploring: ["席を選ぶ", "空いている席に近づいてください。"],
+      seated: [`${tableNumber}番テーブル`, "テーブルにメニューがあります。"],
+      ordering: ["ご注文", "メニューを見て注文を入力してください。"],
+      waiting: ["ご注文を承りました", "店員がお席までお持ちします。"],
       served: ["", ""],
-      "checkout-walk": ["Pay before you leave", "Walk to the checkout counter beside the entrance."],
-      payment: ["Checkout", "Choose a payment method."],
-      complete: ["Thanks for visiting", "Payment complete. You can return to the street."],
+      "checkout-walk": ["お会計", "入口横のレジまでお越しください。"],
+      payment: ["お会計", "お支払い方法を選んでください。"],
+      complete: ["ありがとうございました", "お支払いが完了しました。"],
     }[stage];
     if (stage === "served") {
       hud.classList.add("is-hidden");
@@ -341,7 +341,7 @@ export function initializeRestaurant(app) {
     modalContent.innerHTML = `
       <div class="restaurant-service-layout">
         <section class="restaurant-menu-pane">
-          <header class="restaurant-modal-header"><div><p class="eyebrow">${isJapanese ? "お品書き" : "Ramen & Izakaya"}</p><h2 id="restaurant-modal-title">${isJapanese ? "メニュー" : "Menu"}</h2></div><p class="menu-language-hint"><kbd>R</kbd> ${isJapanese ? "English" : "日本語"}</p></header>
+          <header class="restaurant-modal-header"><div><p class="eyebrow">お品書き</p><h2 id="restaurant-modal-title">メニュー</h2></div></header>
           <div class="menu-grid">${menuItemsMarkup()}</div>
         </section>
         <section class="restaurant-dialogue-pane">${dialoguePaneMarkup()}</section>
@@ -587,11 +587,6 @@ export function initializeRestaurant(app) {
 
   document.addEventListener("keydown", (event) => {
     if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return;
-    if ((event.key === "r" || event.key === "R") && overlayMode === "service") {
-      event.preventDefault();
-      toggleLanguage();
-      return;
-    }
     const direction = MOVE_KEYS[event.key];
     if (direction && canMove()) {
       event.preventDefault();

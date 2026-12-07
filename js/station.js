@@ -52,9 +52,9 @@ export function initializeStation(app, { inventory, onExit }) {
     modalContent.innerHTML = `<section class="station-route-panel">${line("どちらまで行かれますか？", "Where are you traveling to?")}<div class="station-destination-grid">${Object.entries(destinations).map(([id, item]) => `<button type="button" data-station-destination="${id}"><span>${item.platform}</span><strong lang="ja">${item.ja}</strong><small>${item.en}</small><b>¥${item.fare}</b></button>`).join("")}</div></section>`;
   }
   function chooseDestination(id) {
-    destinationId = id; const item = destination(); route.hidden = false; routeLabel.textContent = `${item.ja} · ${item.lineJa} · ${item.platform}番線`; gateLabel.textContent = `${item.platform}番線 · PLATFORM ${item.platform}`; overlay.hidden = true; showToast("次に券売機できっぷをお買いください");
+    destinationId = id; const item = destination(); route.hidden = false; routeLabel.textContent = `${item.ja} · ${item.lineJa} · ${item.platform}番線`; gateLabel.textContent = `${item.platform}番線`; overlay.hidden = true; showToast("次に券売機できっぷをお買いください");
   }
-  function ticketSummary() { const item = destination(); return `<article class="station-ticket-summary"><div><span>目的地 / To</span><strong>${item.ja}</strong><small>${item.en}</small></div><p><span>きっぷ / Ticket</span><b>${ticketType === "round-trip" ? "往復 · Round trip" : "片道 · One way"}</b></p><p><span>人数 / Passengers</span><b>${passengers}</b></p><footer><span>合計 / Total</span><strong>¥${fareTotal().toLocaleString("en-US")}</strong></footer></article>`; }
+  function ticketSummary() { const item = destination(); return `<article class="station-ticket-summary"><div><span>目的地</span><strong>${item.ja}</strong></div><p><span>きっぷ</span><b>${ticketType === "round-trip" ? "往復" : "片道"}</b></p><p><span>人数</span><b>${passengers}名</b></p><footer><span>合計</span><strong>¥${fareTotal().toLocaleString("en-US")}</strong></footer></article>`; }
   function renderMachine() {
     if (!destinationId) { renderRouteMap(); return; }
     let body = "";
@@ -112,7 +112,7 @@ export function initializeStation(app, { inventory, onExit }) {
   document.addEventListener("keyup", (event) => { const direction = MOVE_KEYS[event.key]; if (direction) stopMove(direction); });
   app.querySelectorAll("[data-station-direction]").forEach((button) => { const direction = button.dataset.stationDirection; button.addEventListener("pointerdown", (event) => { event.preventDefault(); beginMove(direction, true); button.setPointerCapture?.(event.pointerId); }); ["pointerup", "pointercancel", "lostpointercapture"].forEach((name) => button.addEventListener(name, () => stopMove(direction))); });
   window.addEventListener("blur", () => pressed.clear()); window.addEventListener("resize", () => { if (!roomSize.width) return; const next = { width: room.clientWidth, height: room.clientHeight }; position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby(); });
-  function start() { if (tripComplete) { destinationId = null; ticketType = "one-way"; passengers = 1; hasTicket = false; tripComplete = false; route.hidden = true; gateLabel.textContent = "改札 · GATES"; } mode = "concourse"; room.className = "station-room is-concourse"; concourse.hidden = false; platform.hidden = true; clearInterval(countdownTimer); clearTimeout(arrivalTimer); closeOverlay(); requestAnimationFrame(placeAtEntrance); }
+  function start() { if (tripComplete) { destinationId = null; ticketType = "one-way"; passengers = 1; hasTicket = false; tripComplete = false; route.hidden = true; gateLabel.textContent = "改札"; } mode = "concourse"; room.className = "station-room is-concourse"; concourse.hidden = false; platform.hidden = true; clearInterval(countdownTimer); clearTimeout(arrivalTimer); closeOverlay(); requestAnimationFrame(placeAtEntrance); }
   requestAnimationFrame(loop);
   return { start, closeOverlay };
 }

@@ -13,16 +13,18 @@ const VECTORS = {
 };
 
 const INTERACTION_LABELS = {
-  restaurant: "Enter the restaurant",
-  market: "Enter the market",
-  bookstore: "Enter the bookstore",
-  pharmacy: "Enter the pharmacy",
-  cafe: "Enter the café",
-  karaoke: "Enter karaoke",
-  "shopping-mall": "Enter the shopping mall",
-  hotel: "Enter the hotel",
-  station: "Enter the station",
-  passerby: "Talk to the passerby",
+  Japanese: { restaurant: "ラーメン店に入る", market: "コンビニに入る", bookstore: "書店に入る", pharmacy: "薬局に入る", cafe: "喫茶店に入る", karaoke: "カラオケに入る", "shopping-mall": "ショッピングモールに入る", hotel: "ホテルに入る", station: "駅に入る", passerby: "話しかける" },
+  Spanish: { restaurant: "Entrar al restaurante", market: "Entrar al mercado", bookstore: "Entrar a la librería", pharmacy: "Entrar a la farmacia", cafe: "Entrar al café", karaoke: "Entrar al karaoke", "shopping-mall": "Entrar al centro comercial", hotel: "Entrar al hotel", station: "Entrar a la estación", passerby: "Hablar" },
+  French: { restaurant: "Entrer dans le restaurant", market: "Entrer dans le magasin", bookstore: "Entrer dans la librairie", pharmacy: "Entrer dans la pharmacie", cafe: "Entrer dans le café", karaoke: "Entrer au karaoké", "shopping-mall": "Entrer dans le centre commercial", hotel: "Entrer dans l’hôtel", station: "Entrer dans la gare", passerby: "Parler" },
+  German: { restaurant: "Restaurant betreten", market: "Markt betreten", bookstore: "Buchhandlung betreten", pharmacy: "Apotheke betreten", cafe: "Café betreten", karaoke: "Karaoke betreten", "shopping-mall": "Einkaufszentrum betreten", hotel: "Hotel betreten", station: "Bahnhof betreten", passerby: "Sprechen" },
+  Chinese: { restaurant: "进入拉面店", market: "进入便利店", bookstore: "进入书店", pharmacy: "进入药店", cafe: "进入咖啡店", karaoke: "进入卡拉OK", "shopping-mall": "进入商场", hotel: "进入酒店", station: "进入车站", passerby: "对话" },
+};
+const MAP_LABELS = {
+  Japanese: { explore: "街を探索する", blocked: "この先には進めません", interact: "調べる" },
+  Spanish: { explore: "Explora el barrio", blocked: "El camino está bloqueado", interact: "Interactuar" },
+  French: { explore: "Explorer le quartier", blocked: "Le passage est bloqué", interact: "Interagir" },
+  German: { explore: "Erkunde das Viertel", blocked: "Der Weg ist versperrt", interact: "Interagieren" },
+  Chinese: { explore: "探索街区", blocked: "此路不通", interact: "互动" },
 };
 
 const START_POSITION = { x: 1680, y: 900 };
@@ -112,6 +114,8 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   }
 
   function updateNearbyEncounter() {
+    const language = app.dataset.learningLanguage || "Japanese";
+    const mapCopy = MAP_LABELS[language] || MAP_LABELS.Japanese;
     let closest = null;
     let closestDistance = Infinity;
 
@@ -127,11 +131,11 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     prompt.hidden = !nearbyEncounter;
 
     if (nearbyEncounter) {
-      const label = INTERACTION_LABELS[nearbyEncounter.dataset.encounter] ?? "Interact";
+      const label = INTERACTION_LABELS[language]?.[nearbyEncounter.dataset.encounter] ?? mapCopy.interact;
       promptLabel.textContent = label;
       status.textContent = label;
     } else {
-      status.textContent = "Explore the neighborhood";
+      status.textContent = mapCopy.explore;
     }
   }
 
@@ -155,7 +159,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
 
     renderPosition();
     updateNearbyEncounter();
-    if (!moved && !nearbyEncounter && (deltaX || deltaY)) status.textContent = "That path is blocked";
+    if (!moved && !nearbyEncounter && (deltaX || deltaY)) status.textContent = (MAP_LABELS[app.dataset.learningLanguage] || MAP_LABELS.Japanese).blocked;
   }
 
   function getCameraTarget() {

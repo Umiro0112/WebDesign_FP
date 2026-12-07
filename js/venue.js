@@ -1,4 +1,4 @@
-import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=20261207-9";
+import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=20261207-11";
 
 const MOVE_SPEED = 235;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
@@ -105,11 +105,11 @@ export function initializeVenue(app, { inventory }) {
   function renderCounter() {
     let body = "";
     if (counterStage === "question" && !selectedProduct) {
-      const recommendations = config.recommendations || productsForVenueZone(venueId, config.zones[0].id).slice(0, 3).map((item) => ({ label: `${item.ja} / ${item.en}`, productId: item.id }));
+      const recommendations = config.recommendations || productsForVenueZone(venueId, config.zones[0].id).slice(0, 3).map((item) => ({ label: item.ja, productId: item.id }));
       body = `${lineMarkup(config.greeting)}<div class="venue-recommendations">${recommendations.map((choice) => `<button type="button" data-venue-recommend="${choice.productId}">${choice.label}</button>`).join("")}</div>`;
-    } else if (counterStage === "question") body = `${lineMarkup(config.confirm)}${productCard()}<div class="checkout-actions"><button class="primary-button" type="button" data-venue-confirm>はい <small>Yes</small></button><button class="secondary-button" type="button" data-venue-review>もう一度見る <small>Review</small></button><button class="text-button" type="button" data-venue-not-yet>まだです / Not Yet</button></div>`;
+    } else if (counterStage === "question") body = `${lineMarkup(config.confirm)}${productCard()}<div class="checkout-actions"><button class="primary-button" type="button" data-venue-confirm>はい</button><button class="secondary-button" type="button" data-venue-review>もう一度見る</button><button class="text-button" type="button" data-venue-not-yet>まだです</button></div>`;
     else if (counterStage === "size") body = `${lineMarkup({ ja: "サイズはいかがなさいますか？", en: "What size would you like?" })}<div class="venue-choice-grid">${["S", "M", "L"].map((value) => `<button type="button" data-venue-size="${value}">${value}</button>`).join("")}</div>`;
-    else if (counterStage === "milk") body = `${lineMarkup({ ja: "ミルクをお選びください。", en: "Which milk would you like?" })}<div class="venue-choice-grid">${["Regular milk", "Oat milk", "Soy milk"].map((value) => `<button type="button" data-venue-milk="${value}">${value}</button>`).join("")}</div>`;
+    else if (counterStage === "milk") body = `${lineMarkup({ ja: "ミルクをお選びください。", en: "" })}<div class="venue-choice-grid">${[["Regular milk", "牛乳"], ["Oat milk", "オーツミルク"], ["Soy milk", "豆乳"]].map(([value, label]) => `<button type="button" data-venue-milk="${value}">${label}</button>`).join("")}</div>`;
     else if (counterStage === "payment") body = paymentMarkup();
     else if (counterStage === "full") body = `${lineMarkup(commonSpeech.full)}<button class="secondary-button" type="button" data-venue-not-yet>閉じる <small>Close</small></button>`;
     else if (counterStage === "complete") body = `${lineMarkup(commonSpeech.thanks)}<div class="market-payment-success">✓</div>`;

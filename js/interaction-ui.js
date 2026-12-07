@@ -25,6 +25,7 @@ export function initializeInteractionUI(app) {
 }
 
 export function initializeInteriorDialogueTriggers(app, { onTalk }) {
+  const labels = { Japanese: "話す", Spanish: "Hablar", French: "Parler", German: "Sprechen", Chinese: "对话" };
   const configs = [
     ["restaurant", ".restaurant-room", "[data-restaurant-player]", "[data-restaurant-staff]", "[data-restaurant-overlay]"],
     ["market", "[data-market-room]", "[data-market-player]", "[data-market-staff]", "[data-market-overlay]"],
@@ -44,7 +45,7 @@ export function initializeInteriorDialogueTriggers(app, { onTalk }) {
     prompt.type = "button";
     prompt.className = "scene-talk-prompt";
     prompt.hidden = true;
-    prompt.innerHTML = '<kbd>Space</kbd><span>talk</span>';
+    prompt.innerHTML = '<kbd>Space</kbd><span></span>';
     room.append(prompt);
     return { name, scene, room, player, staff, overlay, prompt };
   }).filter(Boolean);
@@ -60,6 +61,7 @@ export function initializeInteriorDialogueTriggers(app, { onTalk }) {
   function update(config) {
     const { scene, room, player, staff, overlay, prompt } = config;
     const unavailable = scene.hidden || config.name !== activeSceneName() || talked || !staff.getClientRects().length || (overlay && !overlay.hidden) || app.dataset.practiceOpen === "true" || app.dataset.inventoryOpen === "true";
+    prompt.querySelector(":scope > span:last-child").textContent = labels[app.dataset.learningLanguage] || labels.Japanese;
     if (unavailable) { prompt.hidden = true; return; }
     const roomRect = room.getBoundingClientRect();
     const playerRect = player.getBoundingClientRect();
@@ -92,6 +94,7 @@ export function initializeInteriorDialogueTriggers(app, { onTalk }) {
 }
 
 export function initializeInteriorExits(app, { onExit }) {
+  const labels = { Japanese: "出る", Spanish: "Salir", French: "Sortir", German: "Verlassen", Chinese: "离开" };
   const configs = [
     ["restaurant", ".restaurant-room", "[data-restaurant-player]", ".restaurant-entrance", "[data-restaurant-overlay]"],
     ["market", "[data-market-room]", "[data-market-player]", ".market-entrance", "[data-market-overlay]"],
@@ -111,13 +114,14 @@ export function initializeInteriorExits(app, { onExit }) {
     prompt.type = "button";
     prompt.className = "scene-exit-prompt";
     prompt.hidden = true;
-    prompt.innerHTML = '<kbd>Space</kbd><span>leave</span>';
+    prompt.innerHTML = '<kbd>Space</kbd><span></span>';
     room.append(prompt);
     return { scene, room, player, entrance, overlay, prompt };
   }).filter(Boolean);
 
   function update(config) {
     const { scene, room, player, entrance, overlay, prompt } = config;
+    prompt.querySelector(":scope > span:last-child").textContent = labels[app.dataset.learningLanguage] || labels.Japanese;
     const entranceVisible = getComputedStyle(entrance).display !== "none";
     const unavailable = scene.hidden || !entranceVisible || (overlay && !overlay.hidden) || app.dataset.inventoryOpen === "true";
     if (unavailable) { prompt.hidden = true; return; }

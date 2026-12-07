@@ -130,7 +130,7 @@ export function initializeKaraoke(app, { inventory }) {
     else if (planButton) { plan = planButton.dataset.karaokePlan; stage = "confirm"; renderReceptionDialogue(); }
     else if (event.target.closest("[data-karaoke-confirm]")) { stage = "payment"; renderReceptionDialogue(); }
     else if (paymentButton) pay();
-    else if (event.target.closest("[data-karaoke-done]")) { closeOverlay(); showToast("ROOM 3 に向かってください"); }
+    else if (event.target.closest("[data-karaoke-done]")) { closeOverlay(); showToast("3号室に向かってください"); }
     else if (songButton) { selectedSong = songs.find((song) => song.id === songButton.dataset.karaokeSong); renderSongCatalog(); }
     else if (event.target.closest("[data-karaoke-reserve]")) reserveSong();
     else if (event.target.closest("[data-karaoke-another]")) { overlay.hidden = true; openCatalog(); }

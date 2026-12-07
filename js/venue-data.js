@@ -35,14 +35,14 @@ export const venueConfigs = {
     zones: [{ id: "fiction", label: "FICTION", image: "assets/venues/bookstore-fiction.png" }, { id: "travel", label: "TRAVEL · DESIGN", image: "assets/venues/bookstore-travel.png" }],
     greeting: { ja: "何かお探しですか？", en: "Are you looking for something?" },
     confirm: { ja: "こちらの本でよろしいですか？", en: "Would you like to buy this book?" },
-    recommendations: [{ label: "ミステリー / Mystery", productId: "mystery-novel" }, { label: "旅行 / Travel", productId: "tokyo-guide" }, { label: "デザイン / Design", productId: "japanese-design" }],
+    recommendations: [{ label: "ミステリー", productId: "mystery-novel" }, { label: "旅行", productId: "tokyo-guide" }, { label: "デザイン", productId: "japanese-design" }],
   },
   pharmacy: {
     name: "Pharmacy", theme: "pharmacy", counter: "PHARMACIST",
     zones: [{ id: "medicine", label: "MEDICINE", image: "assets/venues/pharmacy-medicine.png" }, { id: "care", label: "FIRST AID · CARE", image: "assets/venues/pharmacy-care.png" }],
     greeting: { ja: "今日はどうされましたか？", en: "How can I help you today?" },
     confirm: { ja: "こちらのお薬はいかがですか？", en: "Would you like this medicine?" },
-    recommendations: [{ label: "頭痛 / Headache", productId: "pain-relief" }, { label: "かぜ / Cold", productId: "cold-medicine" }, { label: "胃の不調 / Stomach", productId: "stomach-remedy" }],
+    recommendations: [{ label: "頭痛", productId: "pain-relief" }, { label: "かぜ", productId: "cold-medicine" }, { label: "胃の不調", productId: "stomach-remedy" }],
   },
 };
 

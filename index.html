@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore a neighborhood and practice the language you want to use.">
     <title>Exploration-Based Language Learning</title>
-    <link rel="stylesheet" href="css/main.css?v=20261207-10">
-    <link rel="stylesheet" href="css/responsive.css?v=20261207-10">
-    <script type="module" src="js/main.js?v=20261207-9"></script>
+    <link rel="stylesheet" href="css/main.css?v=20261207-11">
+    <link rel="stylesheet" href="css/responsive.css?v=20261207-11">
+    <script type="module" src="js/main.js?v=20261207-11"></script>
   </head>
   <body>
     <main class="app-shell" id="app" data-status="loading">
@@ -51,7 +51,7 @@
         <header class="game-header">
           <button class="brand-button" type="button" data-action="go-home" aria-label="Return to welcome screen"><span class="brand-mark">N</span><span>Neighborhood</span></button>
           <div class="game-header-actions">
-            <p class="current-language"><span>Learning</span><strong data-selected-language>Japanese</strong></p>
+            <p class="current-language"><span>Learning</span><strong data-selected-language>日本語</strong></p>
             <button class="icon-button" type="button" data-panel-target="help" aria-label="Open help" aria-expanded="false">?</button>
             <button class="bag-button" type="button" data-panel-target="bag" aria-label="Open saved phrases" aria-expanded="false"><span aria-hidden="true">▱</span><span>Bag</span><span class="bag-count">0</span></button>
           </div>
@@ -170,7 +170,7 @@
                 <div class="station-departures"><span>DEPARTURES</span><div data-station-departure-board><b>山手線</b><small>Yamanote Line · On time</small></div></div>
                 <button class="station-map" type="button" data-station-map><span>路線図</span><small>ROUTE MAP</small><b data-station-map-action hidden><kbd>Space</kbd> 調べる</b></button>
                 <div class="station-machine" data-station-machine><span>きっぷ</span><small>TICKETS</small><button type="button" data-station-machine-action hidden><kbd>Space</kbd><span>買う</span></button></div>
-                <div class="station-gates" data-station-gates><i></i><i></i><i></i><span data-station-gate-label>改札 · GATES</span><button type="button" data-station-gate-action hidden><kbd>Space</kbd><span>通る</span></button></div>
+                <div class="station-gates" data-station-gates><i></i><i></i><i></i><span data-station-gate-label>改札</span><button type="button" data-station-gate-action hidden><kbd>Space</kbd><span>通る</span></button></div>
                 <div class="station-staff"><span></span><small>Staff</small></div>
                 <div class="station-route" data-station-route hidden><i></i><span data-station-route-label></span></div>
               </div>
@@ -317,7 +317,7 @@
       <div class="inventory-overlay" data-inventory-overlay hidden>
         <section class="inventory-modal" role="dialog" aria-modal="true" aria-labelledby="inventory-title">
           <button class="close-button inventory-close" type="button" data-inventory-close aria-label="Close backpack">×</button>
-          <header><p class="eyebrow">Items</p><h2 id="inventory-title">Backpack</h2><p><span data-inventory-total>0</span>/10</p></header>
+          <header><p class="eyebrow">アイテム</p><h2 id="inventory-title">バッグ</h2><p><span data-inventory-total>0</span>/10</p></header>
           <div class="inventory-grid" data-inventory-grid></div>
           <div class="inventory-detail" data-inventory-detail hidden></div>
         </section>
@@ -326,14 +326,14 @@
       <div class="backdrop" data-action="close-panel" hidden></div>
 
       <aside class="side-panel" data-panel="bag" aria-labelledby="bag-title" aria-hidden="true">
-        <div class="panel-heading"><div><p class="eyebrow">Your collection</p><h2 id="bag-title">Saved phrases</h2></div><button class="close-button" type="button" data-action="close-panel" aria-label="Close saved phrases">×</button></div>
-        <div class="empty-state" data-bag-empty><span aria-hidden="true">▱</span><h3>Your bag is empty</h3><p>Keep a useful sentence during a conversation and it will appear here for review.</p></div>
+        <div class="panel-heading"><div><p class="eyebrow">コレクション</p><h2 id="bag-title">保存した表現</h2></div><button class="close-button" type="button" data-action="close-panel" aria-label="閉じる">×</button></div>
+        <div class="empty-state" data-bag-empty><span aria-hidden="true">▱</span><h3>まだ何もありません</h3><p>覚えたい表現を会話中に保存すると、ここで確認できます。</p></div>
         <div class="phrase-list" data-bag-list></div>
       </aside>
 
       <aside class="side-panel" data-panel="help" aria-labelledby="help-title" aria-hidden="true">
-        <div class="panel-heading"><div><p class="eyebrow">How to explore</p><h2 id="help-title">Controls</h2></div><button class="close-button" type="button" data-action="close-panel" aria-label="Close help">×</button></div>
-        <ol class="help-list"><li><strong>Move around</strong><span>Use WASD, arrow keys, or the on-screen controls.</span></li><li><strong>Choose an encounter</strong><span>Approach a person or enter a place that interests you.</span></li><li><strong>Practice and collect</strong><span>Complete the conversation and save phrases you want to remember.</span></li></ol>
+        <div class="panel-heading"><div><p class="eyebrow">遊び方</p><h2 id="help-title">操作方法</h2></div><button class="close-button" type="button" data-action="close-panel" aria-label="閉じる">×</button></div>
+        <ol class="help-list"><li><strong>移動する</strong><span>WASDキー、矢印キー、または画面上のボタンを使います。</span></li><li><strong>場所を選ぶ</strong><span>人に近づいたり、興味のある店に入ったりできます。</span></li><li><strong>会話を練習する</strong><span>会話を進め、覚えたい表現を保存できます。</span></li></ol>
       </aside>
 
       <section class="dialogue-panel" data-panel="dialogue" aria-labelledby="dialogue-title" aria-hidden="true">

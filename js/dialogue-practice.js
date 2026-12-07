@@ -26,7 +26,7 @@ function editDistance(first, second) {
 }
 
 function lineMarkup(value, className = "") {
-  return `<div class="practice-line ${className}"><h2 lang="ja">${value.ja}</h2><p lang="en">${value.en}</p></div>`;
+  return `<div class="practice-line ${className}"><h2 lang="ja">${value.ja}</h2></div>`;
 }
 
 export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
@@ -53,7 +53,7 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   function responseMarkup() { return response ? `<div class="practice-response ${solved ? "is-correct" : "is-retry"}">${lineMarkup(response)}</div>` : ""; }
   function actionsMarkup() {
     if (!solved) return "";
-    return `<div class="practice-actions"><button class="practice-keep${isSaved() ? " is-saved" : ""}" type="button" data-practice-save ${isSaved() ? "disabled" : ""}><strong>${isSaved() ? "保存済み" : "覚えておく"}</strong><small>${isSaved() ? "Saved" : "Keep sentence"}</small></button><button class="primary-button" type="button" data-practice-next><span>${stepIndex === config.steps.length - 1 ? "会話を終える" : "続ける"}</span><small>${stepIndex === config.steps.length - 1 ? "Finish" : "Continue"}</small></button></div>`;
+    return `<div class="practice-actions"><button class="practice-keep${isSaved() ? " is-saved" : ""}" type="button" data-practice-save ${isSaved() ? "disabled" : ""}><strong>${isSaved() ? "保存済み" : "覚えておく"}</strong></button><button class="primary-button" type="button" data-practice-next><span>${stepIndex === config.steps.length - 1 ? "会話を終える" : "続ける"}</span></button></div>`;
   }
   function shell(body) {
     content.innerHTML = `<header class="practice-header"><div><p>${config.name}</p><span>${progress()}</span></div><i style="--practice-progress:${((stepIndex + 2) / (config.steps.length + 1)) * 100}%"></i></header>${body}`;
@@ -62,11 +62,11 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   function renderBranch() {
     const branch = config.branch;
     const chosen = branch.options.find((item) => item.id === selectedBranch);
-    shell(`<section class="practice-conversation">${lineMarkup(branch.prompt, "is-staff")}${chosen ? `${lineMarkup(chosen, "is-player")}${lineMarkup(chosen.reply, "is-staff")}` : `<div class="practice-choice-grid">${branch.options.map((item) => `<button type="button" data-practice-branch="${item.id}"><strong lang="ja">${item.ja}</strong><small lang="en">${item.en}</small></button>`).join("")}</div>`}${chosen ? actionsMarkup() : ""}</section>`);
+    shell(`<section class="practice-conversation">${lineMarkup(branch.prompt, "is-staff")}${chosen ? `${lineMarkup(chosen, "is-player")}${lineMarkup(chosen.reply, "is-staff")}` : `<div class="practice-choice-grid">${branch.options.map((item) => `<button type="button" data-practice-branch="${item.id}"><strong lang="ja">${item.ja}</strong></button>`).join("")}</div>`}${chosen ? actionsMarkup() : ""}</section>`);
   }
 
   function choiceMarkup(step) {
-    return `<div class="practice-choice-grid">${step.options.map((item, index) => `<button class="${selectedChoice === index ? solved ? "is-correct" : "is-wrong" : ""}" type="button" data-practice-choice="${index}" ${solved ? "disabled" : ""}><strong lang="ja">${item.ja}</strong><small lang="en">${item.en}</small></button>`).join("")}</div>`;
+    return `<div class="practice-choice-grid">${step.options.map((item, index) => `<button class="${selectedChoice === index ? solved ? "is-correct" : "is-wrong" : ""}" type="button" data-practice-choice="${index}" ${solved ? "disabled" : ""}><strong lang="ja">${item.ja}</strong></button>`).join("")}</div>`;
   }
   function buildMarkup(step) {
     const remaining = step.tokens.map((token, index) => ({ token, index })).filter(({ index }) => !builtTokens.includes(index));
@@ -82,7 +82,7 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
     if (step.type === "input" && !solved) content.querySelector("input")?.focus();
   }
   function renderComplete() {
-    shell(`<section class="practice-conversation practice-complete">${lineMarkup({ ja: "ありがとうございました。よく伝わりました。", en: "Thank you. You communicated clearly." }, "is-staff")}<div class="practice-actions"><button class="secondary-button" type="button" data-practice-restart><span>もう一度</span><small>Practice again</small></button><button class="primary-button" type="button" data-practice-finish><span>閉じる</span><small>Close</small></button></div></section>`);
+    shell(`<section class="practice-conversation practice-complete">${lineMarkup({ ja: "ありがとうございました。よく伝わりました。", en: "" }, "is-staff")}<div class="practice-actions"><button class="secondary-button" type="button" data-practice-restart><span>もう一度</span></button><button class="primary-button" type="button" data-practice-finish><span>閉じる</span></button></div></section>`);
   }
 
   function setSolved(phrase, meaning, nextResponse) {
