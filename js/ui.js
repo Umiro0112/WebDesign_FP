@@ -1,4 +1,5 @@
 import { initializeGame } from "./game.js";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261203-8";
 import { initializeInventory } from "./inventory.js";
 import { initializeHotel } from "./hotel.js";
 import { initializeKaraoke } from "./karaoke.js";
@@ -59,6 +60,7 @@ export function initializeUI(app) {
   let activePanel = null;
   let selectedLanguage = "Japanese";
   let currentScene = "map";
+  let practice = null;
 
   function renderBag(phrases = readSavedPhrases()) {
     const emptyState = app.querySelector("[data-bag-empty]");
@@ -99,6 +101,7 @@ export function initializeUI(app) {
 
   function showScene(name) {
     currentScene = name;
+    if (name === "map") practice?.leave();
     app.querySelectorAll("[data-scene]").forEach((scene) => {
       scene.hidden = scene.dataset.scene !== name;
     });
@@ -129,7 +132,8 @@ export function initializeUI(app) {
   let mall;
   let hotel;
   let station;
-  const inventory = initializeInventory(app, { onBeforeOpen: () => { market?.closeOverlay(); venue?.closeOverlay(); karaoke?.closeOverlay(); mall?.closeOverlay(); hotel?.closeOverlay(); station?.closeOverlay(); restaurant.closeOverlay(); closePanel(); } });
+  practice = initializeDialoguePractice(app, { getLanguage: () => selectedLanguage, onSaved: renderBag });
+  const inventory = initializeInventory(app, { onBeforeOpen: () => { practice?.close(); market?.closeOverlay(); venue?.closeOverlay(); karaoke?.closeOverlay(); mall?.closeOverlay(); hotel?.closeOverlay(); station?.closeOverlay(); restaurant.closeOverlay(); closePanel(); } });
   market = initializeMarket(app, { inventory, getLanguage: () => selectedLanguage });
   venue = initializeVenue(app, { inventory });
   karaoke = initializeKaraoke(app, { inventory });
@@ -142,42 +146,49 @@ export function initializeUI(app) {
       closePanel();
       showScene("restaurant");
       restaurant.start();
+      practice.start(name);
       return;
     }
     if (name === "market") {
       closePanel();
       showScene("market");
       market.start();
+      practice.start(name);
       return;
     }
     if (["cafe", "bookstore", "pharmacy"].includes(name)) {
       closePanel();
       showScene("venue");
       venue.start(name);
+      practice.start(name);
       return;
     }
     if (name === "karaoke") {
       closePanel();
       showScene("karaoke");
       karaoke.start();
+      practice.start(name);
       return;
     }
     if (name === "shopping-mall") {
       closePanel();
       showScene("mall");
       mall.start();
+      practice.start(name);
       return;
     }
     if (name === "hotel") {
       closePanel();
       showScene("hotel");
       hotel.start();
+      practice.start(name);
       return;
     }
     if (name === "station") {
       closePanel();
       showScene("station");
       station.start();
+      practice.start(name);
       return;
     }
 
@@ -193,7 +204,7 @@ export function initializeUI(app) {
 
   const game = initializeGame(app, {
     onEncounter: openEncounter,
-    isPaused: () => inventory.isOpen() || activePanel !== null || currentScene !== "map" || !app.querySelector('[data-screen="game"]').classList.contains("is-active"),
+    isPaused: () => inventory.isOpen() || practice?.isOpen() || activePanel !== null || currentScene !== "map" || !app.querySelector('[data-screen="game"]').classList.contains("is-active"),
   });
 
   function showScreen(name) {
@@ -291,6 +302,7 @@ export function initializeUI(app) {
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     if (inventory.isOpen()) return;
+    if (practice?.close()) return;
     if (activePanel) closePanel();
     else if (currentScene === "restaurant" && restaurant.closeOverlay()) return;
     else if (currentScene === "market" && market.closeOverlay()) return;

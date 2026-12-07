@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore a neighborhood and practice the language you want to use.">
     <title>Exploration-Based Language Learning</title>
-    <link rel="stylesheet" href="css/main.css?v=20261203-6">
-    <link rel="stylesheet" href="css/responsive.css?v=20261203-6">
-    <script type="module" src="js/main.js"></script>
+    <link rel="stylesheet" href="css/main.css?v=20261203-8">
+    <link rel="stylesheet" href="css/responsive.css?v=20261203-8">
+    <script type="module" src="js/main.js?v=20261203-8"></script>
   </head>
   <body>
     <main class="app-shell" id="app" data-status="loading">
@@ -300,6 +300,14 @@
               <section class="venue-modal" role="dialog" aria-modal="true" aria-label="Interior interaction"><button class="close-button venue-modal-close" type="button" data-venue-close aria-label="Close">×</button><div data-venue-modal-content></div></section>
             </div>
           </section>
+
+          <button class="practice-launcher" type="button" data-practice-launcher hidden><span aria-hidden="true">◌</span><strong>会話</strong><small>Practice</small></button>
+          <div class="practice-overlay" data-practice-overlay hidden>
+            <section class="practice-modal" role="dialog" aria-modal="true" aria-label="Japanese conversation practice">
+              <button class="close-button practice-close" type="button" data-practice-close aria-label="Close conversation">×</button>
+              <div data-practice-content></div>
+            </section>
+          </div>
 
           <nav class="item-hotbar" data-item-hotbar aria-label="Item hotbar">
             <div class="quick-slots" data-quick-slots aria-label="Quick items"></div>

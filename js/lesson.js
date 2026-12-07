@@ -31,6 +31,14 @@ function writeSavedPhrases(phrases) {
   }
 }
 
+export function savePhrase(item) {
+  const phrases = readSavedPhrases();
+  if (phrases.some((saved) => saved.language === item.language && saved.phrase === item.phrase)) return phrases;
+  phrases.push(item);
+  writeSavedPhrases(phrases);
+  return phrases;
+}
+
 export function initializeLesson(app, { onSaved, onComplete }) {
   const content = app.querySelector("[data-lesson-content]");
   const stepLabel = app.querySelector("[data-lesson-step]");
@@ -135,7 +143,7 @@ export function initializeLesson(app, { onSaved, onComplete }) {
     const phrases = readSavedPhrases();
     if (phrases.some((item) => item.language === language && item.phrase === phrase)) return;
 
-    phrases.push({
+    const nextPhrases = savePhrase({
       id: `${language}-${phrase}`,
       language,
       locale: lesson.locale,
@@ -143,8 +151,7 @@ export function initializeLesson(app, { onSaved, onComplete }) {
       meaning: step.goal.replace(/^Tell the staff: /, ""),
       guide: step.guide || "",
     });
-    writeSavedPhrases(phrases);
-    onSaved(phrases);
+    onSaved(nextPhrases);
     render();
   }
 
