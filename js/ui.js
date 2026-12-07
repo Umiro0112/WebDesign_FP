@@ -1,14 +1,14 @@
-import { initializeGame } from "./game.js";
+import { initializeGame } from "./game.js?v=20261207-2";
 import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261203-8";
 import { initializeInventory } from "./inventory.js";
-import { initializeHotel } from "./hotel.js";
-import { initializeKaraoke } from "./karaoke.js";
-import { initializeMall } from "./mall.js";
+import { initializeHotel } from "./hotel.js?v=20261207-2";
+import { initializeKaraoke } from "./karaoke.js?v=20261207-2";
+import { initializeMall } from "./mall.js?v=20261207-2";
 import { readSavedPhrases } from "./lesson.js";
-import { initializeMarket } from "./market.js";
-import { initializeRestaurant } from "./restaurant.js";
-import { initializeStation } from "./station.js";
-import { initializeVenue } from "./venue.js";
+import { initializeMarket } from "./market.js?v=20261207-2";
+import { initializeRestaurant } from "./restaurant.js?v=20261207-2";
+import { initializeStation } from "./station.js?v=20261207-2";
+import { initializeVenue } from "./venue.js?v=20261207-2";
 
 const screenNames = ["welcome", "language", "game"];
 
@@ -109,18 +109,18 @@ export function initializeUI(app) {
     const copy = name === "map"
       ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to move", "Walk up to a person or a door to interact."]
       : name === "market"
-        ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> view · <kbd>B</kbd> take", "Browse shelves, check out, then open your backpack with Tab."]
+        ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> view · <kbd>B</kbd> take", "Browse shelves, check out, then open your backpack with Tab."]
         : name === "venue"
-          ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact", "Explore displays, speak with staff, and complete the visit at the counter."]
+          ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> interact", "Explore displays, speak with staff, and complete the visit at the counter."]
           : name === "karaoke"
-            ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact / hold to sing", "Check in at reception, enter your room, choose a song, and take the microphone."]
+            ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> interact / hold to sing", "Check in at reception, enter your room, choose a song, and take the microphone."]
             : name === "mall"
-              ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact", "Use the directory, follow the route, enter a store, and speak with staff to complete a purchase."]
+              ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> interact", "Use the directory, follow the route, enter a store, and speak with staff to complete a purchase."]
               : name === "hotel"
-                ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact / hold to rest", "Check in at the desk, take the elevator, use your room, then return to check out."]
+                ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> interact / hold to rest", "Check in at the desk, take the elevator, use your room, then return to check out."]
                 : name === "station"
-                  ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact", "Check the route, buy a ticket, pass the gate, and board the correct train."]
-          : ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>E</kbd> interact · <kbd>R</kbd> switch menu language", "Choose a table, order, eat, then pay by the exit."];
+                  ? ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> interact", "Check the route, buy a ticket, pass the gate, and board the correct train."]
+          : ["<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> interact · <kbd>R</kbd> switch menu language", "Choose a table, order, eat, then pay by the exit."];
     app.querySelector("[data-scene-controls]").innerHTML = copy[0];
     app.querySelector("[data-scene-instructions]").textContent = copy[1];
   }

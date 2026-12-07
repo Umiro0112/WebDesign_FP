@@ -160,7 +160,7 @@ export function initializeVenue(app, { inventory }) {
     else if (payment) beginPayment(payment.dataset.venuePayment);
     else if (event.target.closest("[data-venue-pickup-confirm]")) collectPickup();
   });
-  document.addEventListener("keydown", (event) => { if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return; const direction = MOVE_KEYS[event.key]; if (direction) { if (canMove()) { event.preventDefault(); beginMove(direction, true); } return; } if ((event.key === "e" || event.key === "E") && !event.repeat) { event.preventDefault(); interact(); } });
+  document.addEventListener("keydown", (event) => { if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return; const direction = MOVE_KEYS[event.key]; if (direction) { if (canMove()) { event.preventDefault(); beginMove(direction, true); } return; } if (event.code === "Space" && !event.repeat) { event.preventDefault(); interact(); } });
   document.addEventListener("keyup", (event) => { const direction = MOVE_KEYS[event.key]; if (direction) stopMove(direction); });
   app.querySelectorAll("[data-venue-direction]").forEach((button) => { const direction = button.dataset.venueDirection; button.addEventListener("pointerdown", (event) => { event.preventDefault(); beginMove(direction, true); button.setPointerCapture?.(event.pointerId); }); ["pointerup", "pointercancel", "lostpointercapture"].forEach((name) => button.addEventListener(name, () => stopMove(direction))); });
   window.addEventListener("blur", () => pressedDirections.clear());

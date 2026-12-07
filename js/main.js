@@ -1,4 +1,4 @@
-import { initializeUI } from "./ui.js?v=20261203-8";
+import { initializeUI } from "./ui.js?v=20261207-2";
 
 const app = document.querySelector("#app");
 

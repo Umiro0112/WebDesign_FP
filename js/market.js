@@ -240,7 +240,7 @@ export function initializeMarket(app, { inventory, getLanguage }) {
     const direction = MOVE_KEYS[event.key];
     if (direction) { if (canMove()) { event.preventDefault(); beginMove(direction, true); } return; }
     if ((event.key === "b" || event.key === "B") && overlayMode === "fixture") { event.preventDefault(); addSelectedProduct(); return; }
-    if (event.key === "e" || event.key === "E") { event.preventDefault(); if (!event.repeat) interact(); }
+    if (event.code === "Space") { event.preventDefault(); if (!event.repeat) interact(); }
   });
   document.addEventListener("keyup", (event) => { const direction = MOVE_KEYS[event.key]; if (direction) stopMove(direction); });
   app.querySelectorAll("[data-market-direction]").forEach((button) => {

@@ -141,9 +141,9 @@ export function initializeKaraoke(app, { inventory }) {
   document.addEventListener("keydown", (event) => {
     if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return;
     const direction = MOVE_KEYS[event.key]; if (direction) { event.preventDefault(); beginMove(direction, true); return; }
-    if ((event.key === "e" || event.key === "E") && !event.repeat) { event.preventDefault(); if (mode === "private" && nearMic && currentSong && overlay.hidden) singing = true; else interact(); }
+    if (event.code === "Space" && !event.repeat) { event.preventDefault(); if (mode === "private" && nearMic && currentSong && overlay.hidden) singing = true; else interact(); }
   });
-  document.addEventListener("keyup", (event) => { const direction = MOVE_KEYS[event.key]; if (direction) stopMove(direction); if (event.key === "e" || event.key === "E") singing = false; });
+  document.addEventListener("keyup", (event) => { const direction = MOVE_KEYS[event.key]; if (direction) stopMove(direction); if (event.code === "Space") singing = false; });
   app.querySelectorAll("[data-karaoke-direction]").forEach((button) => { const direction = button.dataset.karaokeDirection; button.addEventListener("pointerdown", (event) => { event.preventDefault(); beginMove(direction, true); button.setPointerCapture?.(event.pointerId); }); ["pointerup", "pointercancel", "lostpointercapture"].forEach((name) => button.addEventListener(name, () => stopMove(direction))); });
   window.addEventListener("blur", () => { pressed.clear(); singing = false; });
   window.addEventListener("resize", () => { if (!roomSize.width) return; const next = { width: room.clientWidth, height: room.clientHeight }; position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby(); });

@@ -248,7 +248,7 @@ export function initializeRestaurant(app) {
     const tableNumber = selectedTable?.dataset.restaurantTable;
     const content = {
       exploring: ["Find a table", "Walk close to any open table."],
-      seated: [`Table ${tableNumber}`, "Press E beside the table to view the menu."],
+      seated: [`Table ${tableNumber}`, "Press Space beside the table to view the menu."],
       ordering: ["Order at your table", "Browse the menu and type your order."],
       waiting: ["Order sent", "The staff will bring it to your table."],
       served: ["", ""],
@@ -596,7 +596,7 @@ export function initializeRestaurant(app) {
       beginMoving(direction, true);
       return;
     }
-    if (event.key !== "e" && event.key !== "E") return;
+    if (event.code !== "Space") return;
     event.preventDefault();
     if (stage === "served") beginEating();
     else if (!event.repeat && overlay.hidden) interact();
@@ -604,7 +604,7 @@ export function initializeRestaurant(app) {
   document.addEventListener("keyup", (event) => {
     const direction = MOVE_KEYS[event.key];
     if (direction) stopMoving(direction);
-    if (event.key === "e" || event.key === "E") stopEating();
+    if (event.code === "Space") stopEating();
   });
 
   app.querySelectorAll("[data-restaurant-direction]").forEach((button) => {

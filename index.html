@@ -7,7 +7,7 @@
     <title>Exploration-Based Language Learning</title>
     <link rel="stylesheet" href="css/main.css?v=20261207-1">
     <link rel="stylesheet" href="css/responsive.css?v=20261203-8">
-    <script type="module" src="js/main.js?v=20261203-8"></script>
+    <script type="module" src="js/main.js?v=20261207-2"></script>
   </head>
   <body>
     <main class="app-shell" id="app" data-status="loading">
@@ -89,7 +89,7 @@
               <div class="player" aria-label="Your position"><span></span><small>You</small></div>
             </div>
             <div class="map-status" role="status" aria-live="polite"><span class="status-dot"></span><span data-map-status>Explore the neighborhood</span></div>
-            <button class="interaction-prompt" type="button" data-action="game-interact" hidden><span data-interaction-label>Interact</span><kbd>E</kbd></button>
+            <button class="interaction-prompt" type="button" data-action="game-interact" hidden><span data-interaction-label>Interact</span><kbd>Space</kbd></button>
             <div class="mobile-controls" aria-label="Movement controls">
               <button type="button" data-direction="up" aria-label="Move up">↑</button>
               <button type="button" data-direction="left" aria-label="Move left">←</button>
@@ -102,16 +102,16 @@
             <div class="restaurant-room">
               <div class="restaurant-counter"><span>RAMEN</span></div>
               <div class="restaurant-stool stool-one"></div><div class="restaurant-stool stool-two"></div><div class="restaurant-stool stool-three"></div>
-              <div class="restaurant-table dining-table table-one" data-restaurant-table="1"><span class="table-number">TABLE 01</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
-              <div class="restaurant-table dining-table table-two" data-restaurant-table="2"><span class="table-number">TABLE 02</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
-              <div class="restaurant-table dining-table table-three" data-restaurant-table="3"><span class="table-number">TABLE 03</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
-              <div class="restaurant-table dining-table table-four" data-restaurant-table="4"><span class="table-number">TABLE 04</span><button class="table-action" type="button" data-table-action hidden><kbd>E</kbd><span>Take a seat</span></button></div>
-              <div class="meal-display" data-meal-display hidden><div class="food-plate"><span></span></div><button class="food-action" type="button" data-food-action><kbd>E</kbd></button></div>
+              <div class="restaurant-table dining-table table-one" data-restaurant-table="1"><span class="table-number">TABLE 01</span><button class="table-action" type="button" data-table-action hidden><kbd>Space</kbd><span>Take a seat</span></button></div>
+              <div class="restaurant-table dining-table table-two" data-restaurant-table="2"><span class="table-number">TABLE 02</span><button class="table-action" type="button" data-table-action hidden><kbd>Space</kbd><span>Take a seat</span></button></div>
+              <div class="restaurant-table dining-table table-three" data-restaurant-table="3"><span class="table-number">TABLE 03</span><button class="table-action" type="button" data-table-action hidden><kbd>Space</kbd><span>Take a seat</span></button></div>
+              <div class="restaurant-table dining-table table-four" data-restaurant-table="4"><span class="table-number">TABLE 04</span><button class="table-action" type="button" data-table-action hidden><kbd>Space</kbd><span>Take a seat</span></button></div>
+              <div class="meal-display" data-meal-display hidden><div class="food-plate"><span></span></div><button class="food-action" type="button" data-food-action><kbd>Space</kbd></button></div>
               <div class="restaurant-player" data-restaurant-player><span></span><small>You</small></div>
               <div class="restaurant-staff" data-restaurant-staff><span></span><small>Staff</small></div>
               <div class="staff-tray" data-staff-tray hidden></div>
               <div class="staff-bubble" data-staff-bubble hidden></div>
-              <div class="restaurant-cashier" data-restaurant-cashier><span>CHECKOUT</span><button class="cashier-action" type="button" data-cashier-action hidden><kbd>E</kbd><span>Pay</span></button></div>
+              <div class="restaurant-cashier" data-restaurant-cashier><span>CHECKOUT</span><button class="cashier-action" type="button" data-cashier-action hidden><kbd>Space</kbd><span>Pay</span></button></div>
               <div class="restaurant-entrance"><span>EXIT</span></div>
             </div>
             <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
@@ -144,11 +144,11 @@
               <button class="market-fixture fixture-instant" type="button" data-market-fixture="instant"><span>QUICK MEALS</span></button>
               <div class="market-decoration market-microwave"><span>HOT</span></div>
               <div class="market-decoration market-magazines"><span>MAGAZINES</span></div>
-              <div class="market-counter" data-market-counter><span>CHECKOUT</span><button class="market-counter-action" type="button" data-market-counter-action hidden><kbd>E</kbd><span>店員と話す</span></button></div>
+              <div class="market-counter" data-market-counter><span>CHECKOUT</span><button class="market-counter-action" type="button" data-market-counter-action hidden><kbd>Space</kbd><span>店員と話す</span></button></div>
               <div class="market-staff" data-market-staff><span></span><small>Staff</small></div>
               <div class="market-player" data-market-player><span></span><small>You</small></div>
               <div class="market-entrance"><span>EXIT</span></div>
-              <button class="market-nearby-action" type="button" data-market-nearby-action hidden><kbd>E</kbd><span>商品を見る</span></button>
+              <button class="market-nearby-action" type="button" data-market-nearby-action hidden><kbd>Space</kbd><span>商品を見る</span></button>
             </div>
             <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="market-toast" data-market-toast role="status" hidden></div>
@@ -170,9 +170,9 @@
             <div class="station-room is-concourse" data-station-room>
               <div class="station-concourse" data-station-concourse>
                 <div class="station-departures"><span>DEPARTURES</span><div data-station-departure-board><b>山手線</b><small>Yamanote Line · On time</small></div></div>
-                <button class="station-map" type="button" data-station-map><span>路線図</span><small>ROUTE MAP</small><b data-station-map-action hidden><kbd>E</kbd> 調べる</b></button>
-                <div class="station-machine" data-station-machine><span>きっぷ</span><small>TICKETS</small><button type="button" data-station-machine-action hidden><kbd>E</kbd><span>買う</span></button></div>
-                <div class="station-gates" data-station-gates><i></i><i></i><i></i><span data-station-gate-label>改札 · GATES</span><button type="button" data-station-gate-action hidden><kbd>E</kbd><span>通る</span></button></div>
+                <button class="station-map" type="button" data-station-map><span>路線図</span><small>ROUTE MAP</small><b data-station-map-action hidden><kbd>Space</kbd> 調べる</b></button>
+                <div class="station-machine" data-station-machine><span>きっぷ</span><small>TICKETS</small><button type="button" data-station-machine-action hidden><kbd>Space</kbd><span>買う</span></button></div>
+                <div class="station-gates" data-station-gates><i></i><i></i><i></i><span data-station-gate-label>改札 · GATES</span><button type="button" data-station-gate-action hidden><kbd>Space</kbd><span>通る</span></button></div>
                 <div class="station-staff"><span></span><small>Staff</small></div>
                 <div class="station-route" data-station-route hidden><i></i><span data-station-route-label></span></div>
               </div>
@@ -182,8 +182,8 @@
                 <div class="station-train" data-station-train><div><span></span><span></span><span></span></div><b data-station-train-label>まもなく到着</b></div>
                 <div class="platform-bench" aria-hidden="true"><i></i><i></i></div>
                 <button class="platform-board" type="button" data-platform-board><span data-platform-wait>次の電車：8秒</span><small>Next train</small></button>
-                <button class="station-board-action" type="button" data-station-board-action hidden><kbd>E</kbd><span>確認</span></button>
-                <button class="station-board-train" type="button" data-station-board-train hidden><kbd>E</kbd><span>乗る</span></button>
+                <button class="station-board-action" type="button" data-station-board-action hidden><kbd>Space</kbd><span>確認</span></button>
+                <button class="station-board-train" type="button" data-station-board-train hidden><kbd>Space</kbd><span>乗る</span></button>
               </div>
               <div class="station-player" data-station-player><span></span><small>You</small></div>
               <div class="station-entrance"><span>EXIT</span></div>
@@ -201,19 +201,19 @@
           <section class="interior-world hotel-world" data-scene="hotel" aria-label="Interactive hotel interior" hidden>
             <div class="hotel-room is-lobby" data-hotel-room>
               <div class="hotel-lobby" data-hotel-lobby>
-                <div class="hotel-front-desk" data-hotel-desk><span>FRONT DESK</span><button type="button" data-hotel-desk-action hidden><kbd>E</kbd><span>話す</span></button></div>
+                <div class="hotel-front-desk" data-hotel-desk><span>FRONT DESK</span><button type="button" data-hotel-desk-action hidden><kbd>Space</kbd><span>話す</span></button></div>
                 <div class="hotel-staff"><span></span><small>Staff</small></div>
                 <div class="hotel-luggage"><span>🧳</span><small>LUGGAGE</small></div>
                 <div class="hotel-seating"><i></i><i></i><span>LOBBY</span></div>
-                <div class="hotel-elevator" data-hotel-elevator><b>5</b><span>ELEVATOR</span><button type="button" data-hotel-elevator-action hidden><kbd>E</kbd><span>乗る</span></button></div>
+                <div class="hotel-elevator" data-hotel-elevator><b>5</b><span>ELEVATOR</span><button type="button" data-hotel-elevator-action hidden><kbd>Space</kbd><span>乗る</span></button></div>
               </div>
               <div class="hotel-guest-room" data-hotel-guest-room hidden>
                 <div class="hotel-window" aria-hidden="true"><i></i><i></i></div>
-                <div class="hotel-bed" data-hotel-bed><span>BED</span><button type="button" data-hotel-bed-action hidden><kbd>E</kbd></button><div class="hotel-rest-progress"><i data-hotel-rest-progress></i></div></div>
-                <div class="hotel-phone" data-hotel-phone><span>☎</span><button type="button" data-hotel-phone-action hidden><kbd>E</kbd><span>電話する</span></button></div>
-                <div class="hotel-thermostat" data-hotel-thermostat><b data-hotel-temperature>22°C</b><button type="button" data-hotel-thermostat-action hidden><kbd>E</kbd><span>調整</span></button></div>
+                <div class="hotel-bed" data-hotel-bed><span>BED</span><button type="button" data-hotel-bed-action hidden><kbd>Space</kbd></button><div class="hotel-rest-progress"><i data-hotel-rest-progress></i></div></div>
+                <div class="hotel-phone" data-hotel-phone><span>☎</span><button type="button" data-hotel-phone-action hidden><kbd>Space</kbd><span>電話する</span></button></div>
+                <div class="hotel-thermostat" data-hotel-thermostat><b data-hotel-temperature>22°C</b><button type="button" data-hotel-thermostat-action hidden><kbd>Space</kbd><span>調整</span></button></div>
                 <div class="hotel-towels" data-hotel-towels hidden><span>▱ ▱</span><small>Extra towels</small></div>
-                <div class="hotel-room-door" data-hotel-room-door><span>502</span><button type="button" data-hotel-room-door-action hidden><kbd>E</kbd><span>ロビーへ</span></button></div>
+                <div class="hotel-room-door" data-hotel-room-door><span>502</span><button type="button" data-hotel-room-door-action hidden><kbd>Space</kbd><span>ロビーへ</span></button></div>
               </div>
               <div class="hotel-player" data-hotel-player><span></span><small>You</small></div>
               <div class="hotel-entrance"><span>EXIT</span></div>
@@ -231,10 +231,10 @@
           <section class="interior-world mall-world" data-scene="mall" aria-label="Interactive shopping mall interior" hidden>
             <div class="mall-room" data-mall-room>
               <div class="mall-skylight" aria-hidden="true"></div><div class="mall-planter planter-one" aria-hidden="true"></div><div class="mall-planter planter-two" aria-hidden="true"></div>
-              <button class="mall-store mall-store-fashion" type="button" data-mall-store="fashion"><span>ファッション</span><small>FASHION</small><b data-mall-store-action hidden><kbd>E</kbd> 入る</b></button>
-              <button class="mall-store mall-store-gifts" type="button" data-mall-store="gifts"><span>ギフト</span><small>GIFTS</small><b data-mall-store-action hidden><kbd>E</kbd> 入る</b></button>
-              <button class="mall-store mall-store-lifestyle" type="button" data-mall-store="lifestyle"><span>ライフスタイル</span><small>LIFESTYLE</small><b data-mall-store-action hidden><kbd>E</kbd> 入る</b></button>
-              <button class="mall-directory" type="button" data-mall-directory><span>館内案内</span><small>DIRECTORY</small><b data-mall-directory-action hidden><kbd>E</kbd> 調べる</b></button>
+              <button class="mall-store mall-store-fashion" type="button" data-mall-store="fashion"><span>ファッション</span><small>FASHION</small><b data-mall-store-action hidden><kbd>Space</kbd> 入る</b></button>
+              <button class="mall-store mall-store-gifts" type="button" data-mall-store="gifts"><span>ギフト</span><small>GIFTS</small><b data-mall-store-action hidden><kbd>Space</kbd> 入る</b></button>
+              <button class="mall-store mall-store-lifestyle" type="button" data-mall-store="lifestyle"><span>ライフスタイル</span><small>LIFESTYLE</small><b data-mall-store-action hidden><kbd>Space</kbd> 入る</b></button>
+              <button class="mall-directory" type="button" data-mall-directory><span>館内案内</span><small>DIRECTORY</small><b data-mall-directory-action hidden><kbd>Space</kbd> 調べる</b></button>
               <div class="mall-info-desk"><span>INFORMATION</span><i></i></div>
               <div class="mall-route" data-mall-route hidden><i></i><span data-mall-route-label></span></div>
               <div class="mall-player" data-mall-player><span></span><small>You</small></div>
@@ -253,15 +253,15 @@
           <section class="interior-world karaoke-world" data-scene="karaoke" aria-label="Interactive karaoke interior" hidden>
             <div class="karaoke-room is-reception" data-karaoke-room>
               <div class="karaoke-reception" data-karaoke-reception>
-                <div class="karaoke-desk"><span>受付 · RECEPTION</span><button class="karaoke-desk-action" type="button" data-karaoke-desk-action hidden><kbd>E</kbd><span>受付する</span></button></div>
+                <div class="karaoke-desk"><span>受付 · RECEPTION</span><button class="karaoke-desk-action" type="button" data-karaoke-desk-action hidden><kbd>Space</kbd><span>受付する</span></button></div>
                 <div class="karaoke-staff"><span></span><small>Staff</small></div>
                 <div class="karaoke-lounge"><i></i><i></i><i></i><span>WAITING AREA</span></div>
-                <div class="karaoke-room-door" data-karaoke-door><span>ROOM 3</span><button type="button" data-karaoke-door-action hidden><kbd>E</kbd><span>入室する</span></button></div>
+                <div class="karaoke-room-door" data-karaoke-door><span>ROOM 3</span><button type="button" data-karaoke-door-action hidden><kbd>Space</kbd><span>入室する</span></button></div>
               </div>
               <div class="karaoke-private-room" data-karaoke-private hidden>
                 <div class="karaoke-tv" data-karaoke-tv><span data-karaoke-tv-title>曲を選んでください</span><small data-karaoke-tv-subtitle>Choose a song</small><div class="karaoke-song-progress"><i data-karaoke-song-progress></i></div></div>
-                <button class="karaoke-tablet" type="button" data-karaoke-tablet><span>SONG TABLET</span><b data-karaoke-tablet-action hidden><kbd>E</kbd> 曲を選ぶ</b></button>
-                <div class="karaoke-mic" data-karaoke-mic><span>🎤</span><button type="button" data-karaoke-mic-action hidden><kbd>E</kbd><span>長押し</span></button><div class="karaoke-sing-ring"><i data-karaoke-sing-progress></i></div></div>
+                <button class="karaoke-tablet" type="button" data-karaoke-tablet><span>SONG TABLET</span><b data-karaoke-tablet-action hidden><kbd>Space</kbd> 曲を選ぶ</b></button>
+                <div class="karaoke-mic" data-karaoke-mic><span>🎤</span><button type="button" data-karaoke-mic-action hidden><kbd>Space</kbd><span>長押し</span></button><div class="karaoke-sing-ring"><i data-karaoke-sing-progress></i></div></div>
                 <button class="karaoke-room-exit" type="button" data-karaoke-room-exit><span>退出</span><small>Leave room</small></button>
               </div>
               <div class="karaoke-player" data-karaoke-player><span></span><small>You</small></div>
@@ -284,12 +284,12 @@
               <button class="venue-zone venue-zone-two" type="button" data-venue-zone="1" hidden></button>
               <button class="venue-zone venue-zone-three" type="button" data-venue-zone="2" hidden></button>
               <div class="venue-decor decor-one" aria-hidden="true"></div><div class="venue-decor decor-two" aria-hidden="true"></div>
-              <div class="venue-counter" data-venue-counter><span data-venue-counter-label>COUNTER</span><button class="venue-counter-action" type="button" data-venue-counter-action hidden><kbd>E</kbd><span>話す</span></button></div>
-              <div class="venue-pickup" data-venue-pickup hidden><span>PICK UP</span><button class="venue-pickup-action" type="button" data-venue-pickup-action hidden><kbd>E</kbd><span>受け取る</span></button><div class="venue-ready-item" data-venue-ready-item hidden></div></div>
+              <div class="venue-counter" data-venue-counter><span data-venue-counter-label>COUNTER</span><button class="venue-counter-action" type="button" data-venue-counter-action hidden><kbd>Space</kbd><span>話す</span></button></div>
+              <div class="venue-pickup" data-venue-pickup hidden><span>PICK UP</span><button class="venue-pickup-action" type="button" data-venue-pickup-action hidden><kbd>Space</kbd><span>受け取る</span></button><div class="venue-ready-item" data-venue-ready-item hidden></div></div>
               <div class="venue-staff" data-venue-staff><span></span><small>Staff</small></div>
               <div class="venue-player" data-venue-player><span></span><small>You</small></div>
               <div class="venue-entrance"><span>EXIT</span></div>
-              <button class="venue-nearby-action" type="button" data-venue-nearby-action hidden><kbd>E</kbd><span>見る</span></button>
+              <button class="venue-nearby-action" type="button" data-venue-nearby-action hidden><kbd>Space</kbd><span>見る</span></button>
             </div>
             <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="venue-toast" data-venue-toast role="status" hidden></div>

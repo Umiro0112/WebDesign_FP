@@ -129,7 +129,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     if (nearbyEncounter) {
       const label = INTERACTION_LABELS[nearbyEncounter.dataset.encounter] ?? "Interact";
       promptLabel.textContent = label;
-      status.textContent = `${label} — press E`;
+      status.textContent = `${label} — press Space`;
     } else {
       status.textContent = "Explore the neighborhood";
     }
@@ -227,7 +227,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
 
     const focusedElement = document.activeElement;
     const focusIsInteractive = focusedElement?.matches("button, a, input, textarea, select");
-    if ((event.key === "e" || event.key === "E" || (event.key === "Enter" && !focusIsInteractive)) && !isPaused()) {
+    if (event.code === "Space" && !focusIsInteractive && !isPaused()) {
       event.preventDefault();
       interact();
     }
