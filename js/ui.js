@@ -1,13 +1,13 @@
 import { initializeGame } from "./game.js?v=20261207-3";
 import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261203-8";
 import { initializeInventory } from "./inventory.js";
-import { initializeInteractionUI, initializeInteriorExits } from "./interaction-ui.js?v=20261207-3";
+import { initializeInteractionUI, initializeInteriorExits } from "./interaction-ui.js?v=20261207-4";
 import { initializeHotel } from "./hotel.js?v=20261207-2";
 import { initializeKaraoke } from "./karaoke.js?v=20261207-2";
 import { initializeMall } from "./mall.js?v=20261207-2";
 import { readSavedPhrases } from "./lesson.js";
 import { initializeMarket } from "./market.js?v=20261207-2";
-import { initializeRestaurant } from "./restaurant.js?v=20261207-3";
+import { initializeRestaurant } from "./restaurant.js?v=20261207-4";
 import { initializeStation } from "./station.js?v=20261207-3";
 import { initializeVenue } from "./venue.js?v=20261207-2";
 

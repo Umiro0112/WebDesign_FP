@@ -231,7 +231,7 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .restaurant-counter { top: 6%; left: 13%; width: 58%; height: 17%; }
 .restaurant-stool { top: 25%; }.stool-one { left: 20%; }.stool-two { left: 36%; }.stool-three { left: 52%; }
 .dining-table { width: 15rem; height: 8.5rem; }
-.table-one { top: 39%; bottom: auto; left: 9%; }.table-two { top: 39%; bottom: auto; left: 33%; }.table-three { top: 68%; bottom: auto; left: 9%; }.table-four { top: 68%; bottom: auto; left: 33%; }
+.table-one { top: 39%; bottom: auto; left: 9%; }.table-two { top: 39%; bottom: auto; left: 58%; }.table-three { top: 68%; bottom: auto; left: 9%; }.table-four { top: 68%; bottom: auto; left: 58%; }
 .table-action, .cashier-action { position: absolute; z-index: 7; display: flex; align-items: center; gap: .45rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--surface); box-shadow: 0 .35rem 0 rgb(32 37 31 / 17%); padding: .45rem .65rem; font-size: .68rem; font-weight: 850; white-space: nowrap; cursor: pointer; }
 .table-action { bottom: -2.5rem; left: 50%; transform: translateX(-50%); }.table-action kbd, .cashier-action kbd, .food-action kbd { margin: 0; }
 .restaurant-player { position: absolute; z-index: 6; top: var(--restaurant-player-y, 88%); left: var(--restaurant-player-x, 50%); display: grid; justify-items: center; gap: .2rem; font-size: .6rem; font-weight: 900; transform: translate(-50%, -50%); will-change: top, left; }

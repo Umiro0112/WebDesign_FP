@@ -150,7 +150,7 @@ export function initializeRestaurant(app) {
   }
 
   function canMove() {
-    return isActive() && overlay.hidden && !app.dataset.inventoryOpen && (stage === "exploring" || stage === "checkout-walk");
+    return isActive() && overlay.hidden && !app.dataset.inventoryOpen && ["exploring", "checkout-walk", "complete"].includes(stage);
   }
 
   function elementBounds(element) {

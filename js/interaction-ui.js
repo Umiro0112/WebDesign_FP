@@ -60,7 +60,7 @@ export function initializeInteriorExits(app, { onExit }) {
     const point = { x: playerRect.left + playerRect.width / 2, y: playerRect.top + playerRect.height / 2 };
     const nearestX = Math.max(entranceRect.left, Math.min(point.x, entranceRect.right));
     const nearestY = Math.max(entranceRect.top, Math.min(point.y, entranceRect.bottom));
-    prompt.hidden = Math.hypot(point.x - nearestX, point.y - nearestY) > 78;
+    prompt.hidden = Math.hypot(point.x - nearestX, point.y - nearestY) > 90;
     if (!prompt.hidden) {
       prompt.style.left = `${point.x - roomRect.left}px`;
       prompt.style.top = `${playerRect.top - roomRect.top - 8}px`;
@@ -76,6 +76,7 @@ export function initializeInteriorExits(app, { onExit }) {
   });
   document.addEventListener("keydown", (event) => {
     if (event.code !== "Space" || event.repeat || event.target.matches("input, textarea, select")) return;
+    updateAll();
     const active = configs.find((config) => !config.prompt.hidden);
     if (!active) return;
     event.preventDefault();
@@ -83,6 +84,7 @@ export function initializeInteriorExits(app, { onExit }) {
     onExit();
   }, true);
   window.addEventListener("resize", updateAll);
-  requestAnimationFrame(updateAll);
+  function keepCurrentSceneSynced() { updateAll(); requestAnimationFrame(keepCurrentSceneSynced); }
+  requestAnimationFrame(keepCurrentSceneSynced);
   return { update: updateAll };
 }
