@@ -129,7 +129,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     if (nearbyEncounter) {
       const label = INTERACTION_LABELS[nearbyEncounter.dataset.encounter] ?? "Interact";
       promptLabel.textContent = label;
-      status.textContent = `${label} — press Space`;
+      status.textContent = label;
     } else {
       status.textContent = "Explore the neighborhood";
     }

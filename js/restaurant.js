@@ -248,7 +248,7 @@ export function initializeRestaurant(app) {
     const tableNumber = selectedTable?.dataset.restaurantTable;
     const content = {
       exploring: ["Find a table", "Walk close to any open table."],
-      seated: [`Table ${tableNumber}`, "Press Space beside the table to view the menu."],
+      seated: [`Table ${tableNumber}`, "The menu is on the table."],
       ordering: ["Order at your table", "Browse the menu and type your order."],
       waiting: ["Order sent", "The staff will bring it to your table."],
       served: ["", ""],

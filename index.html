@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore a neighborhood and practice the language you want to use.">
     <title>Exploration-Based Language Learning</title>
-    <link rel="stylesheet" href="css/main.css?v=20261207-1">
-    <link rel="stylesheet" href="css/responsive.css?v=20261203-8">
-    <script type="module" src="js/main.js?v=20261207-2"></script>
+    <link rel="stylesheet" href="css/main.css?v=20261207-3">
+    <link rel="stylesheet" href="css/responsive.css?v=20261207-3">
+    <script type="module" src="js/main.js?v=20261207-3"></script>
   </head>
   <body>
     <main class="app-shell" id="app" data-status="loading">
@@ -106,7 +106,7 @@
               <div class="restaurant-table dining-table table-two" data-restaurant-table="2"><span class="table-number">TABLE 02</span><button class="table-action" type="button" data-table-action hidden><kbd>Space</kbd><span>Take a seat</span></button></div>
               <div class="restaurant-table dining-table table-three" data-restaurant-table="3"><span class="table-number">TABLE 03</span><button class="table-action" type="button" data-table-action hidden><kbd>Space</kbd><span>Take a seat</span></button></div>
               <div class="restaurant-table dining-table table-four" data-restaurant-table="4"><span class="table-number">TABLE 04</span><button class="table-action" type="button" data-table-action hidden><kbd>Space</kbd><span>Take a seat</span></button></div>
-              <div class="meal-display" data-meal-display hidden><div class="food-plate"><span></span></div><button class="food-action" type="button" data-food-action><kbd>Space</kbd></button></div>
+              <div class="meal-display" data-meal-display hidden><div class="food-plate"><span></span></div><button class="food-action" type="button" data-food-action><kbd>Space</kbd><span>eat</span></button></div>
               <div class="restaurant-player" data-restaurant-player><span></span><small>You</small></div>
               <div class="restaurant-staff" data-restaurant-staff><span></span><small>Staff</small></div>
               <div class="staff-tray" data-staff-tray hidden></div>
@@ -114,7 +114,6 @@
               <div class="restaurant-cashier" data-restaurant-cashier><span>CHECKOUT</span><button class="cashier-action" type="button" data-cashier-action hidden><kbd>Space</kbd><span>Pay</span></button></div>
               <div class="restaurant-entrance"><span>EXIT</span></div>
             </div>
-            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <section class="restaurant-hud" aria-live="polite">
               <h2 id="restaurant-title" data-restaurant-title>Find a table</h2>
               <p class="restaurant-status" data-restaurant-status>Walk close to any open table.</p>
@@ -150,7 +149,6 @@
               <div class="market-entrance"><span>EXIT</span></div>
               <button class="market-nearby-action" type="button" data-market-nearby-action hidden><kbd>Space</kbd><span>商品を見る</span></button>
             </div>
-            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="market-toast" data-market-toast role="status" hidden></div>
             <div class="market-mobile-controls" aria-label="Market movement controls">
               <button type="button" data-market-direction="up" aria-label="Move up">↑</button>
@@ -188,7 +186,6 @@
               <div class="station-player" data-station-player><span></span><small>You</small></div>
               <div class="station-entrance"><span>EXIT</span></div>
             </div>
-            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="station-toast" data-station-toast role="status" hidden></div>
             <div class="station-mobile-controls" aria-label="Station movement controls">
               <button type="button" data-station-direction="up" aria-label="Move up">↑</button><button type="button" data-station-direction="left" aria-label="Move left">←</button><button type="button" data-station-direction="down" aria-label="Move down">↓</button><button type="button" data-station-direction="right" aria-label="Move right">→</button>
@@ -209,7 +206,7 @@
               </div>
               <div class="hotel-guest-room" data-hotel-guest-room hidden>
                 <div class="hotel-window" aria-hidden="true"><i></i><i></i></div>
-                <div class="hotel-bed" data-hotel-bed><span>BED</span><button type="button" data-hotel-bed-action hidden><kbd>Space</kbd></button><div class="hotel-rest-progress"><i data-hotel-rest-progress></i></div></div>
+                <div class="hotel-bed" data-hotel-bed><span>BED</span><button type="button" data-hotel-bed-action hidden><kbd>Space</kbd><span>rest</span></button><div class="hotel-rest-progress"><i data-hotel-rest-progress></i></div></div>
                 <div class="hotel-phone" data-hotel-phone><span>☎</span><button type="button" data-hotel-phone-action hidden><kbd>Space</kbd><span>電話する</span></button></div>
                 <div class="hotel-thermostat" data-hotel-thermostat><b data-hotel-temperature>22°C</b><button type="button" data-hotel-thermostat-action hidden><kbd>Space</kbd><span>調整</span></button></div>
                 <div class="hotel-towels" data-hotel-towels hidden><span>▱ ▱</span><small>Extra towels</small></div>
@@ -218,7 +215,6 @@
               <div class="hotel-player" data-hotel-player><span></span><small>You</small></div>
               <div class="hotel-entrance"><span>EXIT</span></div>
             </div>
-            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="hotel-toast" data-hotel-toast role="status" hidden></div>
             <div class="hotel-mobile-controls" aria-label="Hotel movement controls">
               <button type="button" data-hotel-direction="up" aria-label="Move up">↑</button><button type="button" data-hotel-direction="left" aria-label="Move left">←</button><button type="button" data-hotel-direction="down" aria-label="Move down">↓</button><button type="button" data-hotel-direction="right" aria-label="Move right">→</button>
@@ -240,7 +236,6 @@
               <div class="mall-player" data-mall-player><span></span><small>You</small></div>
               <div class="mall-entrance"><span>EXIT</span></div>
             </div>
-            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="mall-toast" data-mall-toast role="status" hidden></div>
             <div class="mall-mobile-controls" aria-label="Mall movement controls">
               <button type="button" data-mall-direction="up" aria-label="Move up">↑</button><button type="button" data-mall-direction="left" aria-label="Move left">←</button><button type="button" data-mall-direction="down" aria-label="Move down">↓</button><button type="button" data-mall-direction="right" aria-label="Move right">→</button>
@@ -267,7 +262,6 @@
               <div class="karaoke-player" data-karaoke-player><span></span><small>You</small></div>
               <div class="karaoke-entrance"><span>EXIT</span></div>
             </div>
-            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="karaoke-toast" data-karaoke-toast role="status" hidden></div>
             <div class="karaoke-mobile-controls" aria-label="Karaoke movement controls">
               <button type="button" data-karaoke-direction="up" aria-label="Move up">↑</button><button type="button" data-karaoke-direction="left" aria-label="Move left">←</button><button type="button" data-karaoke-direction="down" aria-label="Move down">↓</button><button type="button" data-karaoke-direction="right" aria-label="Move right">→</button>
@@ -291,7 +285,6 @@
               <div class="venue-entrance"><span>EXIT</span></div>
               <button class="venue-nearby-action" type="button" data-venue-nearby-action hidden><kbd>Space</kbd><span>見る</span></button>
             </div>
-            <button class="exit-scene-button" type="button" data-action="exit-interior"><span aria-hidden="true">←</span> Back to the street</button>
             <div class="venue-toast" data-venue-toast role="status" hidden></div>
             <div class="venue-mobile-controls" aria-label="Interior movement controls">
               <button type="button" data-venue-direction="up" aria-label="Move up">↑</button><button type="button" data-venue-direction="left" aria-label="Move left">←</button><button type="button" data-venue-direction="down" aria-label="Move down">↓</button><button type="button" data-venue-direction="right" aria-label="Move right">→</button>

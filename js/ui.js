@@ -1,13 +1,14 @@
-import { initializeGame } from "./game.js?v=20261207-2";
+import { initializeGame } from "./game.js?v=20261207-3";
 import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261203-8";
 import { initializeInventory } from "./inventory.js";
+import { initializeInteractionUI, initializeInteriorExits } from "./interaction-ui.js?v=20261207-3";
 import { initializeHotel } from "./hotel.js?v=20261207-2";
 import { initializeKaraoke } from "./karaoke.js?v=20261207-2";
 import { initializeMall } from "./mall.js?v=20261207-2";
 import { readSavedPhrases } from "./lesson.js";
 import { initializeMarket } from "./market.js?v=20261207-2";
-import { initializeRestaurant } from "./restaurant.js?v=20261207-2";
-import { initializeStation } from "./station.js?v=20261207-2";
+import { initializeRestaurant } from "./restaurant.js?v=20261207-3";
+import { initializeStation } from "./station.js?v=20261207-3";
 import { initializeVenue } from "./venue.js?v=20261207-2";
 
 const screenNames = ["welcome", "language", "game"];
@@ -56,6 +57,7 @@ const encounters = {
 };
 
 export function initializeUI(app) {
+  initializeInteractionUI(app);
   const backdrop = app.querySelector(".backdrop");
   let activePanel = null;
   let selectedLanguage = "Japanese";
@@ -140,6 +142,14 @@ export function initializeUI(app) {
   mall = initializeMall(app, { inventory });
   hotel = initializeHotel(app, { inventory });
   station = initializeStation(app, { inventory, onExit: () => showScene("map") });
+
+  function exitInterior() {
+    practice?.leave();
+    restaurant.closeOverlay(); market.closeOverlay(); venue.closeOverlay(); karaoke.closeOverlay();
+    mall.closeOverlay(); hotel.closeOverlay(); station.closeOverlay();
+    showScene("map");
+  }
+  initializeInteriorExits(app, { onExit: exitInterior });
 
   function openEncounter(name) {
     if (name === "restaurant") {
@@ -284,16 +294,6 @@ export function initializeUI(app) {
       "go-home": () => showScreen("welcome"),
       "close-panel": closePanel,
       "game-interact": game.interact,
-      "exit-interior": () => {
-        restaurant.closeOverlay();
-        market.closeOverlay();
-        venue.closeOverlay();
-        karaoke.closeOverlay();
-        mall.closeOverlay();
-        hotel.closeOverlay();
-        station.closeOverlay();
-        showScene("map");
-      },
     };
 
     actions[actionButton.dataset.action]?.();
@@ -311,7 +311,7 @@ export function initializeUI(app) {
     else if (currentScene === "mall" && mall.closeOverlay()) return;
     else if (currentScene === "hotel" && hotel.closeOverlay()) return;
     else if (currentScene === "station" && station.closeOverlay()) return;
-    else if (currentScene !== "map") showScene("map");
+    else if (currentScene !== "map") return;
   });
 
   renderBag();

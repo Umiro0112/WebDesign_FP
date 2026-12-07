@@ -101,7 +101,11 @@ export function initializeStation(app, { inventory, onExit }) {
     else if (payment) pay();
     else if (event.target.closest("[data-station-ticket-done]")) { closeOverlay(); showToast(`${destination().platform}番線の改札へお進みください`); }
     else if (event.target.closest("[data-station-enter-platform]")) enterPlatform();
-    else if (event.target.closest("[data-station-finish]")) { tripComplete = true; closeOverlay(); onExit?.(); }
+    else if (event.target.closest("[data-station-finish]")) {
+      tripComplete = true; closeOverlay(); mode = "concourse"; room.className = "station-room is-concourse";
+      concourse.hidden = false; platform.hidden = true; clearInterval(countdownTimer); clearTimeout(arrivalTimer);
+      requestAnimationFrame(placeAtEntrance);
+    }
     else if (event.target.closest("[data-station-close-dialogue]")) closeOverlay();
   });
   document.addEventListener("keydown", (event) => { if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return; const direction = MOVE_KEYS[event.key]; if (direction) { event.preventDefault(); beginMove(direction, true); return; } if (event.code === "Space" && !event.repeat) { event.preventDefault(); interact(); } });
