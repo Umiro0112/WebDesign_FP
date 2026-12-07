@@ -1,4 +1,4 @@
-import { menuCategories, restaurantMenu } from "./restaurant-menu.js";
+import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=20261207-9";
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
@@ -307,9 +307,12 @@ export function initializeRestaurant(app) {
     const isJapanese = menuLanguage === "ja";
     return menuCategories.map((category) => `
       <section class="menu-section">
-        <h3>${isJapanese ? category.ja : category.en}</h3>
+        <h3><span>${isJapanese ? category.ja : category.en}</span><small>${isJapanese ? category.en : category.ja}</small></h3>
         <ul class="menu-list">
-          ${restaurantMenu.filter((item) => item.category === category.id).map((item) => `<li class="menu-item"><strong>${isJapanese ? item.ja : item.en}</strong><span>¥${item.price.toLocaleString("en-US")}</span></li>`).join("")}
+          ${restaurantMenu.filter((item) => item.category === category.id).map((item) => {
+            const column = item.sprite % 4, row = Math.floor(item.sprite / 4);
+            return `<li class="menu-item"><span class="menu-item-art" role="img" aria-label="${item.en}" style="--sprite-x:${column * 100 / 3}%;--sprite-y:${row * 100 / 3}%"></span><span class="menu-item-copy"><strong lang="${isJapanese ? "ja" : "en"}">${isJapanese ? item.ja : item.en}</strong><small lang="${isJapanese ? "en" : "ja"}">${isJapanese ? item.en : item.ja}</small></span><b>¥${item.price.toLocaleString("en-US")}</b></li>`;
+          }).join("")}
         </ul>
       </section>`).join("");
   }

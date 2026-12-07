@@ -1,4 +1,4 @@
-import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js";
+import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=20261207-9";
 
 const MOVE_SPEED = 235;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
@@ -9,6 +9,7 @@ const commonSpeech = {
   thanks: { ja: "ありがとうございました。またお越しくださいませ。", en: "Thank you very much. Please come again." },
 };
 const paymentMethods = [{ id: "cash", icon: "¥", ja: "現金", en: "Cash" }, { id: "card", icon: "▰", ja: "カード", en: "Card" }, { id: "mobile", icon: "▣", ja: "スマホ決済", en: "Mobile Payment" }];
+const cafeSprites = { "cafe-latte": 0, "iced-coffee": 1, cheesecake: 2 };
 
 function distanceToRect(rect, point) { const x = Math.max(rect.left, Math.min(point.x, rect.right)); const y = Math.max(rect.top, Math.min(point.y, rect.bottom)); return Math.hypot(point.x - x, point.y - y); }
 
@@ -88,7 +89,15 @@ export function initializeVenue(app, { inventory }) {
   function renderZone() {
     const zone = config.zones[selectedZone];
     const products = productsForVenueZone(venueId, zone.id);
-    modalContent.innerHTML = `<div class="market-product-layout"><section class="fixture-view"><header><p class="eyebrow">${zone.label}</p></header><div class="fixture-image" style="background-image:url('${zone.image}')">${products.map((item) => `<button class="product-hotspot${selectedProduct?.id === item.id ? " is-selected" : ""}" type="button" data-venue-product="${item.id}" aria-label="${item.en}" style="--x:${item.x}%;--y:${item.y}%;--w:${item.w}%;--h:${item.h}%"></button>`).join("")}</div></section><aside class="product-detail">${selectedProduct ? `<span class="product-detail-icon">${selectedProduct.icon}</span><h2 lang="ja">${selectedProduct.ja}</h2><p class="product-english">${selectedProduct.en}</p><strong>¥${selectedProduct.price.toLocaleString("en-US")}</strong><p lang="ja">${selectedProduct.description}</p><small>${selectedProduct.descriptionEn}</small><button class="primary-button venue-select-product" type="button" data-venue-select>これにする <small>Choose</small></button>` : '<span class="selection-cue">＋</span>'}</aside></div>`;
+    const cafeArt = (item, className = "") => {
+      const index = cafeSprites[item.id] ?? 0;
+      return `<span class="cafe-menu-art ${className}" role="img" aria-label="${item.en}" style="--cafe-sprite-x:${index * 50}%"></span>`;
+    };
+    const display = venueId === "cafe"
+      ? `<div class="cafe-paper-menu"><header><p>喫茶ひなた</p><h2>お品書き</h2><small>COFFEE · SWEETS</small></header><div class="cafe-menu-cards">${products.map((item) => `<button class="cafe-menu-card${selectedProduct?.id === item.id ? " is-selected" : ""}" type="button" data-venue-product="${item.id}">${cafeArt(item)}<span><strong lang="ja">${item.ja}</strong><small lang="en">${item.en}</small></span><b>¥${item.price.toLocaleString("en-US")}</b></button>`).join("")}</div></div>`
+      : `<div class="fixture-image" style="background-image:url('${zone.image}')">${products.map((item) => `<button class="product-hotspot${selectedProduct?.id === item.id ? " is-selected" : ""}" type="button" data-venue-product="${item.id}" aria-label="${item.en}" style="--x:${item.x}%;--y:${item.y}%;--w:${item.w}%;--h:${item.h}%"></button>`).join("")}</div>`;
+    const detailArt = selectedProduct ? (venueId === "cafe" ? cafeArt(selectedProduct, "is-detail") : `<span class="product-detail-icon">${selectedProduct.icon}</span>`) : "";
+    modalContent.innerHTML = `<div class="market-product-layout"><section class="fixture-view"><header><p class="eyebrow">${zone.label}</p></header>${display}</section><aside class="product-detail">${selectedProduct ? `${detailArt}<h2 lang="ja">${selectedProduct.ja}</h2><p class="product-english">${selectedProduct.en}</p><strong>¥${selectedProduct.price.toLocaleString("en-US")}</strong><p lang="ja">${selectedProduct.description}</p><small>${selectedProduct.descriptionEn}</small><button class="primary-button venue-select-product" type="button" data-venue-select>これにする <small>Choose</small></button>` : '<span class="selection-cue">＋</span>'}</aside></div>`;
   }
 
   function productCard() { return selectedProduct ? `<article class="venue-selected-item"><span>${selectedProduct.icon}</span><div><strong lang="ja">${selectedProduct.ja}</strong><small>${selectedProduct.en}</small></div><b>¥${selectedProduct.price.toLocaleString("en-US")}</b></article>` : ""; }

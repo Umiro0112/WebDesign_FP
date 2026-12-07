@@ -7,9 +7,9 @@ import { initializeKaraoke } from "./karaoke.js?v=20261207-2";
 import { initializeMall } from "./mall.js?v=20261207-2";
 import { readSavedPhrases } from "./lesson.js";
 import { initializeMarket } from "./market.js?v=20261207-2";
-import { initializeRestaurant } from "./restaurant.js?v=20261207-7";
+import { initializeRestaurant } from "./restaurant.js?v=20261207-9";
 import { initializeStation } from "./station.js?v=20261207-3";
-import { initializeVenue } from "./venue.js?v=20261207-2";
+import { initializeVenue } from "./venue.js?v=20261207-9";
 
 const screenNames = ["welcome", "language", "game"];
 

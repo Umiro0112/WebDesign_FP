@@ -2,10 +2,8 @@ const product = (id, venue, zone, icon, ja, en, price, description, descriptionE
 
 export const venueProducts = [
   product("cafe-latte", "cafe", "menu", "☕", "カフェラテ", "Cafe Latte", 520, "エスプレッソとミルクの定番ドリンク。", "Espresso with steamed milk.", "drink", "Mood +10", 8, 12, 18, 25),
-  product("matcha-latte", "cafe", "menu", "🍵", "抹茶ラテ", "Matcha Latte", 560, "香り豊かな抹茶とミルク。", "Matcha blended with milk.", "drink", "Mood +12", 29, 12, 18, 25),
   product("iced-coffee", "cafe", "menu", "🧊", "アイスコーヒー", "Iced Coffee", 450, "すっきりした深煎りコーヒー。", "Chilled dark-roast coffee.", "drink", "Energy +12", 51, 12, 18, 25),
   product("cheesecake", "cafe", "menu", "🍰", "チーズケーキ", "Cheesecake", 620, "濃厚でなめらかなケーキ。", "Rich and smooth cheesecake.", "food", "Mood +14", 18, 58, 22, 25),
-  product("butter-croissant", "cafe", "menu", "🥐", "バタークロワッサン", "Butter Croissant", 380, "焼きたてのサクサク生地。", "Fresh, flaky pastry.", "food", "Hunger +10", 56, 58, 22, 25),
 
   product("mystery-novel", "bookstore", "fiction", "📕", "ミステリー小説", "Mystery Novel", 880, "東京を舞台にした推理小説。", "A mystery set in Tokyo.", "book", "", 8, 14, 20, 28),
   product("short-stories", "bookstore", "fiction", "📘", "短編集", "Short Stories", 760, "日常を描いた読みやすい短編集。", "Accessible stories about daily life.", "book", "", 31, 14, 20, 28),
