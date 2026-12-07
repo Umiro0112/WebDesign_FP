@@ -44,7 +44,7 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   let response = null;
   let activePhrase = null;
 
-  if (!overlay || !content || !launcher) return { start() {}, close() { return false; }, leave() {}, isOpen() { return false; } };
+  if (!overlay || !content || !launcher) return { start() {}, prepare() {}, open() {}, close() { return false; }, leave() {}, isOpen() { return false; } };
 
   function isJapanese() { return (getLanguage?.() || "Japanese") === "Japanese"; }
   function isOpen() { return !overlay.hidden; }
@@ -123,7 +123,8 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   function reset() { stepIndex = -1; selectedBranch = null; selectedChoice = null; builtTokens = []; solved = false; response = null; activePhrase = null; renderBranch(); }
   function open() { if (!config || !isJapanese()) return; overlay.hidden = false; app.dataset.practiceOpen = "true"; reset(); }
   function close() { if (overlay.hidden) return false; overlay.hidden = true; delete app.dataset.practiceOpen; return true; }
-  function start(nextVenue) { venueId = nextVenue; config = dialoguePracticeData[venueId]; launcher.hidden = !config || !isJapanese(); if (config && isJapanese()) open(); else close(); }
+  function prepare(nextVenue) { venueId = nextVenue; config = dialoguePracticeData[venueId]; launcher.hidden = true; close(); }
+  function start(nextVenue) { prepare(nextVenue); open(); }
   function leave() { close(); launcher.hidden = true; config = null; venueId = null; }
 
   content.addEventListener("click", (event) => {
@@ -143,5 +144,5 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   launcher.addEventListener("click", open); closeButton.addEventListener("click", close); overlay.addEventListener("click", (event) => { if (event.target === overlay) close(); });
   document.addEventListener("keydown", (event) => { if (!isOpen()) return; if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); close(); return; } if (!event.target.matches("input, textarea")) event.stopImmediatePropagation(); }, true);
 
-  return { start, close, leave, isOpen };
+  return { start, prepare, open, close, leave, isOpen };
 }

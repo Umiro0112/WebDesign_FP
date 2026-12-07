@@ -24,6 +24,73 @@ export function initializeInteractionUI(app) {
   }))).observe(app, { childList: true, subtree: true });
 }
 
+export function initializeInteriorDialogueTriggers(app, { onTalk }) {
+  const configs = [
+    ["restaurant", ".restaurant-room", "[data-restaurant-player]", "[data-restaurant-staff]", "[data-restaurant-overlay]"],
+    ["market", "[data-market-room]", "[data-market-player]", "[data-market-staff]", "[data-market-overlay]"],
+    ["venue", "[data-venue-room]", "[data-venue-player]", "[data-venue-staff]", "[data-venue-overlay]"],
+    ["station", "[data-station-room]", "[data-station-player]", ".station-staff", "[data-station-overlay]"],
+    ["hotel", "[data-hotel-room]", "[data-hotel-player]", ".hotel-staff", "[data-hotel-overlay]"],
+    ["mall", "[data-mall-room]", "[data-mall-player]", "[data-mall-staff]", "[data-mall-overlay]"],
+    ["karaoke", "[data-karaoke-room]", "[data-karaoke-player]", ".karaoke-staff", "[data-karaoke-overlay]"],
+  ].map(([name, roomSelector, playerSelector, staffSelector, overlaySelector]) => {
+    const scene = app.querySelector(`[data-scene="${name}"]`);
+    const room = scene?.querySelector(roomSelector);
+    const player = scene?.querySelector(playerSelector);
+    const staff = scene?.querySelector(staffSelector);
+    const overlay = scene?.querySelector(overlaySelector);
+    if (!scene || !room || !player || !staff) return null;
+    const prompt = document.createElement("button");
+    prompt.type = "button";
+    prompt.className = "scene-talk-prompt";
+    prompt.hidden = true;
+    prompt.innerHTML = '<kbd>Space</kbd><span>talk</span>';
+    room.append(prompt);
+    return { name, scene, room, player, staff, overlay, prompt };
+  }).filter(Boolean);
+  let venueId = null;
+  let talked = false;
+
+  function activeSceneName() {
+    if (["cafe", "bookstore", "pharmacy"].includes(venueId)) return "venue";
+    if (venueId === "shopping-mall") return "mall";
+    return venueId;
+  }
+
+  function update(config) {
+    const { scene, room, player, staff, overlay, prompt } = config;
+    const unavailable = scene.hidden || config.name !== activeSceneName() || talked || !staff.getClientRects().length || (overlay && !overlay.hidden) || app.dataset.practiceOpen === "true" || app.dataset.inventoryOpen === "true";
+    if (unavailable) { prompt.hidden = true; return; }
+    const roomRect = room.getBoundingClientRect();
+    const playerRect = player.getBoundingClientRect();
+    const staffRect = staff.getBoundingClientRect();
+    const point = { x: playerRect.left + playerRect.width / 2, y: playerRect.top + playerRect.height / 2 };
+    const nearestX = Math.max(staffRect.left, Math.min(point.x, staffRect.right));
+    const nearestY = Math.max(staffRect.top, Math.min(point.y, staffRect.bottom));
+    prompt.hidden = Math.hypot(point.x - nearestX, point.y - nearestY) > 130;
+    if (!prompt.hidden) {
+      prompt.style.left = `${point.x - roomRect.left}px`;
+      prompt.style.top = `${playerRect.top - roomRect.top - 8}px`;
+    }
+  }
+  function updateAll() { configs.forEach(update); }
+  function talk() {
+    const active = configs.find((config) => !config.prompt.hidden);
+    if (!active || talked) return false;
+    talked = true; updateAll(); onTalk?.(); return true;
+  }
+  configs.forEach((config) => config.prompt.addEventListener("click", talk));
+  document.addEventListener("keydown", (event) => {
+    if (event.code !== "Space" || event.repeat || event.target.matches("input, textarea, select")) return;
+    updateAll();
+    if (!configs.some((config) => !config.prompt.hidden)) return;
+    event.preventDefault(); event.stopImmediatePropagation(); talk();
+  }, true);
+  function tick() { updateAll(); requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  return { prepare(nextVenue) { venueId = nextVenue; talked = false; updateAll(); } };
+}
+
 export function initializeInteriorExits(app, { onExit }) {
   const configs = [
     ["restaurant", ".restaurant-room", "[data-restaurant-player]", ".restaurant-entrance", "[data-restaurant-overlay]"],

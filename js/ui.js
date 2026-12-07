@@ -1,13 +1,13 @@
 import { initializeGame } from "./game.js?v=20261207-3";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261203-8";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261207-5";
 import { initializeInventory } from "./inventory.js";
-import { initializeInteractionUI, initializeInteriorExits } from "./interaction-ui.js?v=20261207-4";
+import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=20261207-7";
 import { initializeHotel } from "./hotel.js?v=20261207-2";
 import { initializeKaraoke } from "./karaoke.js?v=20261207-2";
 import { initializeMall } from "./mall.js?v=20261207-2";
 import { readSavedPhrases } from "./lesson.js";
 import { initializeMarket } from "./market.js?v=20261207-2";
-import { initializeRestaurant } from "./restaurant.js?v=20261207-4";
+import { initializeRestaurant } from "./restaurant.js?v=20261207-7";
 import { initializeStation } from "./station.js?v=20261207-3";
 import { initializeVenue } from "./venue.js?v=20261207-2";
 
@@ -150,55 +150,56 @@ export function initializeUI(app) {
     showScene("map");
   }
   initializeInteriorExits(app, { onExit: exitInterior });
+  const dialogueTriggers = initializeInteriorDialogueTriggers(app, { onTalk: () => practice.open() });
 
   function openEncounter(name) {
     if (name === "restaurant") {
       closePanel();
       showScene("restaurant");
       restaurant.start();
-      practice.start(name);
+      practice.prepare(name); dialogueTriggers.prepare(name);
       return;
     }
     if (name === "market") {
       closePanel();
       showScene("market");
       market.start();
-      practice.start(name);
+      practice.prepare(name); dialogueTriggers.prepare(name);
       return;
     }
     if (["cafe", "bookstore", "pharmacy"].includes(name)) {
       closePanel();
       showScene("venue");
       venue.start(name);
-      practice.start(name);
+      practice.prepare(name); dialogueTriggers.prepare(name);
       return;
     }
     if (name === "karaoke") {
       closePanel();
       showScene("karaoke");
       karaoke.start();
-      practice.start(name);
+      practice.prepare(name); dialogueTriggers.prepare(name);
       return;
     }
     if (name === "shopping-mall") {
       closePanel();
       showScene("mall");
       mall.start();
-      practice.start(name);
+      practice.prepare(name); dialogueTriggers.prepare(name);
       return;
     }
     if (name === "hotel") {
       closePanel();
       showScene("hotel");
       hotel.start();
-      practice.start(name);
+      practice.prepare(name); dialogueTriggers.prepare(name);
       return;
     }
     if (name === "station") {
       closePanel();
       showScene("station");
       station.start();
-      practice.start(name);
+      practice.prepare(name); dialogueTriggers.prepare(name);
       return;
     }
 

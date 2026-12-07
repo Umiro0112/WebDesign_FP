@@ -210,7 +210,7 @@ export function initializeRestaurant(app) {
   function setTableAction(table, label, visible) {
     const action = table.querySelector("[data-table-action]");
     action.hidden = !visible;
-    action.querySelector("span").textContent = label;
+    action.querySelector(":scope > span:last-child").textContent = label;
   }
 
   function updateNearbyAction() {
@@ -239,7 +239,7 @@ export function initializeRestaurant(app) {
     if (stage === "checkout-walk") {
       nearbyCashier = distanceToRect(elementBounds(cashier), position) <= 70;
       cashierAction.hidden = !nearbyCashier;
-      cashierAction.querySelector("span").textContent = menuLanguage === "ja" ? "お会計" : "Pay";
+      cashierAction.querySelector(":scope > span:last-child").textContent = menuLanguage === "ja" ? "お会計" : "Pay";
     }
   }
 
@@ -400,7 +400,6 @@ export function initializeRestaurant(app) {
     renderHud();
     updateNearbyAction();
     if (overlayMode === "service") renderServicePanel();
-    else if (isActive()) window.setTimeout(() => openOverlay("service"), 850);
   }
 
   function confirmOrder(item) {

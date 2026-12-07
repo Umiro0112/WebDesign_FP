@@ -56,7 +56,7 @@
   .restaurant-hud { top: .5rem; right: .5rem; bottom: auto; left: auto; width: min(22rem, 46vw); padding: .7rem; }.restaurant-hud h2 { font-size: 1.35rem; }.restaurant-status { margin: .25rem 0 .45rem; font-size: .7rem; }.restaurant-control-hint { min-height: 2rem; padding: .35rem .5rem; }
   .restaurant-counter { top: 10%; height: 22%; }.restaurant-stool { top: 37%; transform: scale(.7); }.service-table { right: 8%; bottom: 7%; width: 10rem; height: 6.5rem; }.seated-player { right: 30%; bottom: 2%; }.staff-bubble { top: 39%; }
   .restaurant-modal { max-height: calc(100vh - 1rem); padding: .8rem; }.menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1rem; padding-top: .7rem; }.menu-item { padding: .25rem 0; font-size: .68rem; }
-  .practice-modal { max-height: calc(100vh - 1rem); padding: .8rem; }.practice-header { margin-bottom: .65rem; }.practice-conversation { gap: .55rem; }.practice-line { padding: .65rem .8rem; }.practice-line h2 { font-size: clamp(1.35rem, 4.5vh, 2rem); }.practice-choice-grid button { min-height: 4.2rem; }.practice-built-line { min-height: 3.6rem; }
+  .practice-modal { width: 100%; max-height: calc(100vh - 1rem); padding: .8rem; }.practice-header { margin-bottom: .65rem; }.practice-conversation { gap: .55rem; }.practice-line { padding: .65rem .8rem; }.practice-line h2 { font-size: clamp(1.35rem, 4.5vh, 2rem); }.practice-choice-grid button { min-height: 4.2rem; }.practice-built-line { min-height: 3.6rem; }
 }
 
 @media (max-width: 48rem) {
