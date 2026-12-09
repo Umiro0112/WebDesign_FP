@@ -6,7 +6,7 @@ import {activeLanguage} from './locale-core.js?v=stay-36';
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 
-const MOVE_SPEED = 235;
+const MOVE_SPEED = 188;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
 const VECTORS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 const payments = [{ id: "cash", icon: "¥", ja: "現金", en: "Cash" }, { id: "card", icon: "▰", ja: "カード", en: "Card" }, { id: "mobile", icon: "▣", ja: "スマホ決済", en: "Mobile Payment" }];
@@ -91,7 +91,7 @@ export function initializeMall(app, { inventory }) {
   function closeOverlay() { if (overlay.hidden) return false; if (paying) return true; overlay.hidden = true; return true; }
   function interact() { if (!overlay.hidden) { closeOverlay(); return; } if (nearestStore) openStore(nearestStore.dataset.mallStore); }
   function loop(time) { const elapsed = Math.min((time - lastTime) / 1000 || 0, .04); lastTime = time; if (canMove() && pressed.size) { const vector = [...pressed].reduce((sum, d) => ({ x: sum.x + VECTORS[d].x, y: sum.y + VECTORS[d].y }), { x: 0, y: 0 }); const length = Math.hypot(vector.x, vector.y) || 1; moveBy(vector.x / length * MOVE_SPEED * elapsed, vector.y / length * MOVE_SPEED * elapsed); } requestAnimationFrame(loop); }
-  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressed.has(direction)) moveBy(VECTORS[direction].x * 11, VECTORS[direction].y * 11); pressed.add(direction); }
+  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressed.has(direction)) moveBy(VECTORS[direction].x * 8.8, VECTORS[direction].y * 8.8); pressed.add(direction); }
   function stopMove(direction) { pressed.delete(direction); }
 
   stores.forEach((store) => store.addEventListener("click", () => { if (store === nearestStore && canMove()) openStore(store.dataset.mallStore); }));

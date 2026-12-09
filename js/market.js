@@ -5,7 +5,7 @@ import { playerState } from "./player-state.js?v=pause-18";
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 
-const MOVE_SPEED = 235;
+const MOVE_SPEED = 188;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
 const VECTORS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 const LOCALES = { Japanese: "ja", Spanish: "es", French: "fr", German: "de", Chinese: "zh" };
@@ -224,7 +224,7 @@ export function initializeMarket(app, { inventory, getLanguage }) {
     }
     requestAnimationFrame(movementLoop);
   }
-  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressedDirections.has(direction)) moveBy(VECTORS[direction].x * 11, VECTORS[direction].y * 11); pressedDirections.add(direction); }
+  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressedDirections.has(direction)) moveBy(VECTORS[direction].x * 8.8, VECTORS[direction].y * 8.8); pressedDirections.add(direction); }
   function stopMove(direction) { pressedDirections.delete(direction); }
 
   fixtures.forEach((fixture) => fixture.addEventListener("click", () => { if (canMove() && nearestFixture === fixture) openFixture(fixture.dataset.marketFixture); }));

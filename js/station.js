@@ -5,7 +5,7 @@ import { gamePrice } from "./game-prices.js?v=pause-18";
 import {L,activeLanguage} from './locale-core.js?v=stay-36';
 import {stationText,stationPayments,renderTicketScreen} from './station-ui.js?v=station-29';
 
-const MOVE_SPEED = 235;
+const MOVE_SPEED = 188;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
 const VECTORS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 const destinations = {
@@ -109,7 +109,7 @@ export function initializeStation(app, { inventory, onExit }) {
   function closeOverlay() { if (overlay.hidden) return false; if (paying||traveling) return true; overlay.hidden = true;updateNearby(); return true; }
   function interact() { if(traveling)return;if (!overlay.hidden) { closeOverlay(); return; } if (mode === "concourse") { if(nearStaff)openHelp();else if (nearMap) {overlayMode='route';renderRouteMap();} else if (nearMachine) openMachine(); else if (nearGate) openGate(); } else { if (nearTrain) boardTrain(); else if (nearBoard) openBoard(); } }
   function loop(time) { const elapsed = Math.min((time - lastTime) / 1000 || 0, .04); lastTime = time; if (canMove() && pressed.size) { const vector = [...pressed].reduce((sum, d) => ({ x: sum.x + VECTORS[d].x, y: sum.y + VECTORS[d].y }), { x: 0, y: 0 }); const length = Math.hypot(vector.x, vector.y) || 1; moveBy(vector.x / length * MOVE_SPEED * elapsed, vector.y / length * MOVE_SPEED * elapsed); } requestAnimationFrame(loop); }
-  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressed.has(direction)) moveBy(VECTORS[direction].x * 11, VECTORS[direction].y * 11); pressed.add(direction); }
+  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressed.has(direction)) moveBy(VECTORS[direction].x * 8.8, VECTORS[direction].y * 8.8); pressed.add(direction); }
   function stopMove(direction) { pressed.delete(direction); }
 
   map.addEventListener("click", () => {if(nearMap){overlayMode='route';renderRouteMap();}});machine.querySelectorAll('[data-station-terminal]').forEach(button=>button.addEventListener('click',()=>nearMachine&&openMachine()));helpAction.addEventListener('click',()=>nearStaff&&openHelp()); machineAction.addEventListener("click", ()=>nearMachine&&openMachine()); gateAction.addEventListener("click", ()=>nearGate&&openGate()); boardAction.addEventListener("click", openBoard); trainAction.addEventListener("click", boardTrain); app.querySelector("[data-station-close]").addEventListener("click", closeOverlay); overlay.addEventListener("click", (event) => { if (event.target === overlay) closeOverlay(); });

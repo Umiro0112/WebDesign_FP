@@ -6,7 +6,7 @@ import {activeLanguage} from './locale-core.js?v=stay-36';
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 
-const MOVE_SPEED = 235;
+const MOVE_SPEED = 188;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
 const VECTORS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 const commonSpeech = {
@@ -230,7 +230,7 @@ export function initializeVenue(app, { inventory }) {
 
   function interact() { if (!overlay.hidden) { if (venueId === "bookstore" && overlayMode === "zone" && bookstore.isConfirm()) bookstore.reserve(); else if (venueId === "pharmacy" && overlayMode === "purchase-confirm") reservePharmacyPurchase(); else if (venueId === "pharmacy" && overlayMode === "zone" && selectedProduct) askPharmacyPurchase(); else closeOverlay(); return; } if (venueId === "cafe" && cafeSeat) { if (cafeCarried) cafeEating = true; else standFromCafeSeat(); return; } const seat = venueId === "cafe" && cafeSeats.find((item) => !item.querySelector("button").hidden); if (nearPickup && pickupReady) openPickup(); else if (nearCounter) openCounter(); else if (nearestZone) openZone(Number(nearestZone.dataset.venueZone)); else if (seat) sitAtCafe(seat); }
   function movementLoop(time) { const elapsed = Math.min((time - previousMoveTime) / 1000 || 0, .04); previousMoveTime = time; if (canMove() && pressedDirections.size) { const vector = [...pressedDirections].reduce((sum, d) => ({ x: sum.x + VECTORS[d].x, y: sum.y + VECTORS[d].y }), { x: 0, y: 0 }); const length = Math.hypot(vector.x, vector.y) || 1; moveBy(vector.x / length * MOVE_SPEED * elapsed, vector.y / length * MOVE_SPEED * elapsed); } requestAnimationFrame(movementLoop); }
-  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressedDirections.has(direction)) moveBy(VECTORS[direction].x * 11, VECTORS[direction].y * 11); pressedDirections.add(direction); }
+  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressedDirections.has(direction)) moveBy(VECTORS[direction].x * 8.8, VECTORS[direction].y * 8.8); pressedDirections.add(direction); }
   function stopMove(direction) { pressedDirections.delete(direction); }
 
   function cafeTotal() {

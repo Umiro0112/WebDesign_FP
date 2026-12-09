@@ -1,4 +1,4 @@
-import { initializeUI } from "./ui.js?v=songs-41";
+import { initializeUI } from "./ui.js?v=walk-43";
 import { initializeStreetDecor } from './street-decor.js?v=solid-25';
 import { initializeBuildingFacades } from './building-facades.js?v=lights-38';
 import {initializeLocale} from './locale-core.js?v=stay-36';

@@ -6,7 +6,7 @@ import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
-const MOVE_SPEED = 235;
+const MOVE_SPEED = 188;
 const EATING_RATE = 28;
 const EATING_DECAY = 7;
 
@@ -604,7 +604,7 @@ export function initializeRestaurant(app) {
 
   function beginMoving(direction, immediate = false) {
     if (!VECTORS[direction] || !canMove()) return;
-    if (immediate && !pressedDirections.has(direction)) moveBy(VECTORS[direction].x * 11, VECTORS[direction].y * 11);
+    if (immediate && !pressedDirections.has(direction)) moveBy(VECTORS[direction].x * 8.8, VECTORS[direction].y * 8.8);
     pressedDirections.add(direction);
   }
 

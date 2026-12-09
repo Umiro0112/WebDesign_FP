@@ -7,7 +7,7 @@ import { gamePrice } from "./game-prices.js?v=pause-18";
 import { karaokeSongs as songs, songCover } from "./karaoke-songs.js?v=songs-40";
 import { L, localeCodes } from "./locale-core.js?v=stay-36";
 
-const MOVE_SPEED = 235;
+const MOVE_SPEED = 188;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
 const VECTORS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 const payments = [{ id: "cash", icon: "¥", ja: "現金", en: "Cash" }, { id: "card", icon: "▰", ja: "カード", en: "Card" }, { id: "mobile", icon: "▣", ja: "スマホ決済", en: "Mobile Payment" }];
@@ -137,7 +137,7 @@ export function initializeKaraoke(app, { inventory }) {
     }
     requestAnimationFrame(loop);
   }
-  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressed.has(direction)) moveBy(VECTORS[direction].x * 11, VECTORS[direction].y * 11); pressed.add(direction); }
+  function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressed.has(direction)) moveBy(VECTORS[direction].x * 8.8, VECTORS[direction].y * 8.8); pressed.add(direction); }
   function stopMove(direction) { pressed.delete(direction); }
 
   modalContent.addEventListener("click", (event) => {

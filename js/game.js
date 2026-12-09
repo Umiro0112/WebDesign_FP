@@ -30,7 +30,7 @@ const MAP_LABELS = {
 };
 
 const START_POSITION = { x: 1680, y: 900 };
-const MOVE_SPEED = 285;
+const MOVE_SPEED = 228;
 const CAMERA_EASING = 9;
 
 function clamp(value, minimum, maximum) {
@@ -226,7 +226,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   function beginMoving(direction, moveImmediately = false) {
     if (!VECTORS[direction] || isPaused()) return;
     if (moveImmediately && !pressedDirections.has(direction)) {
-      moveBy(VECTORS[direction].x * 12, VECTORS[direction].y * 12);
+      moveBy(VECTORS[direction].x * 9.6, VECTORS[direction].y * 9.6);
     }
     pressedDirections.add(direction);
   }
