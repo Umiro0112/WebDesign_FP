@@ -1,3 +1,4 @@
+import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
 import { initializeBookstore } from "./bookstore.js?v=tasks-64";
@@ -390,5 +391,6 @@ export function initializeVenue(app, { inventory }) {
     }, 6000);
     return false;
   }
+  initializeInteriorTap(app,{room,scene,getPosition:()=>position,setPosition:p=>{position=p;renderPlayer();updateNearby();},canMove,isBlocked,getObstacles:()=>[...activeZones(),counter,...(pickup.hidden?[]:[pickup]),...(venueId==="cafe"?cafeSeats:[])],getMargins:()=>({halfX:playerBody.offsetWidth/2+5,halfY:playerBody.offsetHeight/2+5}),speed:MOVE_SPEED,pressed:pressedDirections});
   return { start, closeOverlay, requestExit };
 }

@@ -1,3 +1,4 @@
+import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneInterval as setInterval, clearSceneInterval as clearInterval, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 import { playerState } from "./player-state.js?v=tasks-64";
@@ -136,5 +137,6 @@ export function initializeStation(app, { inventory, onExit }) {
   window.addEventListener("blur", () => pressed.clear()); window.addEventListener("resize", () => { if (!roomSize.width) return; const next = { width: room.clientWidth, height: room.clientHeight }; position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby(); });
   function start() {if(paying){requestAnimationFrame(placeAtEntrance);return;}visit++;traveling=false;paying=false;clearTimeout(travelTimer);loading.hidden=true;delete app.dataset.stationTraveling;app.querySelector('[data-station-booth-sign]').textContent=t('booth');helpAction.querySelector(':scope > span:last-child').textContent=t('talk');staff.setAttribute('aria-label',t('talk')); if (tripComplete) { destinationId = null; ticketType = "one-way"; passengers = 1; hasTicket = false;ticketCollected=false; tripComplete = false; route.hidden = true;gateLabel.textContent=t('gate'); } mode = "concourse"; room.className = "station-room is-concourse"; concourse.hidden = false; platform.hidden = true; clearInterval(countdownTimer); clearTimeout(arrivalTimer); closeOverlay(); requestAnimationFrame(placeAtEntrance); }
   requestAnimationFrame(loop);
+  initializeInteriorTap(app,{room,scene,getPosition:()=>position,setPosition:p=>{position=p;renderPlayer();updateNearby();},canMove,isBlocked,getObstacles:()=>(mode==="concourse"?[map,machine,gates,booth]:[board]),getMargins:()=>({}),speed:MOVE_SPEED,pressed:pressed});
   return { start, closeOverlay,openHelp,requestExit:()=>!paying&&!traveling };
 }

@@ -1,28 +1,24 @@
 import { sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 export function initializeInteractionUI(app) {
+  const media=matchMedia('(pointer:coarse), (max-width:64rem)');
+  const labels={Japanese:['タップ','長押し'],Spanish:['Toca','Mantén pulsado'],French:['Toucher','Maintenir'],German:['Tippen','Gedrückt halten'],Chinese:['点击','长按']};
   function formatSpaceKey(kbd) {
-    if (kbd.dataset.spaceFormatted || kbd.textContent.trim().toLowerCase() !== "space") return;
-    kbd.dataset.spaceFormatted = "true";
-    kbd.classList.add("space-key");
-    kbd.setAttribute("aria-label", "Space key");
-    kbd.innerHTML = '<span aria-hidden="true"></span>';
-
-    const parent = kbd.parentElement;
-    const actionLabel = parent?.querySelector(":scope > [data-interaction-label]");
-    if (actionLabel && actionLabel.compareDocumentPosition(kbd) & Node.DOCUMENT_POSITION_FOLLOWING) parent.append(actionLabel);
-    kbd.insertAdjacentHTML("beforebegin", '<span class="key-lead">Press</span>');
-    kbd.insertAdjacentHTML("afterend", '<span class="key-to">to</span>');
+    if(!kbd.dataset.spaceFormatted){
+      if(kbd.textContent.trim().toLowerCase()!=='space')return;
+      kbd.dataset.spaceFormatted='true';kbd.classList.add('space-key');kbd.setAttribute('aria-label','Space key');kbd.innerHTML='<span aria-hidden="true"></span>';
+      const parent=kbd.parentElement,actionLabel=parent?.querySelector(':scope > [data-interaction-label]');
+      if(actionLabel&&actionLabel.compareDocumentPosition(kbd)&Node.DOCUMENT_POSITION_FOLLOWING)parent.append(actionLabel);
+      kbd.insertAdjacentHTML('beforebegin','<span class="key-lead">Press</span><span class="tap-hint" data-locale-ignore></span>');
+      kbd.insertAdjacentHTML('afterend','<span class="key-to">to</span>');
+    }
+    const parent=kbd.parentElement,hint=parent.querySelector(':scope > .tap-hint');
+    const hold=parent.matches('[data-food-action],[data-karaoke-mic-action]')||parent.matches('[data-cafe-seat-action]')&&/食べ|Essen|Comer|Manger|吃/.test(parent.textContent);
+    const text=(labels[app.dataset.learningLanguage]||labels.Japanese)[hold?1:0];if(hint&&hint.textContent!==text)hint.textContent=text;
   }
-
-  function scan(root = app) {
-    if (root.matches?.("kbd")) formatSpaceKey(root);
-    root.querySelectorAll?.("kbd").forEach(formatSpaceKey);
-  }
-
-  scan();
-  new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
-    if (node.nodeType === Node.ELEMENT_NODE) scan(node);
-  }))).observe(app, { childList: true, subtree: true });
+  function scan(root=app){if(root.matches?.('kbd'))formatSpaceKey(root);root.querySelectorAll?.('kbd').forEach(formatSpaceKey);}
+  function sync(){app.dataset.inputMode=media.matches?'touch':'keyboard';scan();}
+  sync();media.addEventListener('change',sync);
+  new MutationObserver(records=>{for(const record of records){if(record.type==='attributes'){sync();continue;}record.addedNodes.forEach(node=>{if(node.nodeType===Node.ELEMENT_NODE)scan(node.parentElement||node);});}}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['data-learning-language']});
 }
 
 export function initializeInteriorDialogueTriggers(app, { onTalk }) {

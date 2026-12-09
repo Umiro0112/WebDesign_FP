@@ -1,3 +1,4 @@
+import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 import { playerState } from "./player-state.js?v=tasks-64";
@@ -200,5 +201,6 @@ export function initializeHotel(app, { inventory }) {
   window.addEventListener("blur", () => { pressed.clear(); }); window.addEventListener("resize", () => { if (!roomSize.width) return; const next = { width: room.clientWidth, height: room.clientHeight }; position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby(); });
   function start() { elevatorAction.querySelector(':scope > span:last-child').textContent=t('elevator');const held=inventory.get("hotel-room-key");if(held){checkedIn=true;checkoutComplete=false;const booking=held.data||{};roomType=roomRates[booking.roomType]?booking.roomType:"single";nights=Math.min(3,Math.max(1,Number(booking.nights)||1));guestName=typeof booking.guestName==="string"?booking.guestName:"";}else if(checkedIn||checkoutComplete){checkedIn=false;checkoutComplete=false;slept=false;passportChecked=false;stage="reservation";} mode = "lobby"; room.className = "hotel-room is-lobby"; lobby.hidden = false; guestRoom.hidden = true; closeOverlay(); requestAnimationFrame(placeAtEntrance); }
   requestAnimationFrame(loop);
+  initializeInteriorTap(app,{room,scene,getPosition:()=>position,setPosition:p=>{position=p;renderPlayer();updateNearby();},canMove,isBlocked,getObstacles:()=>(mode==="lobby"?[desk,elevator]:[bed]),getMargins:()=>({}),speed:MOVE_SPEED,pressed:pressed});
   return { start, closeOverlay, openDesk };
 }

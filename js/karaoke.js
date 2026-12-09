@@ -1,3 +1,4 @@
+import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 import { karaokeReceptionQuiz } from "./karaoke-reception.js?v=tasks-64";
@@ -170,5 +171,6 @@ export function initializeKaraoke(app, { inventory }) {
   window.addEventListener("resize", () => { if (!roomSize.width) return; const next = { width: room.clientWidth, height: room.clientHeight }; position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby(); });
   function start() { mode = "reception"; stage = checkedIn ? "complete" : "party"; room.className = "karaoke-room is-reception"; reception.hidden = false; privateRoom.hidden = true; closeOverlay(); requestAnimationFrame(placeAtEntrance); }
   requestAnimationFrame(loop);
+  initializeInteriorTap(app,{room,scene,getPosition:()=>position,setPosition:p=>{position=p;renderPlayer();updateNearby();},canMove,isBlocked,getObstacles:()=>(mode==="reception"?[desk,door]:[]),getMargins:()=>({}),speed:MOVE_SPEED,pressed:pressed});
   return { start, closeOverlay, requestExit: () => { if (mode === "private") { returnToReception(); return false; } return !paying; } };
 }

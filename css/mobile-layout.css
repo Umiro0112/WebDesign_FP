@@ -1,3 +1,7 @@
+.tap-hint{display:none;}
+#app[data-input-mode="touch"] .space-key,#app[data-input-mode="touch"] .key-lead,#app[data-input-mode="touch"] .key-to{display:none!important;}
+#app[data-input-mode="touch"] .tap-hint{display:inline!important;font:inherit;white-space:nowrap;}
+.interior-walk-target{width:18px;height:18px;z-index:8;}
 .walk-target{position:absolute;z-index:5;width:24px;height:24px;border:3px solid #fff9df;border-radius:50%;box-shadow:0 0 0 3px #496a50,0 2px 8px #0004;transform:translate(-50%,-50%);pointer-events:none;}
 @media (max-width:48rem), (max-width:64rem) and (max-height:34rem){
   .game-screen{height:100dvh;min-height:0;}

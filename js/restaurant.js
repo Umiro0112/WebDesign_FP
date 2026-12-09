@@ -1,3 +1,4 @@
+import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
 import { playerState } from "./player-state.js?v=tasks-64";
@@ -741,5 +742,6 @@ export function initializeRestaurant(app) {
     setTimeout(() => { exitReminderActive = false; sendStaffBack(0); }, 5000);
     return false;
   }
+  initializeInteriorTap(app,{room,scene,getPosition:()=>position,setPosition:p=>{position=p;renderPlayer();updateNearbyAction();},canMove,isBlocked,getObstacles:()=>[counter,cashier,...tables,guest.npc],getMargins:()=>({halfX:playerBody.offsetWidth/2+5,halfY:playerBody.offsetHeight/2+5}),speed:MOVE_SPEED,pressed:pressedDirections});
   return { start, closeOverlay, requestExit };
 }

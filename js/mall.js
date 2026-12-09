@@ -1,3 +1,4 @@
+import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { mallProductById, mallStores, productsForMallStore } from "./mall-data.js?v=pause-18";
 import { initializeMallConcierge } from "./mall-concierge.js?v=tasks-64";
@@ -115,5 +116,6 @@ export function initializeMall(app, { inventory }) {
   window.addEventListener("blur", () => pressed.clear()); window.addEventListener("resize", () => { if (!roomSize.width) return; const next = { width: room.clientWidth, height: room.clientHeight }; position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby(); });
   function start() { activeStore = null; selectedProduct = null; closeOverlay(); requestAnimationFrame(placeAtEntrance); }
   requestAnimationFrame(loop);
+  initializeInteriorTap(app,{room,scene,getPosition:()=>position,setPosition:p=>{position=p;renderPlayer();updateNearby();},canMove,isBlocked,getObstacles:()=>stores,getMargins:()=>({}),speed:MOVE_SPEED,pressed:pressed});
   return { start, closeOverlay, openConcierge() { pressed.clear(); concierge.open(); } };
 }
