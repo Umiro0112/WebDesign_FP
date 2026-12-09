@@ -1,0 +1,129 @@
+.walk-target{position:absolute;z-index:5;width:24px;height:24px;border:3px solid #fff9df;border-radius:50%;box-shadow:0 0 0 3px #496a50,0 2px 8px #0004;transform:translate(-50%,-50%);pointer-events:none;}
+@media (max-width:48rem), (max-width:64rem) and (max-height:34rem){
+  .game-screen{height:100dvh;min-height:0;}
+  .scene-stage{min-width:0;}
+  .scene-stage button{touch-action:manipulation;}
+  #app :is(.mobile-controls,.restaurant-mobile-controls,.market-mobile-controls,.venue-mobile-controls,.karaoke-mobile-controls,.mall-mobile-controls,.hotel-mobile-controls,.station-mobile-controls){position:absolute;z-index:10;width:max-content;display:grid;left:.5rem;right:auto;bottom:.5rem;grid-template-columns:repeat(3,2.75rem);grid-template-rows:repeat(2,2.75rem);gap:.15rem;}
+  #app .item-hotbar{left:auto;right:.5rem;bottom:.5rem;transform:none;gap:.3rem;}
+  #app .quick-slot{width:2.5rem;height:2.6rem;}#app .inventory-button{width:3rem;height:2.6rem;}
+  #app :is(.mobile-controls,[class$="-mobile-controls"]) button:nth-child(1){grid-column:2;grid-row:1;}
+  #app :is(.mobile-controls,[class$="-mobile-controls"]) button:nth-child(2){grid-column:1;grid-row:2;}
+  #app :is(.mobile-controls,[class$="-mobile-controls"]) button:nth-child(3){grid-column:2;grid-row:2;}
+  #app :is(.mobile-controls,[class$="-mobile-controls"]) button:nth-child(4){grid-column:3;grid-row:2;}
+  #app input:not([type="checkbox"]){font-size:16px;}
+  #app .venue-cafe .venue-zone-one::after{max-width:100%;font-size:.72rem;overflow-wrap:anywhere;text-align:center;}
+  #app .cafe-counter-equipment>strong{left:8%;right:8%;bottom:.35rem;text-align:center;font-size:.65rem;line-height:1.15;overflow-wrap:anywhere;}
+  .restaurant-hud{pointer-events:none;}
+  #app :is(.restaurant-entrance,.market-entrance,.venue-entrance,.hotel-entrance,.mall-entrance,.karaoke-entrance,.station-entrance){width:3.4rem;height:7rem;}
+  #app :is(.restaurant-overlay,.market-overlay,.venue-overlay,.karaoke-overlay,.mall-overlay,.hotel-overlay,.station-overlay,.practice-overlay){padding:.5rem;overflow:hidden;}
+  #app :is(.restaurant-modal,.market-modal,.venue-modal,.karaoke-modal,.mall-modal,.hotel-modal,.station-modal,.practice-modal){min-width:0;max-width:100%;max-height:100%;padding:.85rem;overscroll-behavior:contain;overflow-x:hidden;overflow-y:auto;}
+  #app :is(.restaurant-modal:has(.payment-dialog),.venue-modal:has(.venue-dialogue),.station-modal:has(.station-dialogue),.hotel-modal:has(.hotel-dialogue),.mall-modal:has(.mall-dialogue),.karaoke-modal:has(.karaoke-dialogue),.practice-modal){width:100%;}
+  #app :is(.venue-dialogue,.hotel-dialogue,.station-dialogue,.mall-dialogue,.karaoke-dialogue){min-height:0;padding:1rem .4rem;gap:.8rem;}
+  #app :is(.dialogue-primary,.practice-line h2){font-size:clamp(1.05rem,3.6vw,1.4rem);line-height:1.6;overflow-wrap:anywhere;padding-right:2rem;}
+  #app :is(.venue-choice-grid,.hotel-choice-grid,.market-payment-options,.payment-options,.practice-choice-grid){grid-template-columns:1fr;}
+  #app :is(.venue-choice-grid,.hotel-choice-grid,.practice-choice-grid) button{min-height:2.75rem;}
+  #app :is(.restaurant-service-layout,.market-product-layout,.market-checkout-layout,.station-route-panel,.mall-directory-panel){grid-template-columns:minmax(0,1fr);min-width:0;min-height:0;}
+  #app .restaurant-menu-pane{max-height:34dvh;overflow:auto;border-right:0;padding:0 0 .6rem;border-bottom:1px solid var(--line);}
+  #app .restaurant-dialogue-pane{position:static;}
+  #app .checkout-cart{min-height:0;max-height:35dvh;overflow:auto;}
+  #app :is(.grocery-stock-row,.pharmacy-stock-row){grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;}
+  #app .grocery-package{max-width:100%;}#app .grocery-stock-item{min-height:13rem;}
+  #app .inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #app .restaurant-guest-modal{width:100%;max-height:100%;}
+  #app .scene-exit-prompt,#app .scene-talk-prompt{white-space:normal;max-width:90%;}
+}
+@media (max-width:48rem) and (orientation:portrait){
+  /* Each fixture keeps its own proportions instead of stretching with the room. */
+  #app .restaurant-counter{height:auto;aspect-ratio:3.4;top:7%;}
+  #app .restaurant-stool{top:22%;transform:scale(.72);}
+  #app .dining-table{width:30%;height:auto;aspect-ratio:1.55;}
+  #app .table-one,#app .table-two{top:37%;}#app .table-three,#app .table-four{top:62%;}
+  #app .restaurant-cashier{width:28%;height:auto;aspect-ratio:1.6;bottom:13%;}
+  #app .restaurant-hud{top:.6rem;width:50%;padding:.5rem;}
+  #app .restaurant-hud h2{font-size:1rem;}#app .restaurant-status{font-size:.68rem;}
+  #app .market-fixture{height:auto;aspect-ratio:1.25;}
+  #app .fixture-drinks,#app .fixture-frozen{top:10%;}
+  #app .fixture-snacks,#app .fixture-instant{top:37%;}
+  #app .fixture-fresh{top:62%;left:42%;}
+  #app .market-counter{top:10%;width:24%;height:auto;aspect-ratio:1;}
+  #app .market-staff{top:28%;right:8%;}
+  #app .venue-bookstore .venue-zone{height:auto;aspect-ratio:1.1;width:27%;}
+  #app .venue-bookstore .venue-counter{width:22%;height:auto;aspect-ratio:.95;}
+  #app .venue-pharmacy .venue-zone{height:auto;aspect-ratio:1;display:grid;align-content:center;font-size:.82rem;line-height:1.4;letter-spacing:0;padding:.4rem;}
+  #app .venue-pharmacy .venue-counter{height:auto;aspect-ratio:1.15;width:24%;bottom:14%;}
+  #app .venue-cafe .venue-zone-one{height:auto;aspect-ratio:.65;width:18%;}
+  #app .venue-cafe .venue-counter{height:auto;aspect-ratio:1.25;top:18%;}
+  #app .venue-cafe .venue-pickup{top:calc(18% + 28.8vw - 4.3rem);height:4.3rem;}
+  #app .cafe-seat-group{height:auto;aspect-ratio:.65;top:63%;width:17%;left:calc(24% + var(--seat-col)*25%);}
+  #app .cafe-dining-table{border-radius:50%;}
+  #app .hotel-elevator{height:auto;aspect-ratio:.8;width:28%;}
+  #app .hotel-front-desk{height:auto;aspect-ratio:1.8;}
+  #app .hotel-seating{height:auto;aspect-ratio:1.8;bottom:25%;}
+  #app .hotel-seating i{height:3rem;max-width:48%;}
+  #app .hotel-bed{height:auto;aspect-ratio:.7;top:18%;}
+  #app .hotel-phone{top:38%;left:48%;width:4rem;height:3rem;}
+  #app .hotel-room-door{width:3.4rem;height:7rem;}
+  #app .karaoke-room-door{height:auto;aspect-ratio:.7;width:28%;}
+  #app .karaoke-desk{height:auto;aspect-ratio:1.5;}
+  #app .karaoke-lounge{height:auto;aspect-ratio:1.8;}
+  #app .karaoke-lounge i{height:2.7rem;min-width:0;}
+  #app .mall-store{height:auto;aspect-ratio:.9;}
+  #app .mall-store>span{font-size:.75rem;max-width:95%;text-align:center;padding:.3rem;}
+  #app .mall-info-desk{height:auto;aspect-ratio:1.6;bottom:24%;}
+  #app .theme-german .station-gates{aspect-ratio:.75;}
+  #app .station-map{height:auto;aspect-ratio:.75;}
+  #app .station-gates{height:auto;aspect-ratio:2;}
+  #app .station-departures{height:4.5rem;}
+  #app .station-machine{height:8.5rem;top:62%;}
+  #app .station-info-booth{height:8.5rem;top:62%;}
+  #app .station-staff{top:82%;}
+  #app .platform-sign{width:52%;grid-template-columns:2.5rem 1fr;}
+  #app .platform-bench{left:5%;}#app .platform-bench i{width:3rem;}
+  #app .platform-board{width:36%;right:4%;}
+}
+@media (orientation:landscape) and (max-height:34rem) and (max-width:64rem){
+  #app .game-header{min-height:3.4rem;padding:.25rem .6rem;gap:.5rem;}
+  #app .game-header-actions{gap:.4rem;}
+  #app .journey-tasks{font-size:.62rem;padding:.3rem .5rem;}
+  #app .clock-dial{width:2.3rem;height:2.3rem;}#app .clock-dial::before{width:1.5rem;height:1.5rem;}#app .clock-dial i{height:.85rem;transform-origin:50% .9rem;}
+  #app .clock-copy{display:none;}
+  #app .restaurant-counter{top:5%;height:18%;left:10%;width:50%;}
+  #app .restaurant-stool{top:27%;width:2.5rem;height:2.5rem;transform:scale(.85);}
+  #app .stool-one{left:16%;}#app .stool-two{left:32%;}#app .stool-three{left:48%;}
+  #app .dining-table{width:7.5rem;height:3.5rem;}
+  #app .table-one,#app .table-two{top:44%;}#app .table-three,#app .table-four{top:72%;}
+  #app .table-one,#app .table-three{left:8%;}#app .table-two,#app .table-four{left:32%;right:auto;}
+  #app .restaurant-cashier{bottom:14%;width:7rem;height:3.5rem;}
+  #app .restaurant-hud{top:.5rem;width:30%;padding:.5rem;}
+  #app .restaurant-hud h2{font-size:1rem;}
+  #app .restaurant-status{margin:.2rem 0;font-size:.65rem;}
+  #app .cafe-seat-group{height:6rem;top:51%;width:8%;left:calc(25% + var(--seat-col)*20%);}
+  #app .venue-cafe .venue-counter{top:7%;height:32%;}
+  #app .venue-cafe .venue-pickup{top:23%;height:16%;}
+  #app .venue-cafe .venue-zone-one{top:7%;height:30%;}
+  #app .fixture-fresh{left:13%;}
+  #app .hotel-elevator{height:50%;width:15%;}
+  #app .hotel-bed{height:57%;width:18%;}
+  #app .hotel-front-desk{width:30%;height:25%;}
+  #app .hotel-seating{height:20%;bottom:27%;}
+  #app .hotel-seating i{height:80%;}
+  #app .karaoke-room-door{width:18%;height:54%;}
+  #app .karaoke-lounge{height:20%;top:43%;width:26%;right:8%;}
+  #app .karaoke-lounge i{height:75%;}
+  #app .mall-store{height:30%;width:24%;}
+  #app .mall-info-desk{bottom:25%;height:22%;width:20%;}
+  #app .station-machine,#app .station-info-booth{top:53%;height:30%;}
+  #app .station-staff{top:75%;}
+  #app .station-machine{left:55%;width:30%;top:48%;height:42%;}
+  #app .station-info-booth{left:32%;width:14%;top:48%;height:42%;}
+  #app .station-staff{left:39%;top:80%;}
+  #app .station-mini-screen{min-height:1rem;}
+  #app .station-departures{height:15%;}
+  #app .station-gates{height:25%;top:22%;}
+  #app :is(.restaurant-entrance,.market-entrance,.venue-entrance,.hotel-entrance,.mall-entrance,.karaoke-entrance,.station-entrance){height:5rem;}
+  #app :is(.restaurant-service-layout,.market-checkout-layout){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  #app .restaurant-menu-pane,#app .checkout-cart{max-height:60dvh;}
+  #app .karaoke-catalog{grid-template-columns:minmax(0,1fr) minmax(10rem,.6fr);min-height:0;}
+  #app .karaoke-song-list{max-height:65dvh;}
+  #app .karaoke-song-detail{display:grid;}
+}

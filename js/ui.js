@@ -1,4 +1,4 @@
-import { initializeGame } from "./game.js?v=tasks-64";
+import { initializeGame } from "./game.js?v=mobile-66";
 import { initializeDialoguePractice } from "./dialogue-practice.js?v=tasks-64";
 import { initializeInventory } from "./inventory.js?v=tasks-64";
 import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=station-29";

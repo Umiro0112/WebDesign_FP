@@ -1,3 +1,4 @@
+import {findWalkPath} from './walk-path.js?v=mobile-66';
 import { sceneTime as performance, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import {initializeStreetLife} from './street-life.js?v=world-63';
 import {WORLD} from './world-layout.js?v=world-63';
@@ -52,6 +53,9 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   const pressedDirections = new Set();
   let position = { ...START_POSITION };
   let nearbyEncounter = null;
+  let walkPath=[];
+  const targetMarker=document.createElement("div");targetMarker.className="walk-target";targetMarker.hidden=true;mapWorld?.append(targetMarker);
+  function cancelWalk(){walkPath=[];targetMarker.hidden=true;}
   let previousTime = performance.now();
   let worldScale = 1;
   let camera = { x: 0, y: 0 };
@@ -192,6 +196,14 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     const elapsed = Math.min((time - previousTime) / 1000 || 0, 0.04);
     previousTime = time;
 
+    if(isPaused()&&walkPath.length)cancelWalk();
+    if(!isPaused()&&walkPath.length&&!pressedDirections.size){
+      const target=walkPath[0],dx=target.x-position.x,dy=target.y-position.y,distance=Math.hypot(dx,dy),amount=Math.min(distance,MOVE_SPEED*elapsed);
+      const before={...position};
+      if(distance>1){const next={x:position.x+dx/distance*amount,y:position.y+dy/distance*amount};if(!isBlocked(next)){position=next;renderPosition();updateNearbyEncounter();}}
+      if(distance<=amount+1){walkPath.shift();if(!walkPath.length)targetMarker.hidden=true;}
+      else if(Math.hypot(position.x-before.x,position.y-before.y)<.01)cancelWalk();
+    }
     if (!isPaused() && pressedDirections.size) {
       const vector = [...pressedDirections].reduce(
         (result, direction) => ({
@@ -221,6 +233,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     if (moveImmediately && !pressedDirections.has(direction)) {
       moveBy(VECTORS[direction].x * 9.6, VECTORS[direction].y * 9.6);
     }
+    cancelWalk();
     pressedDirections.add(direction);
   }
 
@@ -267,6 +280,20 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     });
   });
 
+  viewport.addEventListener('click',event=>{
+    if(isPaused()||!(matchMedia('(pointer:coarse)').matches||viewport.clientWidth<=1024))return;
+    if(event.target.closest('.interaction-prompt,.mobile-controls,.map-status'))return;
+    event.stopPropagation();
+    const rect=mapWorld.getBoundingClientRect();
+    let target={x:clamp((event.clientX-rect.left)/worldScale,18,mapWorld.offsetWidth-18),y:clamp((event.clientY-rect.top)/worldScale,18,mapWorld.offsetHeight-18)};
+    const building=event.target.closest('[data-encounter]:not([data-encounter="passerby"])');
+    if(building){const b=getElementBounds(building);target={x:(b.left+b.right)/2,y:b.bottom+player.offsetHeight/2+12};}
+    pressedDirections.clear();document.activeElement?.blur();
+    const width=mapWorld.offsetWidth,height=mapWorld.offsetHeight,hx=player.offsetWidth/2+6,hy=player.offsetHeight/2+6,rects=obstacles.map(getElementBounds);
+    const blocked=p=>p.x-hx<0||p.x+hx>width||p.y-hy<0||p.y+hy>height||rects.some(r=>p.x+hx>r.left&&p.x-hx<r.right&&p.y+hy>r.top&&p.y-hy<r.bottom);
+    walkPath=findWalkPath({start:position,target,width,height,blocked});
+    targetMarker.hidden=!walkPath.length;if(walkPath.length){const end=walkPath.at(-1);targetMarker.style.left=end.x+'px';targetMarker.style.top=end.y+'px';}
+  });
   window.addEventListener("blur", () => pressedDirections.clear());
   window.addEventListener("resize", () => {
     updateWorldScale();
@@ -274,6 +301,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   });
 
   function reset() {
+    cancelWalk();
     position = { ...START_POSITION };
     streetLife.reset();
     pressedDirections.clear();
@@ -289,6 +317,6 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   updateWorldScale();
   renderPosition();
   requestAnimationFrame(animationLoop);
-  function returnToCenter(){position={...START_POSITION};pressedDirections.clear();renderPosition();updateWorldScale();requestAnimationFrame(()=>{camera=getCameraTarget();renderCamera();updateNearbyEncounter();});}
+  function returnToCenter(){cancelWalk();position={...START_POSITION};pressedDirections.clear();renderPosition();updateWorldScale();requestAnimationFrame(()=>{camera=getCameraTarget();renderCamera();updateNearbyEncounter();});}
   return { interact, reset, updateNearbyEncounter,returnToCenter };
 }

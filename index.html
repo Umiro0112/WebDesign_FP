@@ -24,14 +24,15 @@
     <link rel="stylesheet" href="css/phrase-collection.css?v=collection-59">
     <link rel="stylesheet" href="css/neighborhood.css?v=world-63">
     <link rel="stylesheet" href="css/restaurant-guest.css?v=guest-65">
-    <script type="module" src="js/main.js?v=guest-65"></script>
+    <link rel="stylesheet" href="css/mobile-layout.css?v=mobile-66">
+    <script type="module" src="js/main.js?v=mobile-66"></script>
   </head>
   <body>
     <main class="app-shell" id="app" data-status="loading">
       <section class="screen welcome-screen is-active" data-screen="welcome" aria-labelledby="welcome-title">
         <div class="welcome-copy">
-          <p class="eyebrow">Learn by exploring</p>
-          <h1 id="welcome-title">Where do you want to go first?</h1>
+
+          <h1 id="welcome-title">Start your trip.</h1>
           <p class="lede">Choose a language, enter the neighborhood, and practice with the people and places you find.</p>
           <button class="primary-button" type="button" data-action="choose-language">Choose a language <span aria-hidden="true">→</span></button>
         </div>
@@ -44,16 +45,16 @@
           <div class="preview-tree tree-one"></div>
           <div class="preview-tree tree-two"></div>
           <div class="preview-person" aria-hidden="true"></div>
-          <p class="preview-caption">Start anywhere.</p>
+
         </div>
       </section>
 
       <section class="screen language-screen" data-screen="language" aria-labelledby="language-title" aria-hidden="true">
         <div class="language-heading">
           <button class="text-button" type="button" data-action="go-home"><span aria-hidden="true">←</span> Back</button>
-          <p class="eyebrow">Your first choice</p>
+
           <h2 id="language-title">Which language do you want to explore?</h2>
-          <p>The neighborhood stays familiar. Its conversations change with you.</p>
+
         </div>
         <div class="language-grid">
           <button class="language-card" type="button" data-language="Japanese"><span class="language-native" lang="ja">日本語</span><span>Japanese</span><span class="card-arrow" aria-hidden="true">→</span></button>
