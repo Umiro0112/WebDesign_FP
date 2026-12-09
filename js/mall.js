@@ -1,8 +1,8 @@
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { mallProductById, mallStores, productsForMallStore } from "./mall-data.js?v=pause-18";
-import { initializeMallConcierge } from "./mall-concierge.js?v=l10n-28";
+import { initializeMallConcierge } from "./mall-concierge.js?v=stay-36";
 import { playerState } from "./player-state.js?v=pause-18";
-import {activeLanguage} from './locale-core.js?v=l10n-28';
+import {activeLanguage} from './locale-core.js?v=stay-36';
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 

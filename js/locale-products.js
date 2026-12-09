@@ -2,6 +2,7 @@ import {restaurantMenu} from './restaurant-menu.js?v=pause-18';
 import {marketProducts} from './market-data.js?v=pause-18';
 import {venueProducts} from './venue-data.js?v=pause-18';
 import {mallProducts} from './mall-data.js?v=pause-18';
+import {travelItems,travelItemNames} from './travel-items.js?v=stay-36';
 const names=String.raw`
 shoyu-ramen|Ramen de soja|Ramen à la sauce soja|Ramen mit Sojasauce|酱油拉面
 miso-ramen|Ramen de miso|Ramen au miso|Miso-Ramen|味噌拉面
@@ -96,7 +97,8 @@ const descriptions={
 };
 export function registerProducts(register){
   const table=new Map(names.trim().split('\n').map(row=>{const [id,...values]=row.split('|');return[id,values];}));
-  for(const item of [...restaurantMenu,...marketProducts,...venueProducts,...mallProducts]){
+  for(const [id,labels]of Object.entries(travelItemNames))table.set(id,labels);
+  for(const item of [...restaurantMenu,...marketProducts,...venueProducts,...mallProducts,...travelItems]){
     const labels=table.get(item.id);if(!labels)continue;register(item.ja,labels);if(item.en)register(item.en,labels);
     const category=item.id.startsWith('pharmacy-')?'medicine':item.venue==='bookstore'?item.zone:item.store==='fashion'?'fashion':item.store==='gifts'?'gifts':item.type==='drink'?'drink':item.type==='food'?'food':'daily';
     const desc=labels.map((label,i)=>`${label}. ${(descriptions[category]||descriptions.daily)[i]}`);

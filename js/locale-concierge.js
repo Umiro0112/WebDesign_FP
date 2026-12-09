@@ -1,4 +1,4 @@
-import {activeLanguage,L,normalizeReply} from './locale-core.js?v=l10n-28';
+import {activeLanguage,L,normalizeReply} from './locale-core.js?v=stay-36';
 import {playerState} from './player-state.js?v=pause-18';
 // Authored service conversations: directions match the single-floor game map.
 const rows=String.raw`

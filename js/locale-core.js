@@ -1,7 +1,7 @@
-import {phraseRows} from './locale-phrases.js?v=l10n-28';
-import {registerProducts} from './locale-products.js?v=l10n-28';
-import {extraRows} from './locale-extra.js?v=l10n-28';
-import {practiceRows} from './locale-practice-phrases.js?v=l10n-28';
+import {phraseRows} from './locale-phrases.js?v=stay-36';
+import {registerProducts} from './locale-products.js?v=stay-36';
+import {extraRows} from './locale-extra.js?v=stay-36';
+import {practiceRows} from './locale-practice-phrases.js?v=stay-36';
 export const localeCodes={Japanese:'ja',Spanish:'es',French:'fr',German:'de',Chinese:'zh'};
 export const otherLanguages=['Spanish','French','German','Chinese'];
 const dictionary=new Map();

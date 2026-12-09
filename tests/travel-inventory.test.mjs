@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {createInventoryStore,INVENTORY_KEY} from '../js/inventory-store.js';
+import {starterItemIds,travelItems,travelItemNames,travelText,phaseColors} from '../js/travel-items.js';
+import {productById} from '../js/catalog.js';
+const memory=()=>{const values=new Map();return{getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};};
+const storage=memory();let bag=createInventoryStore(storage);
+assert.equal(bag.total(),3);assert.deepEqual(bag.stacks.map(s=>s.productId),starterItemIds);
+assert.equal(bag.remove('passport'),false);assert.equal(bag.has('passport'),true);
+assert.equal(bag.remove('travel-water'),true);assert.equal(bag.remove('energy-bar'),true);
+bag=createInventoryStore(storage);assert.equal(bag.total(),1);assert.equal(bag.has('travel-water'),false);assert.equal(bag.has('energy-bar'),false);
+const booking={roomType:'double',nights:2,guestName:'Alex'};
+assert.equal(bag.grant('hotel-room-key',booking),true);assert.equal(bag.grant('hotel-room-key',booking),true);assert.equal(bag.total(),2);
+assert.equal(bag.remove('hotel-room-key'),false);bag=createInventoryStore(storage);assert.deepEqual(bag.item('hotel-room-key').data,booking);
+assert.equal(bag.add([{productId:'green-tea',quantity:8}]),true);assert.equal(bag.total(),10);assert.equal(bag.add([{productId:'green-tea',quantity:1}]),false);
+assert.equal(bag.remove('hotel-room-key',{allowProtected:true}),true);assert.equal(bag.total(),9);
+storage.removeItem(INVENTORY_KEY);assert.equal(bag.refresh(),true);assert.equal(bag.total(),3);assert.equal(bag.has('hotel-room-key'),false);
+const legacy=memory();legacy.setItem(INVENTORY_KEY,JSON.stringify([{productId:'green-tea',quantity:10}]));let migrated=createInventoryStore(legacy);assert.equal(migrated.total(),10);
+for(let i=0;i<3;i++)migrated.remove('green-tea');assert.equal(migrated.total(),10);for(const id of starterItemIds)assert.equal(migrated.has(id),true);
+migrated.remove('green-tea');assert.equal(migrated.total(),9);assert.equal(migrated.grant('hotel-room-key'),true);assert.equal(migrated.total(),10);
+const broken=memory();broken.setItem(INVENTORY_KEY,'{broken');assert.equal(createInventoryStore(broken).total(),3);
+for(const item of travelItems){assert.ok(productById(item.id));assert.equal(travelItemNames[item.id].length,4);}
+for(const language of ['Japanese','Spanish','French','German','Chinese'])for(const key of ['passportAsk','showPassport','passportChecked','keyGiven','keySpace','keyInfo'])assert.notEqual(travelText(language,key),key);
+assert.notEqual(phaseColors.dusk,phaseColors.night);assert.equal(phaseColors.day,phaseColors.morning);
+console.log('Travel inventory: three starter items, one-time migration, no refills on reload, protected documents, unique persistent room card, return, capacity, restart and five-language document copy passed.');

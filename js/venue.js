@@ -2,7 +2,7 @@ import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout
 import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
 import { initializeBookstore } from "./bookstore.js?v=pause-18";
 import { playerState } from "./player-state.js?v=pause-18";
-import {activeLanguage} from './locale-core.js?v=l10n-28';
+import {activeLanguage} from './locale-core.js?v=stay-36';
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 

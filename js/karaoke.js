@@ -1,26 +1,15 @@
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
-import { karaokeReceptionQuiz } from "./karaoke-reception.js?v=l10n-28";
+import { karaokeReceptionQuiz } from "./karaoke-reception.js?v=stay-36";
 import { playerState } from "./player-state.js?v=pause-18";
 import { gamePrice } from "./game-prices.js?v=pause-18";
+
+import { karaokeSongs as songs, songCover } from "./karaoke-songs.js?v=songs-40";
+import { L, localeCodes } from "./locale-core.js?v=stay-36";
 
 const MOVE_SPEED = 235;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
 const VECTORS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
-const songs = [
-  { id: "sakura", ja: "桜の帰り道", en: "The Road Home in Spring", genre: "J-Pop", level: "Easy", x: 12, y: 18, w: 19, h: 23 },
-  { id: "midnight", ja: "真夜中のギター", en: "Midnight Guitar", genre: "Rock", level: "Hard", x: 32, y: 18, w: 19, h: 23 },
-  { id: "sunset", ja: "夕焼けメロディー", en: "Sunset Melody", genre: "Ballad", level: "Easy", x: 52, y: 18, w: 19, h: 23 },
-  { id: "starlight", ja: "星空ランナー", en: "Starlight Runner", genre: "Anime", level: "Medium", x: 72, y: 18, w: 19, h: 23 },
-  { id: "bay", ja: "ベイサイド・ナイト", en: "Bayside Night", genre: "City Pop", level: "Medium", x: 12, y: 43, w: 19, h: 23 },
-  { id: "green", ja: "緑の風", en: "Green Wind", genre: "Folk", level: "Easy", x: 32, y: 43, w: 19, h: 23 },
-  { id: "dance", ja: "踊ろう、今夜", en: "Dance Tonight", genre: "Dance", level: "Medium", x: 52, y: 43, w: 19, h: 23 },
-  { id: "autumn", ja: "秋の手紙", en: "Autumn Letter", genre: "Enka", level: "Hard", x: 72, y: 43, w: 19, h: 23 },
-  { id: "blue", ja: "青いサックス", en: "Blue Saxophone", genre: "Jazz", level: "Hard", x: 12, y: 68, w: 19, h: 23 },
-  { id: "stage", ja: "ステージの光", en: "Stage Lights", genre: "Pop", level: "Medium", x: 32, y: 68, w: 19, h: 23 },
-  { id: "rain", ja: "雨音カフェ", en: "Rainy Café", genre: "Ballad", level: "Easy", x: 52, y: 68, w: 19, h: 23 },
-  { id: "beat", ja: "ドラム・ビート", en: "Drum Beat", genre: "Rock", level: "Hard", x: 72, y: 68, w: 19, h: 23 },
-];
 const payments = [{ id: "cash", icon: "¥", ja: "現金", en: "Cash" }, { id: "card", icon: "▰", ja: "カード", en: "Card" }, { id: "mobile", icon: "▣", ja: "スマホ決済", en: "Mobile Payment" }];
 
 export function initializeKaraoke(app, { inventory }) {
@@ -100,11 +89,11 @@ export function initializeKaraoke(app, { inventory }) {
   function pay() { if (paying || stage !== "payment" || !playerState.spend(total())) return; paying = true; renderReceptionDialogue(); setTimeout(() => { paying = false; checkedIn = true; stage = "complete"; playerState.reward("karaoke:booking", 40); renderReceptionDialogue(); updateNearby(); }, 900); }
 
   function renderSongCatalog() {
-    modalContent.innerHTML = `<div class="karaoke-catalog"><section class="karaoke-song-list">${songs.map((song) => `<button type="button" class="karaoke-song-card${selectedSong?.id === song.id ? " is-selected" : ""}" data-karaoke-song="${song.id}"><span aria-hidden="true">♫</span><strong>${song.ja}</strong></button>`).join("")}</section><aside class="karaoke-song-detail">${selectedSong ? `<span>♫</span><h2 lang="ja">${selectedSong.ja}</h2><button class="primary-button" type="button" data-karaoke-reserve>この曲を歌う</button>` : '<span class="selection-cue">＋</span>'}</aside></div>`;
+    modalContent.innerHTML = `<div class="karaoke-catalog" data-locale-ignore lang="${localeCodes[app.dataset.learningLanguage]||'ja'}"><section class="karaoke-song-list" aria-label="${L('曲を選ぶ')}">${songs.map((song) => `<button type="button" class="karaoke-song-card${selectedSong?.id === song.id ? " is-selected" : ""}" aria-pressed="${selectedSong?.id===song.id}" data-karaoke-song="${song.id}">${songCover(song)}<strong>${L(song.ja)}</strong></button>`).join("")}</section><aside class="karaoke-song-detail" aria-live="polite">${selectedSong ? `${songCover(selectedSong)}<h2>${L(selectedSong.ja)}</h2><button class="primary-button" type="button" data-karaoke-reserve>${L('この曲を歌う')}</button>` : `<span class="selection-cue">♫</span><p>${L('曲を選んでください')}</p>`}</aside></div>`;
   }
-  function openCatalog() { selectedSong = null; singing = false; overlay.hidden = false; pressed.clear(); renderSongCatalog(); }
+  function openCatalog() { if(mode!=='private'||!isActive()||inventory.isOpen())return; selectedSong = null; singing = false; overlay.hidden = false; pressed.clear(); renderSongCatalog(); modalContent.querySelector('[data-karaoke-song]')?.focus(); }
   function reserveSong() {
-    if (!selectedSong) return;
+    if (!selectedSong || mode!=='private' || overlay.hidden) return;
     currentSong = selectedSong; selectedSong = null; singProgress = 0; singing = false; overlay.hidden = true;
     tvTitle.textContent = currentSong.ja; tvSubtitle.textContent = "マイクの前で長押し"; updateProgress();
     showToast("マイクの前で長押しすると歌えます。"); updateNearby();
@@ -159,17 +148,18 @@ export function initializeKaraoke(app, { inventory }) {
     else if (event.target.closest("[data-karaoke-confirm]")) { stage = "payment"; renderReceptionDialogue(); }
     else if (paymentButton) pay();
     else if (event.target.closest("[data-karaoke-done]")) { closeOverlay(); showToast("3号室に向かってください"); }
-    else if (songButton) { selectedSong = songs.find((song) => song.id === songButton.dataset.karaokeSong); renderSongCatalog(); }
+    else if (songButton) { selectedSong = songs.find((song) => song.id === songButton.dataset.karaokeSong); renderSongCatalog(); modalContent.querySelector('[data-karaoke-reserve]')?.focus(); }
     else if (event.target.closest("[data-karaoke-reserve]")) reserveSong();
-    else if (event.target.closest("[data-karaoke-another]")) { overlay.hidden = true; openCatalog(); }
+    else if (event.target.closest("[data-karaoke-another]")) { selectedSong=null; singing=false; pressed.clear(); renderSongCatalog(); modalContent.querySelector('[data-karaoke-song]')?.focus(); }
     else if (event.target.closest("[data-karaoke-finish]")) { overlay.hidden = true; holdState.hidden = true; tvTitle.textContent = "おつかれさまでした"; tvSubtitle.textContent = "右側の扉から受付へお戻りください。"; }
   });
-  deskAction.addEventListener("click", openDesk); doorAction.addEventListener("click", enterPrivateRoom); tablet.addEventListener("click", () => nearTablet && openCatalog()); app.querySelector("[data-karaoke-close]").addEventListener("click", closeOverlay); roomExitAction.addEventListener("click", () => nearRoomExit && returnToReception());
+  deskAction.addEventListener("click", openDesk); doorAction.addEventListener("click", enterPrivateRoom); tablet.addEventListener("click", openCatalog); app.querySelector("[data-karaoke-close]").addEventListener("click", closeOverlay); roomExitAction.addEventListener("click", () => nearRoomExit && returnToReception());
   micAction.addEventListener("pointerdown", (event) => { if (!nearMic || !currentSong || !canMove()) return; event.preventDefault(); pressed.clear(); singing = true; micAction.setPointerCapture?.(event.pointerId); });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) => micAction.addEventListener(type, () => { singing = false; }));
   overlay.addEventListener("click", (event) => { if (event.target === overlay) closeOverlay(); });
   document.addEventListener("keydown", (event) => {
     if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return;
+    if(!overlay.hidden){if(event.key==='Escape'){event.preventDefault();closeOverlay();}return;}
     const direction = MOVE_KEYS[event.key]; if (direction) { event.preventDefault(); beginMove(direction, true); return; }
     if (event.code === "Space" && !event.repeat) { event.preventDefault(); if (mode === "private" && nearMic && currentSong && canMove()) { pressed.clear(); singing = true; } else interact(); }
   });

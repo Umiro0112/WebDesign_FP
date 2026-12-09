@@ -1,8 +1,8 @@
-<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedition isolated clock test</title><link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/player-state.css"><link rel="stylesheet" href="../css/expedition.css"></head><body>
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedition isolated clock test</title><link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/player-state.css"><link rel="stylesheet" href="../css/expedition.css"><link rel="stylesheet" href="../css/travel-update.css?v=stay-37"></head><body>
 <main id="app" data-learning-language="Chinese"><section data-screen="game" class="screen game-screen is-active"><header class="game-header"><b>21-day clock test</b><div class="game-header-actions"></div></header><section style="padding:2rem;display:grid;align-content:start;gap:1rem"><p>Isolated test server only. These controls simulate elapsed time using the production clock engine.</p><select id="language"><option value="Chinese">中文</option><option value="Japanese">日本語</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option></select><button id="start">New test journey</button><button id="night">Advance to night with supplies</button><button id="fail-food">Run out of food</button><button id="fail-mood">Run out of mood</button><button id="win">Complete 21 days with two meals per day</button><button id="advance">Advance one day</button><output id="result"></output></section></section></main>
 <script type="module">
-import {playerState,initializePlayerHUD,DAY_SECONDS} from '../js/player-state.js?v=pause-18';
-import {initializeExpeditionUI} from '../js/expedition-ui.js?v=tasks-19';
+import {playerState,initializePlayerHUD,DAY_SECONDS,springCities} from '../js/player-state.js?v=pause-18';
+import {initializeExpeditionUI} from '../js/expedition-ui.js?v=stay-36';
 const app=document.querySelector('#app'),result=document.querySelector('#result');
 if(playerState.snapshot().journey.status!=='ready'){app.dataset.learningLanguage=playerState.snapshot().journey.language;document.querySelector('#language').value=app.dataset.learningLanguage;}
 initializePlayerHUD(app);
@@ -11,6 +11,7 @@ for(const [label,food,mood] of [['Food 25',25,80],['Both 15',15,15],['Both 5',5,
   const button=document.createElement('button');button.textContent=label;button.onclick=()=>{const s=playerState.snapshot();playerState.change(food-s.fullness,mood-s.mood);};document.querySelector('#result').before(button);
 }
 document.querySelector('#language').onchange=(e)=>{app.dataset.learningLanguage=e.target.value;playerState.restartJourney(e.target.value);};
+const dusk=document.createElement('button');dusk.id='dusk';dusk.textContent='Advance to dusk';document.querySelector('#night').before(dusk);dusk.onclick=()=>{playerState.restartJourney(app.dataset.learningLanguage);playerState.change(20,25);playerState.tick((springCities[app.dataset.learningLanguage].sunset-8)/24*DAY_SECONDS);};
 document.querySelector('#start').onclick=()=>playerState.restartJourney(app.dataset.learningLanguage);
 document.querySelector('#night').onclick=()=>{playerState.restartJourney(app.dataset.learningLanguage);playerState.change(20,25);playerState.tick(DAY_SECONDS*15/24);};
 document.querySelector('#fail-food').onclick=()=>{playerState.change(-playerState.snapshot().fullness+.01,0);playerState.tick(1);};

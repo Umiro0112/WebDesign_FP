@@ -1,17 +1,17 @@
 import { initializeGame } from "./game.js?v=station-29";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=l10n-28";
-import { initializeInventory } from "./inventory.js?v=station-29";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=stay-36";
+import { initializeInventory } from "./inventory.js?v=stay-36";
 import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=station-29";
-import { initializeHotel } from "./hotel.js?v=l10n-28";
-import { initializeKaraoke } from "./karaoke.js?v=l10n-28";
-import { initializeMall } from "./mall.js?v=l10n-28";
+import { initializeHotel } from "./hotel.js?v=stay-36";
+import { initializeKaraoke } from "./karaoke.js?v=songs-41";
+import { initializeMall } from "./mall.js?v=stay-36";
 import { readSavedPhrases } from "./lesson.js";
 import { initializeMarket } from "./market.js?v=pause-18";
-import { initializeRestaurant } from "./restaurant.js?v=l10n-28";
+import { initializeRestaurant } from "./restaurant.js?v=stay-36";
 import { initializeStation } from "./station.js?v=station-31";
-import { initializeVenue } from "./venue.js?v=l10n-28";
+import { initializeVenue } from "./venue.js?v=stay-36";
 import { initializePlayerHUD, playerState } from "./player-state.js?v=pause-18";
-import { initializeExpeditionUI } from "./expedition-ui.js?v=tasks-19";
+import { initializeExpeditionUI } from "./expedition-ui.js?v=stay-36";
 import { initializePasserby } from "./passerby.js?v=neighbors-21";
 
 const screenNames = ["welcome", "language", "game"];

@@ -1,8 +1,9 @@
 import { sceneTimeout as setTimeout } from "./scene-time.js?v=pause-18";
-import { productById } from "./catalog.js?v=pause-18";
+import { productById } from "./catalog.js?v=stay-36";
 import { playerState, stateLabels } from "./player-state.js?v=pause-18";
+import {createInventoryStore} from './inventory-store.js?v=stay-36';
+import {travelText,travelDocumentArt} from './travel-items.js?v=stay-36';
 
-const STORAGE_KEY = "neighborhood-item-inventory";
 const CAPACITY = 10;
 
 export function initializeInventory(app, { onBeforeOpen } = {}) {
@@ -12,30 +13,19 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
   const detail = app.querySelector("[data-inventory-detail]");
   const quickSlots = app.querySelector("[data-quick-slots]");
   const countLabels = app.querySelectorAll("[data-inventory-count], [data-inventory-total]");
-  let stacks = read();
+  let storage;try{storage=localStorage;}catch{}
+  const model=createInventoryStore(storage);
+  let stacks = model.stacks;
   let selectedId = null;
 
-  function read() {
-    try {
-      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return Array.isArray(value) ? value.filter((entry) => productById(entry.productId) && entry.quantity > 0) : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stacks)); } catch { /* Keep the in-memory inventory. */ }
-  }
-
   function total() {
-    return stacks.reduce((sum, stack) => sum + stack.quantity, 0);
+    return model.total();
   }
 
   function renderSlot(stack, index) {
     if (!stack) return `<button class="inventory-slot is-empty" type="button" disabled aria-label="Empty slot"><span>${String(index + 1).padStart(2, "0")}</span></button>`;
     const product = productById(stack.productId);
-    return `<button class="inventory-slot${selectedId === product.id ? " is-selected" : ""}" type="button" data-inventory-item="${product.id}"><span class="item-icon" aria-hidden="true">${product.icon}</span><strong>${product.ja}</strong><small>${product.en}</small>${stack.quantity > 1 ? `<b>×${stack.quantity}</b>` : ""}</button>`;
+    return `<button class="inventory-slot${selectedId === product.id ? " is-selected" : ""}" type="button" data-inventory-item="${product.id}"><span class="item-icon" aria-hidden="true">${product.icon}</span><strong>${product.ja}</strong>${stack.quantity > 1 ? `<b>×${stack.quantity}</b>` : ""}</button>`;
   }
 
   function renderDetail() {
@@ -49,10 +39,12 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
     const usable = ["food", "drink", "medicine", "book"].includes(product.type);
     const text = stateLabels[app.dataset.learningLanguage] || stateLabels.Japanese;
     detail.hidden = false;
+    if(product.protected){const language=app.dataset.learningLanguage||'Japanese';detail.innerHTML=`<div class="inventory-confirm"><div class="inventory-document">${travelDocumentArt(product.type==='document'?'passport':'key',language)}<h3>${product.ja}</h3><p>${travelText(language,product.type==='document'?'passportInfo':'keyInfo')}</p></div><button class="secondary-button" data-inventory-cancel>${text.cancel}</button></div>`;return;}
     detail.innerHTML = `<div class="inventory-confirm"><span class="item-icon" aria-hidden="true">${product.icon}</span><div><h3>${usable ? product.type === "book" ? text.askBook : text.ask : text.unavailable}</h3><strong>${product.ja}</strong></div><div class="inventory-actions">${usable ? `<button class="primary-button" type="button" data-inventory-use>${product.type === "book" ? text.read : text.use}</button>` : ""}<button class="secondary-button" type="button" data-inventory-cancel>${text.cancel}</button><button class="text-button" type="button" data-inventory-discard>${text.discard}</button></div></div>`;
   }
 
   function render() {
+    app.querySelector('[data-inventory-close]').setAttribute('aria-label',travelText(app.dataset.learningLanguage||'Japanese','close'));
     const slots = Array.from({ length: CAPACITY }, (_, index) => stacks[index] || null);
     grid.innerHTML = slots.map(renderSlot).join("");
     quickSlots.innerHTML = Array.from({ length: 3 }, (_, index) => {
@@ -66,8 +58,7 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
   }
 
   function canAdd(cart) {
-    const incoming = cart.reduce((sum, entry) => sum + entry.quantity, 0);
-    return total() + incoming <= CAPACITY;
+    return model.canAdd(cart);
   }
 
   function addPurchased(cart, { alreadyPaid = false, cost } = {}) {
@@ -75,14 +66,10 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
     if (!canAdd(cart)) return false;
     const price = cost ?? cart.reduce((sum, entry) => sum + productById(entry.productId).price * entry.quantity, 0);
     const mood = cart.reduce((sum, entry) => sum + (["fashion", "gifts"].includes(productById(entry.productId).store) ? 12 * entry.quantity : 0), 0);
-    const deliver = () => { cart.forEach((entry) => {
-      const stack = stacks.find((item) => item.productId === entry.productId);
-      if (stack) stack.quantity += entry.quantity;
-      else stacks.push({ productId: entry.productId, quantity: entry.quantity });
-    }); return true; };
-    if (alreadyPaid) { deliver(); if (mood) playerState.change(0, mood); }
+    const deliver = () => model.add(cart);
+    if (alreadyPaid) { if(!deliver())return false; if (mood) playerState.change(0, mood); }
     else if (!playerState.purchase(price, deliver, mood)) return false;
-    save();
+    stacks=model.stacks;
     render();
     return true;
   }
@@ -109,10 +96,10 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
     const stack = stacks.find((entry) => entry.productId === selectedId);
     if (!stack) return;
     const product = productById(stack.productId);
+    if(product.protected)return;
     if (use && !playerState.consume(product)) return;
-    if (!use || product.type !== "book") stack.quantity -= 1;
-    if (stack.quantity <= 0) stacks = stacks.filter((entry) => entry !== stack);
-    save();
+    if (!use || product.type !== "book") model.remove(product.id);
+    stacks=model.stacks;
     selectedId = null;
     render();
     if (use) {
@@ -149,5 +136,8 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
   });
 
   render();
-  return { addPurchased, canAdd, close, isOpen: () => !overlay.hidden, total };
+  playerState.subscribe(()=>{if(model.refresh()){stacks=model.stacks;selectedId=null;render();}});
+  const give=(id,data)=>{const result=model.grant(id,data);stacks=model.stacks;render();return result;};
+  const take=id=>{const result=model.remove(id,{allowProtected:true});stacks=model.stacks;render();return result;};
+  return { addPurchased, canAdd, close,open, isOpen: () => !overlay.hidden, total,has:model.has,get:model.item,canReceive:id=>model.has(id)||total()<CAPACITY,give,take };
 }

@@ -15,6 +15,7 @@ const circle=(x,y,r,fill,stroke='none')=>`<circle cx="${x}" cy="${y}" r="${r}" f
 
 export function buildingFacade(kind,language){
   const t=themes[language]||themes.Japanese,[w,h,rows]=places[kind],label=t.labels[Object.keys(places).indexOf(kind)];
+  const pane=(x,y,w,h,rx=1)=>box(x,y,w,h,t.glass,t.trim,rx).replace('<rect','<rect class="facade-window"');
   const asian=language==='Japanese'||language==='Chinese',wood=language==='Japanese'&&['restaurant','bookstore','cafe'].includes(kind);
   const modern=['market','shopping-mall'].includes(kind)||(asian&&['hotel','karaoke'].includes(kind))||language==='Chinese';
   const roofH=modern?22:language==='German'?Math.min(82,h*.2):language==='Spanish'?Math.min(48,h*.12):Math.min(62,h*.15),top=roofH+20,base=h-16,shopH=Math.min(124,h*.39),signY=base-shopH-42,shopY=signY+44;
@@ -28,7 +29,7 @@ export function buildingFacade(kind,language){
     for(let x=30;x<w-20;x+=24)art+=line(x,23,x-9,top-5,'#92998b',2);
   }else if(language==='French'){
     art+=`<path d="M9 ${top-4}L32 17H${w-32}L${w-9} ${top-4}Z" fill="${t.roof}" stroke="${t.trim}" stroke-width="3"/>`;
-    for(let x=w*.27;x<w*.8;x+=w*.23)art+=box(x-12,top-33,24,24,t.wall,t.trim,2)+box(x-7,top-28,14,16,t.glass,t.trim,0);
+    for(let x=w*.27;x<w*.8;x+=w*.23)art+=box(x-12,top-33,24,24,t.wall,t.trim,2)+pane(x-7,top-28,14,16,0);
   }else{
     art+=`<path d="M6 ${top-3}L${w*.5} 12L${w-6} ${top-3}Z" fill="${t.roof}" stroke="${t.trim}" stroke-width="3"/>`;
     if(language==='Spanish')for(let y=top-14;y>25;y-=10)art+=line(w*.25,y,w*.75,y,'#cf9172',2);
@@ -40,7 +41,7 @@ export function buildingFacade(kind,language){
     art+=line(16,wy+wh+9,w-16,wy+wh+9,t.trim,1);
     for(let col=0;col<cols;col++){
       const wx=30+col*(w-60)/cols+((w-60)/cols-ww)/2;
-      art+=box(wx,wy,ww,wh,t.glass,t.trim,1)+line(wx+ww/2,wy,wx+ww/2,wy+wh,t.trim)+line(wx,wy+wh*.45,wx+ww,wy+wh*.45,'#d9e5d9',2);
+      art+=pane(wx,wy,ww,wh)+line(wx+ww/2,wy,wx+ww/2,wy+wh,t.trim)+line(wx,wy+wh*.45,wx+ww,wy+wh*.45,'#d9e5d9',2);
       if(language==='Spanish'||language==='French'){
         art+=line(wx-5,wy+wh-1,wx+ww+5,wy+wh-1,'#51574c',3)+line(wx-5,wy+wh+9,wx+ww+5,wy+wh+9,'#51574c',3);
         for(let n=0;n<5;n++)art+=line(wx-3+n*(ww+6)/4,wy+wh,wx-3+n*(ww+6)/4,wy+wh+9,'#51574c',1.5);
@@ -58,8 +59,8 @@ export function buildingFacade(kind,language){
   const weight=[...label].reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.62),0),font=Math.min(25,(w-58)/weight);
   art+=text(label,w/2,signY+20,font,wood?t.trim:'#fff6df');
   const doorW=Math.min(64,w*.2),doorX=w*(['hotel','station','shopping-mall'].includes(kind)?.5:.62)-doorW/2,glassY=shopY+8,glassH=base-glassY-7;
-  art+=box(25,glassY,doorX-37,glassH,t.glass,t.trim,1)+box(doorX,shopY+5,doorW,base-shopY-5,'#58756c',t.trim,1)+box(doorX+7,shopY+13,doorW-14,base-shopY-26,t.glass,t.trim,0)+line(doorX+doorW-12,base-43,doorX+doorW-12,base-28,'#f2dbaa',3);
-  art+=box(doorX+doorW+12,glassY,w-doorX-doorW-37,glassH,t.glass,t.trim,1)+line(27,glassY+glassH*.45,doorX-15,glassY+glassH*.45,t.trim,3);
+  art+=pane(25,glassY,doorX-37,glassH)+box(doorX,shopY+5,doorW,base-shopY-5,'#58756c',t.trim,1)+pane(doorX+7,shopY+13,doorW-14,base-shopY-26,0)+line(doorX+doorW-12,base-43,doorX+doorW-12,base-28,'#f2dbaa',3);
+  art+=pane(doorX+doorW+12,glassY,w-doorX-doorW-37,glassH)+line(27,glassY+glassH*.45,doorX-15,glassY+glassH*.45,t.trim,3);
   if(language==='Spanish')art+=`<path d="M${doorX+7} ${shopY+37}Q${doorX+doorW/2} ${shopY+4} ${doorX+doorW-7} ${shopY+37}" fill="none" stroke="${t.trim}" stroke-width="3"/>`;
   if(wood)for(let x=27;x<doorX-14;x+=13)art+=line(x,base-27,x,base-6,'#71614b',5);
   if(kind==='bookstore'||kind==='market'){
@@ -82,7 +83,7 @@ export function buildingFacade(kind,language){
     art+=box(21,top+12,7,signY-top-22,'#c3a5c4','none',3)+box(w-28,top+12,7,signY-top-22,'#d6b877','none',3);
     art+=circle(w/2,top+upperH*.5,24,'#72658b',t.trim)+text('♪',w/2,top+upperH*.5,32,'#f2d58b');
   }
-  if(kind==='shopping-mall')for(let col=0;col<4;col++)art+=box(w/2-70+col*36,shopY+9,31,base-shopY-14,t.glass,t.trim,0);
+  if(kind==='shopping-mall')for(let col=0;col<4;col++)art+=pane(w/2-70+col*36,shopY+9,31,base-shopY-14,0);
   if(kind==='hotel')art+=box(20,shopY-3,w-40,14,accent,t.trim,1)+[.22,.78].map(n=>box(w*n-4,base-52,8,45,t.trim,t.trim,0)).join('');
   if(kind==='station'){
     const clockY=(top+signY)/2;

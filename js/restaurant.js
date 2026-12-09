@@ -1,8 +1,8 @@
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
 import { playerState } from "./player-state.js?v=pause-18";
-import {activeLanguage} from './locale-core.js?v=l10n-28';
-import {localizedOrderAliases} from './locale-answers.js?v=l10n-28';
+import {activeLanguage} from './locale-core.js?v=stay-36';
+import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
