@@ -1,6 +1,6 @@
 import { sceneTimeout as setTimeout } from "./scene-time.js?v=pause-18";
 import { venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
-import { playerState } from "./player-state.js?v=pause-18";
+import { playerState } from "./player-state.js?v=tasks-64";
 
 const cover = (book, color = "#739b86") => `<span class="book-cover" style="--book-color:${color}"><strong>${book.ja}</strong><span class="book-cover-art" aria-hidden="true"><i></i><i></i></span><span class="book-blurb">${book.description}</span></span>`;
 const say = (text) => `<div class="conversation-line"><h2 class="dialogue-primary" lang="ja">${text}</h2></div>`;

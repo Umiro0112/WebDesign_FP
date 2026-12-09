@@ -1,6 +1,6 @@
 import { sceneTimeout as setTimeout } from "./scene-time.js?v=pause-18";
 import { productById } from "./catalog.js?v=stay-36";
-import { playerState, stateLabels } from "./player-state.js?v=pause-18";
+import { playerState, stateLabels } from "./player-state.js?v=tasks-64";
 import {createInventoryStore} from './inventory-store.js?v=stay-36';
 import {travelText,travelDocumentArt} from './travel-items.js?v=stay-36';
 

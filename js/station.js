@@ -1,6 +1,6 @@
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneInterval as setInterval, clearSceneInterval as clearInterval, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
-import { playerState } from "./player-state.js?v=pause-18";
+import { playerState } from "./player-state.js?v=tasks-64";
 import { gamePrice } from "./game-prices.js?v=pause-18";
 import {L,activeLanguage} from './locale-core.js?v=stay-36';
 import {stationText,stationPayments,renderTicketScreen} from './station-ui.js?v=station-29';

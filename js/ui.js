@@ -1,18 +1,19 @@
-import { initializeGame } from "./game.js?v=walk-43";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=stay-36";
-import { initializeInventory } from "./inventory.js?v=stay-36";
+import { initializeGame } from "./game.js?v=tasks-64";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=tasks-64";
+import { initializeInventory } from "./inventory.js?v=tasks-64";
 import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=station-29";
-import { initializeHotel } from "./hotel.js?v=walk-43";
-import { initializeKaraoke } from "./karaoke.js?v=walk-43";
-import { initializeMall } from "./mall.js?v=walk-43";
-import { readSavedPhrases } from "./lesson.js";
-import { initializeMarket } from "./market.js?v=walk-43";
-import { initializeRestaurant } from "./restaurant.js?v=walk-43";
-import { initializeStation } from "./station.js?v=walk-43";
-import { initializeVenue } from "./venue.js?v=walk-43";
-import { initializePlayerHUD, playerState } from "./player-state.js?v=pause-18";
-import { initializeExpeditionUI } from "./expedition-ui.js?v=stay-36";
-import { initializePasserby } from "./passerby.js?v=neighbors-21";
+import { initializeHotel } from "./hotel.js?v=tasks-64";
+import { initializeKaraoke } from "./karaoke.js?v=tasks-64";
+import { initializeMall } from "./mall.js?v=tasks-64";
+import { readSavedPhrases } from "./lesson.js?v=collection-57";
+import {decorateSavedCard} from './phrase-collection.js?v=collection-57';
+import { initializeMarket } from "./market.js?v=tasks-64";
+import { initializeRestaurant } from "./restaurant.js?v=guest-65";
+import { initializeStation } from "./station.js?v=tasks-64";
+import { initializeVenue } from "./venue.js?v=tasks-64";
+import { initializePlayerHUD, playerState } from "./player-state.js?v=tasks-64";
+import { initializeExpeditionUI } from "./expedition-ui.js?v=tasks-64";
+import { initializePasserby } from "./passerby.js?v=tasks-64";
 
 const screenNames = ["welcome", "language", "game"];
 
@@ -91,27 +92,24 @@ export function initializeUI(app) {
         const card = document.createElement("article");
         card.className = "phrase-card";
 
-        const language = document.createElement("p");
-        language.className = "phrase-language";
-        language.textContent = item.language;
-
         const phrase = document.createElement("h3");
         phrase.lang = item.locale;
         phrase.textContent = item.phrase;
 
         const guide = document.createElement("p");
-        guide.className = "phrase-guide";
-        guide.textContent = item.guide;
-        guide.hidden = !item.guide;
+        guide.className = "phrase-reading";
+        const source=document.createElement('p');source.className='phrase-source';source.textContent=item.source||item.guide||'';source.hidden=!source.textContent;
 
         const meaning = document.createElement("p");
         meaning.className = "phrase-meaning";
         meaning.textContent = item.meaning;
 
-        card.append(language, phrase, guide, meaning);
+        card.append(phrase, guide, source, meaning);
         list.append(card);
+        decorateSavedCard(card,item);
       });
   }
+  window.addEventListener('phrases-changed',()=>renderBag());
 
   function showScene(name) {
     currentScene = name;
@@ -233,7 +231,7 @@ export function initializeUI(app) {
 
   const game = initializeGame(app, {
     onEncounter: openEncounter,
-    isPaused: () => inventory.isOpen() || practice?.isOpen() || activePanel !== null || currentScene !== "map" || !app.querySelector('[data-screen="game"]').classList.contains("is-active"),
+    isPaused: () => app.dataset.gamePaused==='true'||Boolean(app.querySelector('[data-journey-dialog][open]'))||inventory.isOpen() || practice?.isOpen() || activePanel !== null || currentScene !== "map" || !app.querySelector('[data-screen="game"]').classList.contains("is-active"),
   });
 
   function showScreen(name) {
@@ -251,6 +249,7 @@ export function initializeUI(app) {
   }
 
   function openPanel(name) {
+    if(name==='bag')renderBag();
     closePanel();
     const panel = app.querySelector(`[data-panel="${name}"]`);
     if (!panel) return;
@@ -267,6 +266,7 @@ export function initializeUI(app) {
 
   function closePanel() {
     if (activePanel) {
+      if(activePanel.contains(document.activeElement))document.activeElement.blur();
       activePanel.classList.remove("is-open");
       activePanel.setAttribute("aria-hidden", "true");
     }

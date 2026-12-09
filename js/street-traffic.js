@@ -1,14 +1,16 @@
+import {WORLD,verticalRoads,horizontalRoads} from './world-layout.js?v=tasks-64';
 // One simulation clock controls both visible signals and vehicle decisions.
 export function trafficSignals(seconds){
   const t=((seconds%26)+26)%26;
   return {vertical:t<9?'green':t<11?'amber':'red',horizontal:t>=13&&t<22?'green':t>=22&&t<24?'amber':'red'};
 }
 const crossing=(id,boundary)=>({id,entry:boundary-100,exit:boundary+215});
+const junctionId=(x,y)=>`junction-${x}-${y}`;
 export const trafficRoutes=[
-  {id:'west',axis:'horizontal',x:2570,y:1150,dx:-1,dy:0,length:2640,angle:-90,junctions:[crossing('east-south',830),crossing('west-south',1690)]},
-  {id:'south',axis:'vertical',x:1710,y:-70,dx:0,dy:1,length:1940,angle:180,junctions:[crossing('east-north',590),crossing('east-south',1190)]},
-  {id:'east',axis:'horizontal',x:-70,y:610,dx:1,dy:0,length:2640,angle:90,junctions:[crossing('west-north',830),crossing('east-north',1690)]},
-  {id:'north',axis:'vertical',x:790,y:1870,dx:0,dy:-1,length:1940,angle:0,junctions:[crossing('west-south',630),crossing('west-north',1230)]},
+  {id:'west',axis:'horizontal',x:WORLD.width+70,y:horizontalRoads[1]+30,dx:-1,dy:0,length:WORLD.width+140,angle:-90,junctions:[...verticalRoads].reverse().map(x=>crossing(junctionId(x,horizontalRoads[1]),WORLD.width+70-x-120))},
+  {id:'south',axis:'vertical',x:verticalRoads[1]+90,y:-70,dx:0,dy:1,length:WORLD.height+140,angle:180,junctions:horizontalRoads.map(y=>crossing(junctionId(verticalRoads[1],y),y+70))},
+  {id:'east',axis:'horizontal',x:-70,y:horizontalRoads[0]+90,dx:1,dy:0,length:WORLD.width+140,angle:90,junctions:verticalRoads.map(x=>crossing(junctionId(x,horizontalRoads[0]),x+70))},
+  {id:'north',axis:'vertical',x:verticalRoads[0]+30,y:WORLD.height+70,dx:0,dy:-1,length:WORLD.height+140,angle:0,junctions:[...horizontalRoads].reverse().map(y=>crossing(junctionId(verticalRoads[0],y),WORLD.height+70-y-120))},
 ];
 const point=car=>({x:car.route.x+car.route.dx*car.s,y:car.route.y+car.route.dy*car.s});
 export function createTrafficSimulation(){
@@ -52,7 +54,7 @@ export function createTrafficSimulation(){
   return {step,reset,snapshot:()=>({time,signals:trafficSignals(time),cars:cars.map(car=>({...point(car),id:car.id,route:car.route.id,axis:car.route.axis,angle:car.route.angle,s:car.s,speed:car.speed,waiting:car.waiting,committed:car.committed}))})};
 }
 
-export const pedestrianRoutes={guide:[{x:990,y:472},{x:1440,y:472}],resident:[{x:1825,y:1260},{x:2210,y:1260}]};
+export const pedestrianRoutes={guide:[{x:1150,y:1365},{x:1730,y:1365}],resident:[{x:2400,y:1365},{x:2880,y:1365}]};
 export function createPedestrian(route){
   let x=route[0].x,y=route[0].y,index=1,direction=1,wait=2,near=false;
   return {step(dt,player,freeze=false){

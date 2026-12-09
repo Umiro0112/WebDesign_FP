@@ -1,8 +1,9 @@
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
-import { playerState } from "./player-state.js?v=pause-18";
+import { playerState } from "./player-state.js?v=tasks-64";
 import {activeLanguage} from './locale-core.js?v=stay-36';
 import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
+import {initializeRestaurantGuest} from './restaurant-guest.js?v=guest-65';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
@@ -143,6 +144,7 @@ export function initializeRestaurant(app) {
   if (!scene || !room || !player || !playerBody || !overlay || !modalContent || !staff || !cashier) {
     return { start() {}, closeOverlay() { return false; } };
   }
+  const guest=initializeRestaurantGuest(app,{room,scene,getPosition:()=>position,canChat:()=>overlay.hidden&&!app.dataset.inventoryOpen&&app.dataset.gamePaused!=='true'&&['exploring','checkout-walk','complete'].includes(stage),onClose:()=>pressedDirections.clear()});
 
   function bilingualLine(value, { id = "", compact = false } = {}) {
     const primaryTag = compact ? "span" : "h2";
@@ -155,7 +157,7 @@ export function initializeRestaurant(app) {
   }
 
   function canMove() {
-    return isActive() && overlay.hidden && !app.dataset.inventoryOpen && ["exploring", "checkout-walk", "complete"].includes(stage);
+    return isActive() && overlay.hidden && !guest.isOpen() && !app.dataset.inventoryOpen && ["exploring", "checkout-walk", "complete"].includes(stage);
   }
 
   function elementBounds(element) {
@@ -189,9 +191,10 @@ export function initializeRestaurant(app) {
       nextPosition.y - halfHeight < 8 || nextPosition.y + halfHeight > room.clientHeight - 8
     ) return true;
 
-    const obstacles = [counter, cashier, ...tables];
+    const obstacles = [counter, cashier, ...tables,guest.npc];
     return obstacles.some((obstacle) => {
       const rect = elementBounds(obstacle);
+      if (obstacle === guest.npc) return Math.hypot(nextPosition.x - obstacle.offsetLeft, nextPosition.y - obstacle.offsetTop) < obstacle.offsetWidth / 2 + Math.max(halfWidth, halfHeight);
       if (obstacle.matches(".restaurant-stool")) {
         const radius = rect.width / 2 + Math.max(halfWidth, halfHeight) + 4;
         return Math.hypot(nextPosition.x - (rect.left + rect.width / 2), nextPosition.y - (rect.top + rect.height / 2)) < radius;
@@ -223,6 +226,7 @@ export function initializeRestaurant(app) {
   }
 
   function updateNearbyAction() {
+    guest.update();
     tables.forEach((table) => setTableAction(table, "座る", false));
     cashierAction.hidden = true;
     nearestTable = null;
@@ -391,6 +395,7 @@ export function initializeRestaurant(app) {
   }
 
   function closeOverlay() {
+    if(guest.isOpen()){guest.close();return true;}
     if (overlay.hidden) return false;
     if (stage === "greeting") return true;
     overlay.hidden = true;
@@ -583,6 +588,7 @@ export function initializeRestaurant(app) {
   }
 
   function interact() {
+    if(guest.open())return;
     if (stage === "exploring" && nearestTable) seatAt(nearestTable);
     else if (["seated", "decision", "thinking", "ordering", "waiting"].includes(stage) && selectedTable) openOverlay("service");
     else if (stage === "checkout-walk" && nearbyCashier) openCheckout();

@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="css/bookstore.css?v=books-14">
     <link rel="stylesheet" href="css/karaoke-update.css?v=songs-40">
     <link rel="stylesheet" href="css/player-state.css?v=needs-16">
-    <link rel="stylesheet" href="css/expedition.css?v=tasks-19">
+    <link rel="stylesheet" href="css/expedition.css?v=tasks-64">
     <link rel="stylesheet" href="css/passerby.css?v=neighbors-21">
     <link rel="stylesheet" href="css/hotel-sleep.css?v=sleep-22">
     <link rel="stylesheet" href="css/street-decor.css?v=solid-25">
@@ -20,7 +20,11 @@
     <link rel="stylesheet" href="css/locale.css?v=stay-36">
     <link rel="stylesheet" href="css/station-update.css?v=station-32">
     <link rel="stylesheet" href="css/travel-update.css?v=lights-39">
-    <script type="module" src="js/main.js?v=walk-43"></script>
+    <link rel="stylesheet" href="css/hover-english.css?v=context-51">
+    <link rel="stylesheet" href="css/phrase-collection.css?v=collection-59">
+    <link rel="stylesheet" href="css/neighborhood.css?v=world-63">
+    <link rel="stylesheet" href="css/restaurant-guest.css?v=guest-65">
+    <script type="module" src="js/main.js?v=guest-65"></script>
   </head>
   <body>
     <main class="app-shell" id="app" data-status="loading">
@@ -339,7 +343,7 @@
       <div class="backdrop" data-action="close-panel" hidden></div>
 
       <aside class="side-panel" data-panel="bag" aria-labelledby="bag-title" aria-hidden="true">
-        <div class="panel-heading"><div><p class="eyebrow">コレクション</p><h2 id="bag-title">保存した表現</h2></div><button class="close-button" type="button" data-action="close-panel" aria-label="閉じる">×</button></div>
+        <div class="panel-heading"><h2 id="bag-title">コレクション</h2><button class="close-button" type="button" data-action="close-panel" aria-label="閉じる">×</button></div>
         <div class="empty-state" data-bag-empty><span aria-hidden="true">▱</span><h3>まだ何もありません</h3><p>覚えたい表現を会話中に保存すると、ここで確認できます。</p></div>
         <div class="phrase-list" data-bag-list></div>
       </aside>

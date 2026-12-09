@@ -1,7 +1,7 @@
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { marketFixtures, productsForFixture, productById } from "./market-data.js?v=pause-18";
 import { marketShelf, marketPackage } from "./market-shelf.js?v=market-13";
-import { playerState } from "./player-state.js?v=pause-18";
+import { playerState } from "./player-state.js?v=tasks-64";
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 

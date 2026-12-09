@@ -1,5 +1,5 @@
-import { playerState } from './player-state.js?v=pause-18';
-import { savePhrase,readSavedPhrases } from './lesson.js?v=20261203-8';
+import { playerState } from './player-state.js?v=tasks-64';
+import { savePhrase,readSavedPhrases } from './lesson.js?v=collection-52';
 import { passerbyCopy,passerbyProfile,normalizePasserby,acceptsThanks } from './passerby-data.js?v=neighbors-21';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function initializePasserby(app,{close,onSaved}){

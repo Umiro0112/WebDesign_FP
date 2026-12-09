@@ -36,6 +36,7 @@ export function savePhrase(item) {
   if (phrases.some((saved) => saved.language === item.language && saved.phrase === item.phrase)) return phrases;
   phrases.push(item);
   writeSavedPhrases(phrases);
+  if(typeof window!=='undefined')window.dispatchEvent(new Event('phrases-changed'));
   return phrases;
 }
 

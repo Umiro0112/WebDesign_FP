@@ -1,0 +1,3 @@
+.residential-building{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(4px 5px 1px #34432c24);}
+.residential-building>svg{display:block;width:100%;height:100%;overflow:visible;}
+.neighborhood-paving{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}

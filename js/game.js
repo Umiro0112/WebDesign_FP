@@ -1,5 +1,7 @@
 import { sceneTime as performance, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import {initializeStreetLife} from './street-life.js?v=life-24';
+import {initializeStreetLife} from './street-life.js?v=world-63';
+import {WORLD} from './world-layout.js?v=world-63';
+import {blocksMapSpace,isTypingControl,encounterDistance,pickEncounter} from './map-interaction.js?v=entry-60';
 const MOVE_KEYS = {
   ArrowUp: "up", w: "up", W: "up",
   ArrowDown: "down", s: "down", S: "down",
@@ -29,7 +31,7 @@ const MAP_LABELS = {
   Chinese: { explore: "探索街区", blocked: "此路不通", interact: "互动" },
 };
 
-const START_POSITION = { x: 1680, y: 900 };
+const START_POSITION = WORLD.start;
 const MOVE_SPEED = 228;
 const CAMERA_EASING = 9;
 
@@ -119,18 +121,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   function updateNearbyEncounter() {
     const language = app.dataset.learningLanguage || "Japanese";
     const mapCopy = MAP_LABELS[language] || MAP_LABELS.Japanese;
-    let closest = null;
-    let closestDistance = Infinity;
-
-    encounters.forEach((encounter) => {
-      const distance = distanceTo(getElementBounds(encounter), position);
-      if (distance < closestDistance) {
-        closest = encounter;
-        closestDistance = distance;
-      }
-    });
-
-    nearbyEncounter = closestDistance <= 58 ? closest : null;
+    nearbyEncounter = pickEncounter(encounters,position,getElementBounds);
     prompt.hidden = !nearbyEncounter;
 
     if (nearbyEncounter) {
@@ -193,7 +184,8 @@ export function initializeGame(app, { onEncounter, isPaused }) {
 
   function interact(target) {
     updateNearbyEncounter();
-    if (nearbyEncounter && (!target || target===nearbyEncounter) && !isPaused()) onEncounter(nearbyEncounter.dataset.encounter,nearbyEncounter.dataset.passerbyId);
+    const selected=target&&encounters.includes(target)&&encounterDistance(getElementBounds(target),position)<=58?target:target?null:nearbyEncounter;
+    if(selected&&!isPaused())onEncounter(selected.dataset.encounter,selected.dataset.passerbyId);
   }
 
   function animationLoop(time) {
@@ -225,6 +217,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
 
   function beginMoving(direction, moveImmediately = false) {
     if (!VECTORS[direction] || isPaused()) return;
+    if(!isTypingControl(document.activeElement))document.activeElement?.blur();
     if (moveImmediately && !pressedDirections.has(direction)) {
       moveBy(VECTORS[direction].x * 9.6, VECTORS[direction].y * 9.6);
     }
@@ -236,6 +229,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   }
 
   document.addEventListener("keydown", (event) => {
+    if(isTypingControl(event.target))return;
     const direction = MOVE_KEYS[event.key];
     if (direction && !isPaused()) {
       event.preventDefault();
@@ -244,9 +238,10 @@ export function initializeGame(app, { onEncounter, isPaused }) {
     }
 
     const focusedElement = document.activeElement;
-    const focusIsInteractive = focusedElement?.matches("button, a, input, textarea, select");
+    const focusIsInteractive = blocksMapSpace(focusedElement);
     if (event.code === "Space" && !focusIsInteractive && !isPaused()) {
       event.preventDefault();
+      if(event.repeat)return;
       interact();
     }
   });

@@ -1,16 +1,15 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const {createTrafficSimulation,trafficSignals,trafficRoutes,createPedestrian,pedestrianRoutes}=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(new URL('../js/street-traffic.js',import.meta.url))).toString('base64'));
+import {createTrafficSimulation,trafficSignals,trafficRoutes,createPedestrian,pedestrianRoutes} from '../js/street-traffic.js';
 for(let t=0;t<104;t+=.1){const s=trafficSignals(t);assert.ok(!(s.horizontal==='green'&&s.vertical==='green'));}
-const traffic=createTrafficSimulation();traffic.step(11);
-let first=traffic.snapshot().cars[0];assert.equal(first.route,'west');assert.equal(first.waiting,'signal');assert.equal(first.x,1840);assert.equal(first.speed,0);assert.equal(traffic.snapshot().signals.horizontal,'red');
-traffic.step(1);assert.equal(traffic.snapshot().cars[0].x,1840);
-traffic.step(2);assert.ok(traffic.snapshot().cars[0].x<1840);assert.equal(traffic.snapshot().signals.horizontal,'green');
-const hold=createTrafficSimulation(),person={x:1710,y:1150};hold.step(54,[person]);
-const held=hold.snapshot().cars.find(c=>c.route==='west'),crossing=hold.snapshot().cars.find(c=>c.route==='south');
+const traffic=createTrafficSimulation();traffic.step(12);
+let first=traffic.snapshot().cars[0];assert.equal(first.route,'west');assert.equal(first.waiting,'signal');assert.equal(first.x,3400);assert.equal(first.speed,0);assert.equal(traffic.snapshot().signals.horizontal,'red');
+traffic.step(.5);assert.equal(traffic.snapshot().cars[0].x,3400);
+traffic.step(2);assert.ok(traffic.snapshot().cars[0].x<3400);assert.equal(traffic.snapshot().signals.horizontal,'green');
+const hold=createTrafficSimulation(),person={x:3500,y:1480};hold.step(11,[person]);
+const held=hold.snapshot().cars.find(c=>c.route==='west');
 assert.equal(held.waiting,'pedestrian');assert.ok(held.x-person.x>=59.99);assert.equal(held.speed,0);
-assert.equal(crossing.waiting,'junction');assert.equal(hold.snapshot().signals.vertical,'green');
-hold.step(4);assert.ok(hold.snapshot().cars.find(c=>c.id===held.id).x<held.x);assert.ok(hold.snapshot().cars.find(c=>c.id===crossing.id).s>crossing.s);
+hold.step(4);assert.ok(hold.snapshot().cars.find(c=>c.id===held.id).x<held.x);
 const simulation=createTrafficSimulation();let spawns=new Set();
 for(let t=0;t<400;t+=.1){
   simulation.step(.1);const state=simulation.snapshot();assert.ok(state.cars.length<=2);

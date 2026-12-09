@@ -1,6 +1,6 @@
 import { setScenePaused } from "./scene-time.js?v=pause-18";
-import { taskReminders } from "./task-reminders.js?v=tasks-19";
-import { playerState, journeyClock } from "./player-state.js?v=pause-18";
+import { taskReminders } from "./task-reminders.js?v=tasks-64";
+import { playerState, journeyClock } from "./player-state.js?v=tasks-64";
 import {phaseColors} from './travel-items.js?v=stay-36';
 const copy = {
   Japanese: { day:"日目", endless:"自由探索", morning:"朝", dayTime:"昼", dusk:"夕暮れ", night:"夜", low:"そろそろ食事や気分転換はいかがですか？", failedFood:"満腹度が0になりました。", failedMood:"気分が0になりました。", failed:"", won:"21日間、よく旅しました！", wonBody:"たくさん話して、歩いて、自分のペースを見つけましたね。このまま自由探索もできます。自由探索では失敗判定はありません。", restart:"最初から", exit:"主画面へ退出", continue:"探索を続ける", close:"戻る", },

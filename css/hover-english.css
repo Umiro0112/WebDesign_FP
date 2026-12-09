@@ -1,0 +1,4 @@
+.english-hover-layer{position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none!important;}
+.english-hover-layer::backdrop{background:transparent;pointer-events:none;}
+.english-hover-mark{position:fixed;background:#ffdc6666;border-radius:3px;outline:1px solid #e0a848aa;pointer-events:none;}
+.english-hover-tooltip{position:fixed;max-width:min(300px,calc(100vw - 16px));padding:.5rem .7rem;border:1px solid #74664d;border-radius:.55rem;background:#fffcf0;color:#292b24;box-shadow:0 4px 15px #0003;font:400 14px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;pointer-events:none;}

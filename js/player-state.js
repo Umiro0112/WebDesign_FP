@@ -94,6 +94,7 @@ export function createPlayerState({ storage, now = () => Date.now() } = {}) {
     if (item.type === "drink") { change(4, 3); return true; }
     if (item.type === "medicine") { change(0, 4); return true; }
     if (item.type !== "food" && item.type !== "ramen") return false;
+    state.journey.lastFoodAt=state.journey.elapsed;
     const meal = item.type === "ramen" || /bento|curry|noodle|yakisoba|fried-rice/.test(item.id);
     const snack = /chips|cookie|candy|chocolate|edamame|ice-cream|ice-pop/.test(item.id);
     change(meal ? 40 : snack ? 10 : 22, 3); return true;

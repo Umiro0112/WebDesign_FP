@@ -1,6 +1,6 @@
 import { dialoguePracticeData } from "./dialogue-practice-data.js?v=20261203-8";
-import { readSavedPhrases, savePhrase } from "./lesson.js?v=20261203-8";
-import { playerState } from "./player-state.js?v=pause-18";
+import { readSavedPhrases, savePhrase } from "./lesson.js?v=collection-52";
+import { playerState } from "./player-state.js?v=tasks-64";
 import {localizedPractice} from './locale-practice.js?v=stay-36';
 import {localeCodes,normalizeReply,L} from './locale-core.js?v=stay-36';
 import {guestNameReply} from './locale-answers.js?v=stay-36';
@@ -145,7 +145,7 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   });
   content.addEventListener("submit", (event) => { if (!event.target.matches("[data-practice-form]")) return; event.preventDefault(); checkInput(new FormData(event.target).get("answer")); });
   launcher.addEventListener("click", open); closeButton.addEventListener("click", close); overlay.addEventListener("click", (event) => { if (event.target === overlay) close(); });
-  document.addEventListener("keydown", (event) => { if (!isOpen()) return; if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); close(); return; } if (!event.target.matches("input, textarea")) event.stopImmediatePropagation(); }, true);
+  document.addEventListener("keydown", (event) => { if (!isOpen()||event.target.closest('[data-sentence-dock]')) return; if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); close(); return; } if (!event.target.matches("input, textarea")) event.stopImmediatePropagation(); }, true);
 
   return { start, prepare, open, close, leave, isOpen };
 }

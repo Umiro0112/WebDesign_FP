@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Context glossary review</title><link rel="stylesheet" href="../css/hover-english.css?v=context-51"><style>body{font:20px/1.8 system-ui;background:#ede8dc;color:#252e28;padding:40px}main{max-width:1000px;margin:auto}p{background:#fffcf1;padding:12px 20px;border-radius:12px}header{display:flex;gap:20px}button,select{font:inherit}</style></head><body><main id="app" data-learning-language="Japanese"><section data-screen="game" class="is-active"><header><strong>Context review</strong><select id="language"><option>Japanese</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option></select></header><div id="sentences"></div></section></main><script type="module">
+import {initializeHoverEnglish} from '../js/hover-english.js?v=gloss-61';
+const samples={
+ Japanese:['ご注文はお決まりですか？','ご注文を確認いたします。','テーブルにメニューがあります。','試着してもいいですか？','ラテはホットとアイス、どちらになさいますか？','どちらまで行かれますか？','空室を確認いたします。','アイスや日用品を探しています。'],
+ Spanish:['La cuenta, por favor.','La carta está en la mesa.','Nos vemos mañana.','Por la mañana voy a comer.','¿Quieres una bolsa?'],
+ French:['La carte est sur la table.','Vous réglez par carte bancaire ?','La gare est à l’est.','Vous prenez un café ?','Je voudrais un billet aller simple.'],
+ German:['Darf ich Ihre Bestellung aufnehmen?','Möchten Sie mit Karte bezahlen?','Was steht auf der Karte?','Den Kaffee heiß oder auf Eis?','Ich suche Eis oder Reisebedarf.'],
+ Chinese:['您想好点什么了吗？','几点出发？','我有点不舒服。','跟您确认一下，点这些对吗？','请到收银台结账。']
+};
+const app=document.querySelector('#app'),language=document.querySelector('#language'),container=document.querySelector('#sentences');function render(){app.dataset.learningLanguage=language.value;app.lang={Japanese:'ja',Spanish:'es',French:'fr',German:'de',Chinese:'zh'}[language.value];container.replaceChildren(...samples[language.value].map((sentence,i)=>{const p=document.createElement('p');p.id='sentence-'+i;p.textContent=sentence;return p;}));}language.onchange=render;render();initializeHoverEnglish(app);
+</script></body></html>

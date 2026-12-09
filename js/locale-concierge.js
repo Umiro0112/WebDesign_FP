@@ -1,5 +1,5 @@
 import {activeLanguage,L,normalizeReply} from './locale-core.js?v=stay-36';
-import {playerState} from './player-state.js?v=pause-18';
+import {playerState} from './player-state.js?v=tasks-64';
 // Authored service conversations: directions match the single-floor game map.
 const rows=String.raw`
 welcome|¿Qué estás buscando?|Que recherchez-vous ?|Was suchen Sie?|您好，想找什么？
