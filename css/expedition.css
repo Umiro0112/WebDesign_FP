@@ -1,0 +1,29 @@
+.expedition-clock { display:flex; gap:.45rem; align-items:center; padding:.25rem; border:0; border-radius:.6rem; background:transparent; color:var(--ink); flex-shrink:0; }
+.journey-controls { display:flex; align-items:center; gap:.4rem; flex-shrink:0; }
+.journey-tasks { flex:1; min-width:0; color:#514c35; font-size:.72rem; line-height:1.45; }
+.journey-tasks>strong { font-size:.65rem; color:#7c7152; letter-spacing:.04em; }
+.journey-tasks ul { margin:.12rem 0 0; padding:0; list-style:none; display:grid; gap:.12rem; }
+.journey-tasks li::before { content:'◇'; margin-right:.4em; color:#a8793c; }
+@media(max-width:48rem){.game-header .journey-tasks{grid-column:1/-1;grid-row:2;font-size:.68rem;padding:.2rem .3rem;border-top:1px solid #ddd6c4;}.game-header>.game-header-actions{grid-column:2;grid-row:1;}}
+.journey-pause-button { display:grid; place-items:center; width:2rem; height:2rem; border:1px solid #8a876c; border-radius:50%; background:#fff9e9; color:#414735; cursor:pointer; font-size:.95rem; }
+.journey-pause-button:hover { background:#e9dfbf; }.journey-pause-button[aria-pressed="true"] { background:#e8d9a9; }
+.expedition-pause-cover { position:absolute; inset:0; z-index:30; display:grid; place-items:center; background:#263b3888; padding:1.25rem; }
+.pause-card { width:min(24rem,100%); padding:1.5rem; background:#fff9e9; border:1px solid #65745b; border-radius:1rem; box-shadow:0 1rem 3rem #0003; }.pause-card h2 { margin:0; font-size:1.25rem; text-align:center; }
+#app[data-game-paused="true"] .game-header { position:relative; z-index:35; }
+#app[data-game-paused="true"] .scene-stage * { animation-play-state:paused!important; }
+.clock-dial { position:relative; display:grid; place-items:center; width:3.6rem; height:3.6rem; border:3px solid #655843; border-radius:50%; box-shadow:inset 0 0 0 2px #fff9; }
+.clock-dial::before { content:""; width:2.15rem; height:2.15rem; border-radius:50%; background:#fff5d9; border:1px solid #655843; }
+.clock-dial i { position:absolute; left:calc(50% - 1px); top:.15rem; width:2px; height:1.4rem; background:#3d3c32; transform-origin:50% 1.45rem; z-index:2; }
+.clock-dial b { position:absolute; font-size:.95rem; }
+.clock-copy { display:grid; gap:.12rem; text-align:left; min-width:4rem; }
+.clock-copy strong { font-size:.72rem; }.clock-copy span { font-size:.65rem; }
+.expedition-clock.needs-care { outline:2px solid #bb7652; background:#fff1d5; }
+.scene-stage::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:8; background:rgb(27 37 69 / var(--night-shade,0)); transition:background 2s; }
+.expedition-dialog { position:fixed; width:min(31rem,calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); overflow:auto; margin:auto; padding:1.6rem; border:2px solid #6b775b; border-radius:1.2rem; background:#fff9e9; color:#314333; box-shadow:0 1rem 4rem #0004; }
+.expedition-dialog::backdrop { background:#25372788; }
+.expedition-dialog h2 { font-size:1.35rem; line-height:1.5; margin:0 0 1rem; }.expedition-dialog p { font-size:.9rem; line-height:1.8; }
+.journey-result-icon { display:block; font-size:2.4rem; margin-bottom:.8rem; color:#b68a36; }
+.journey-actions { display:grid; gap:.65rem; margin-top:1.2rem; }.journey-actions button { width:100%; }
+.journey-reference,.journey-reset-note { font-size:.75rem!important; color:#6b715c; border-top:1px solid #d8d3bb; padding-top:.8rem; }
+@media(max-width:48rem){.journey-controls{grid-column:1;grid-row:1/3;display:grid;justify-items:center;gap:.2rem;}.journey-controls .expedition-clock{display:grid;}.journey-pause-button{width:1.7rem;height:1.7rem;font-size:.8rem;}.clock-copy{min-width:0;}.pause-card{padding:1.25rem;}}
+@media(max-width:48rem){.game-header{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.45rem;padding-block:.45rem;}.game-header-actions{display:grid;grid-template-columns:3.3rem minmax(0,1fr) 2rem 2rem;gap:.25rem;}.expedition-clock{grid-column:1;grid-row:1/3;display:grid;justify-items:center;gap:.15rem;padding:0;}.clock-dial{width:2.8rem;height:2.8rem;}.clock-dial::before{width:1.7rem;height:1.7rem;}.clock-dial i{height:1.02rem;transform-origin:50% 1.05rem;top:.12rem;}.clock-copy{min-width:0;text-align:center;}.clock-copy strong,.clock-copy span{font-size:.54rem;}.clock-copy [data-journey-phase]{display:none;}#app .player-stats{grid-column:2/5;grid-row:1;min-width:0;grid-template-columns:3.6rem minmax(0,1fr);width:100%;}#app .player-stats .stat-meter{grid-template-columns:3.25rem minmax(1.5rem,1fr) 1rem;}.game-header-actions>.icon-button{grid-column:3;grid-row:2;}.game-header-actions>.bag-button{grid-column:4;grid-row:2;}.game-header-actions>.current-language{display:none;}.player-state-notice{top:7.1rem;}.expedition-dialog{padding:1.2rem;}}

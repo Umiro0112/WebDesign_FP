@@ -1,9 +1,10 @@
+import { gamePrice } from "./game-prices.js?v=pause-18";
 export const marketFixtures = [
-  { id: "snacks", label: "SNACKS", image: "assets/market/snacks.png" },
-  { id: "fresh", label: "FRESH FOOD", image: "assets/market/fresh-food.png" },
-  { id: "instant", label: "QUICK MEALS", image: "assets/market/instant-food.png" },
-  { id: "drinks", label: "DRINKS", image: "assets/market/drinks.png" },
-  { id: "frozen", label: "FROZEN · DAILY", image: "assets/market/frozen-daily.png" },
+  { id: "snacks", label: "お菓子", request: "お菓子を探しています。", color: "#d7a358" },
+  { id: "fresh", label: "おにぎり・お弁当・パン", request: "おにぎりやお弁当はどこですか？", color: "#95ad7e" },
+  { id: "instant", label: "カップ麺・即席食品", request: "カップ麺を探しています。", color: "#d58c71" },
+  { id: "drinks", label: "お飲み物", request: "飲み物はどこですか？", color: "#82b1bd" },
+  { id: "frozen", label: "アイス・日用品", request: "アイスや日用品を探しています。", color: "#9a9ac6" },
 ];
 
 export const marketProducts = [
@@ -33,6 +34,8 @@ export const marketProducts = [
   { id: "toothbrush", fixture: "frozen", icon: "🪥", ja: "歯ブラシ", en: "Toothbrush", price: 248, description: "旅行用の歯ブラシ。", descriptionEn: "A compact travel toothbrush.", type: "daily", effect: "", x: 59, y: 55, w: 18, h: 24 },
   { id: "umbrella", fixture: "frozen", icon: "☂️", ja: "ビニール傘", en: "Umbrella", price: 698, description: "急な雨に使える透明傘。", descriptionEn: "A clear umbrella for sudden rain.", type: "daily", effect: "", x: 78, y: 36, w: 17, h: 45 },
 ];
+
+marketProducts.forEach((item) => { item.price = gamePrice(item.price); });
 
 export function productsForFixture(fixtureId) {
   return marketProducts.filter((product) => product.fixture === fixtureId);

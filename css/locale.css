@@ -1,0 +1,13 @@
+/* Every map follows the same uncluttered interface as the Japanese map. */
+#app:not([data-learning-language="Japanese"]) .menu-item-romaji { display:none!important; }
+#app .venue-cafe .venue-zone { color:transparent!important; }
+#app .dialogue-translation,#app .choice-translation { display:none!important; }
+#app .passerby-conversation,#app .concierge-dialogue,#app .practice-conversation { overflow-wrap:anywhere; }
+#app .market-payment-options button,#app .checkout-actions button,#app .hotel-choice-grid button { min-width:0; }
+#app .concierge-dialogue>.secondary-button { margin:.3rem .35rem .3rem 0; white-space:normal; text-align:left; }
+#app:not([data-learning-language="Japanese"]) .grocery-package strong { font-size:.7rem; line-height:1.2; overflow-wrap:anywhere; }
+#app:not([data-learning-language="Japanese"]) .pharmacy-package .pack-description { font-size:.52rem; line-height:1.3; }
+#app .venue-cafe .venue-zone-one::after { content:var(--locale-menu); }
+#app .venue-bookstore .venue-counter::after { content:var(--locale-cashier); }
+/* Keep service prompts above the fixtures, away from the touch direction pad. */
+#app [data-station-machine-action],#app [data-venue-counter-action] { bottom:calc(100% + .65rem); }

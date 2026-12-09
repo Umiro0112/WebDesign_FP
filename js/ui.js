@@ -1,15 +1,18 @@
-import { initializeGame } from "./game.js?v=20261207-11";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=20261207-11";
-import { initializeInventory } from "./inventory.js";
-import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=20261207-11";
-import { initializeHotel } from "./hotel.js?v=20261207-11";
-import { initializeKaraoke } from "./karaoke.js?v=20261207-11";
-import { initializeMall } from "./mall.js?v=20261207-11";
+import { initializeGame } from "./game.js?v=station-29";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=l10n-28";
+import { initializeInventory } from "./inventory.js?v=station-29";
+import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=station-29";
+import { initializeHotel } from "./hotel.js?v=l10n-28";
+import { initializeKaraoke } from "./karaoke.js?v=l10n-28";
+import { initializeMall } from "./mall.js?v=l10n-28";
 import { readSavedPhrases } from "./lesson.js";
-import { initializeMarket } from "./market.js?v=20261207-11";
-import { initializeRestaurant } from "./restaurant.js?v=20261207-11";
-import { initializeStation } from "./station.js?v=20261207-11";
-import { initializeVenue } from "./venue.js?v=20261207-11";
+import { initializeMarket } from "./market.js?v=pause-18";
+import { initializeRestaurant } from "./restaurant.js?v=l10n-28";
+import { initializeStation } from "./station.js?v=station-31";
+import { initializeVenue } from "./venue.js?v=l10n-28";
+import { initializePlayerHUD, playerState } from "./player-state.js?v=pause-18";
+import { initializeExpeditionUI } from "./expedition-ui.js?v=tasks-19";
+import { initializePasserby } from "./passerby.js?v=neighbors-21";
 
 const screenNames = ["welcome", "language", "game"];
 
@@ -57,8 +60,15 @@ const encounters = {
 };
 
 export function initializeUI(app) {
-  let selectedLanguage = "Japanese";
+  let selectedLanguage = playerState.snapshot().journey.language || "Japanese";
   app.dataset.learningLanguage = selectedLanguage;
+  initializePlayerHUD(app);
+  const journeyUI = initializeExpeditionUI(app, {
+    onExit: () => { playerState.stopJourney(); showScreen("welcome"); },
+    onRestart: () => { playerState.restartJourney(selectedLanguage); window.location.reload(); },
+    onContinue: () => { showScreen("game"); },
+  });
+  const passerby = initializePasserby(app, { close: () => closePanel(), onSaved: renderBag });
   initializeInteractionUI(app);
   const backdrop = app.querySelector(".backdrop");
   let activePanel = null;
@@ -66,6 +76,7 @@ export function initializeUI(app) {
   let practice = null;
 
   function renderBag(phrases = readSavedPhrases()) {
+    phrases=phrases.filter(item=>item.language===selectedLanguage);
     const emptyState = app.querySelector("[data-bag-empty]");
     const list = app.querySelector("[data-bag-list]");
     const count = app.querySelector(".bag-count");
@@ -142,18 +153,23 @@ export function initializeUI(app) {
   karaoke = initializeKaraoke(app, { inventory });
   mall = initializeMall(app, { inventory });
   hotel = initializeHotel(app, { inventory });
-  station = initializeStation(app, { inventory, onExit: () => showScene("map") });
+  station = initializeStation(app, { inventory, onExit: () => {practice.leave();showScene("map");game.returnToCenter();} });
 
   function exitInterior() {
+    if(currentScene==='station'&&!station.requestExit())return;
+    if (currentScene === "karaoke" && !karaoke.requestExit()) return;
+    if (currentScene === "restaurant" && !restaurant.requestExit()) return;
+    if (currentScene === "market" && !market.requestExit()) return;
+    if (currentScene === "venue" && !venue.requestExit()) return;
     practice?.leave();
     restaurant.closeOverlay(); market.closeOverlay(); venue.closeOverlay(); karaoke.closeOverlay();
     mall.closeOverlay(); hotel.closeOverlay(); station.closeOverlay();
     showScene("map");
   }
   initializeInteriorExits(app, { onExit: exitInterior });
-  const dialogueTriggers = initializeInteriorDialogueTriggers(app, { onTalk: () => practice.open() });
+  const dialogueTriggers = initializeInteriorDialogueTriggers(app, { onTalk: () => currentScene === "mall" ? mall.openConcierge() : currentScene === "hotel" ? hotel.openDesk() : practice.open() });
 
-  function openEncounter(name) {
+  function openEncounter(name,passerbyId) {
     if (name === "restaurant") {
       closePanel();
       showScene("restaurant");
@@ -212,6 +228,7 @@ export function initializeUI(app) {
     primary.lang = { Japanese: "ja", Spanish: "es", French: "fr", German: "de", Chinese: "zh" }[selectedLanguage] || "ja";
     app.querySelector("[data-dialogue-translation]").textContent = encounter.en;
     openPanel("dialogue");
+    if (name === "passerby") passerby.open(selectedLanguage,passerbyId);
   }
 
   const game = initializeGame(app, {
@@ -271,6 +288,7 @@ export function initializeUI(app) {
     if (languageButton) {
       selectedLanguage = languageButton.dataset.language;
       app.dataset.learningLanguage = selectedLanguage;
+      if (!playerState.startJourney(selectedLanguage)) { playerState.restartJourney(selectedLanguage); window.location.reload(); return; }
       app.querySelectorAll("[data-selected-language]").forEach((label) => {
         label.textContent = { Japanese: "日本語", Spanish: "Español", French: "Français", German: "Deutsch", Chinese: "中文" }[selectedLanguage] || selectedLanguage;
       });
@@ -281,6 +299,7 @@ export function initializeUI(app) {
     }
 
     if (encounterButton) {
+      if(encounterButton.dataset.encounter==='passerby'){game.interact(encounterButton);return;}
       openEncounter(encounterButton.dataset.encounter);
       return;
     }
@@ -294,7 +313,7 @@ export function initializeUI(app) {
 
     const actions = {
       "choose-language": () => showScreen("language"),
-      "go-home": () => showScreen("welcome"),
+      "go-home": () => { playerState.stopJourney(); journeyUI.close(); showScreen("welcome"); },
       "close-panel": closePanel,
       "game-interact": game.interact,
     };
@@ -318,4 +337,13 @@ export function initializeUI(app) {
   });
 
   renderBag();
+  playerState.subscribe(({ journey }) => {
+    if (!journey.active && journey.acknowledged && app.querySelector('[data-screen="game"]').classList.contains("is-active")) { journeyUI.close(); showScreen("welcome"); }
+  });
+  const savedJourney = playerState.snapshot().journey;
+  if (savedJourney.active || (["failed","won"].includes(savedJourney.status) && !savedJourney.acknowledged)) {
+    selectedLanguage = savedJourney.language; app.dataset.learningLanguage = selectedLanguage;
+    app.querySelectorAll("[data-selected-language]").forEach((label) => { label.textContent = { Japanese:"日本語", Spanish:"Español", French:"Français", German:"Deutsch", Chinese:"中文" }[selectedLanguage] || selectedLanguage; });
+    showScreen("game"); game.reset(); playerState.sync();
+  }
 }

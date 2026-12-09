@@ -156,15 +156,15 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .building-sign { align-self: flex-start; border-radius: 999px; background: var(--surface); padding: .45rem .75rem; color: var(--ink); font-size: .85rem; }
 .building-detail { align-self: flex-start; border-radius: .4rem; background: rgb(255 253 247 / 74%); padding: .3rem .5rem; color: var(--ink); font-size: .65rem; letter-spacing: .02em; }
 .building-door { align-self: center; min-width: 4.5rem; border: 3px solid var(--ink); border-bottom: 0; background: var(--surface); padding: 1.4rem .75rem .3rem; color: var(--ink); font-size: .72rem; }
-.map-building.restaurant { top: 80px; left: 20px; width: 520px; height: 348px; background-image: url("../assets/buildings/restaurant-facade-v2.png?v=20261207-1"); }
-.map-building.market { top: 120px; left: 935px; width: 546px; height: 273px; background-image: url("../assets/buildings/convenience-store-facade-v2.png?v=20261207-1"); }
-.map-building.bookstore { top: 40px; left: 1965px; width: 286px; height: 429px; background-image: url("../assets/buildings/bookstore-facade-v2.png?v=20261207-1"); }
-.map-building.pharmacy { top: 715px; left: 20px; width: 546px; height: 273px; background-image: url("../assets/buildings/pharmacy-facade.png?v=20261207-1"); }
-.map-building.cafe { top: 670px; left: 1055px; width: 293px; height: 390px; background-image: url("../assets/buildings/cafe-facade.png?v=20261207-1"); }
-.map-building.karaoke { top: 650px; left: 1955px; width: 299px; height: 449px; background-image: url("../assets/buildings/karaoke-facade.png?v=20261207-1"); }
-.map-building.shopping-mall { top: 1350px; left: 25px; width: 624px; height: 312px; background-image: url("../assets/buildings/shopping-mall-facade.png?v=20261207-1"); }
-.map-building.hotel { top: 1260px; left: 1040px; width: 312px; height: 468px; background-image: url("../assets/buildings/hotel-facade.png?v=20261207-1"); }
-.map-building.station { top: 1375px; left: 1825px; width: 611px; height: 261px; background-image: url("../assets/buildings/station-facade.png?v=20261207-1"); }
+.map-building.restaurant { top: 80px; left: 20px; width: 520px; height: 348px; }
+.map-building.market { top: 120px; left: 935px; width: 546px; height: 273px; }
+.map-building.bookstore { top: 40px; left: 1965px; width: 286px; height: 429px; }
+.map-building.pharmacy { top: 715px; left: 20px; width: 546px; height: 273px; }
+.map-building.cafe { top: 670px; left: 1055px; width: 293px; height: 390px; }
+.map-building.karaoke { top: 650px; left: 1955px; width: 299px; height: 449px; }
+.map-building.shopping-mall { top: 1350px; left: 25px; width: 624px; height: 312px; }
+.map-building.hotel { top: 1260px; left: 1040px; width: 312px; height: 468px; }
+.map-building.station { top: 1375px; left: 1825px; width: 611px; height: 261px; }
 .map-park { position: absolute; z-index: 1; display: grid; border: 2px dashed rgb(32 37 31 / 30%); border-radius: 1.5rem; background: rgb(102 123 90 / 24%); color: rgb(32 37 31 / 58%); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; place-items: center; }
 .park-one { top: 150px; left: 545px; width: 155px; height: 240px; }.park-two { top: 1350px; left: 1460px; width: 110px; height: 235px; }
 .tree-map-one { z-index: 2; top: 205px; left: 590px; }.tree-map-two { z-index: 2; top: 330px; left: 620px; transform: scale(.72); }.tree-map-three { z-index: 2; top: 850px; left: 930px; transform: scale(.8); }.tree-map-four { z-index: 2; top: 785px; left: 1500px; }.tree-map-five { z-index: 2; top: 1400px; left: 1490px; transform: scale(.72); }.tree-map-six { z-index: 2; top: 1570px; left: 2350px; transform: scale(.85); }
@@ -230,6 +230,7 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 /* Walkable restaurant layout */
 .restaurant-counter { top: 6%; left: 13%; width: 58%; height: 17%; }
 .restaurant-stool { top: 25%; }.stool-one { left: 20%; }.stool-two { left: 36%; }.stool-three { left: 52%; }
+.restaurant-stool .table-action { bottom: -2.7rem; }
 .dining-table { width: 15rem; height: 8.5rem; }
 .table-one { top: 39%; bottom: auto; left: 9%; }.table-two { top: 39%; bottom: auto; left: 58%; }.table-three { top: 68%; bottom: auto; left: 9%; }.table-four { top: 68%; bottom: auto; left: 58%; }
 .table-action, .cashier-action { position: absolute; z-index: 7; display: flex; align-items: center; gap: .45rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--surface); box-shadow: 0 .35rem 0 rgb(32 37 31 / 17%); padding: .45rem .65rem; font-size: .68rem; font-weight: 850; white-space: nowrap; cursor: pointer; }
@@ -239,14 +240,20 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .restaurant-player.is-seated { transform: translate(-50%, -50%) rotate(90deg); }.restaurant-player.is-seated small { transform: rotate(-90deg); }
 .restaurant-staff { top: 12%; left: 65%; transition: top .85s cubic-bezier(.2,.8,.2,1), left .85s cubic-bezier(.2,.8,.2,1), transform .25s ease; }
 .restaurant-staff.is-placing { transform: translate(.8rem, .8rem) rotate(8deg); }
-.restaurant-cashier { position: absolute; z-index: 2; right: 4%; bottom: 7%; display: grid; width: 13rem; height: 6.5rem; border: 2px solid var(--ink); border-radius: .75rem; background: var(--sky); box-shadow: .5rem .5rem 0 rgb(32 37 31 / 14%); place-items: center; }
+.restaurant-cashier { position: absolute; z-index: 2; right: 5%; bottom: 7%; display: grid; width: 13rem; height: 6.5rem; border: 2px solid var(--ink); border-radius: .75rem; background: var(--sky); box-shadow: .5rem .5rem 0 rgb(32 37 31 / 14%); place-items: center; }
 .restaurant-cashier > span { border-radius: 999px; background: var(--surface); padding: .3rem .55rem; font-size: .6rem; font-weight: 900; letter-spacing: .1em; }.cashier-action { top: -2.5rem; left: 50%; transform: translateX(-50%); }
-.restaurant-entrance { position: absolute; z-index: 1; bottom: -1px; left: 50%; display: grid; width: 10rem; height: 3.8rem; border: 3px solid var(--ink); border-bottom: 0; background: #b9855b; color: var(--surface); font-size: .62rem; font-weight: 900; letter-spacing: .14em; transform: translateX(-50%); place-items: center; }
+.cashier-register { position: absolute; top: -2.55rem; left: 1.25rem; width: 4.8rem; height: 3rem; border: 2px solid var(--ink); border-radius: .45rem .45rem .2rem .2rem; background: #f4efe3; box-shadow: .2rem .25rem 0 rgb(32 37 31 / 16%); }
+.cashier-register i { position: absolute; top: .45rem; left: .65rem; width: 2.45rem; height: 1.15rem; border: 2px solid var(--ink); border-radius: .2rem; background: #b9d8ce; }
+.cashier-register b { position: absolute; right: .45rem; bottom: .4rem; width: .65rem; height: .65rem; border: 1px solid var(--ink); border-radius: 50%; background: var(--accent); box-shadow: -1rem 0 0 var(--yellow); }
+.cashier-tray { position: absolute; top: -.9rem; right: 1rem; width: 4.5rem; height: 1.3rem; border: 2px solid var(--ink); border-radius: 50%; background: #f8f4e8; }
+.restaurant-cashier .cashier-action { top: 50%; left: -.75rem; transform: translate(-100%, -50%); }
+.restaurant-entrance { position: absolute; z-index: 1; top: 50%; right: -1px; bottom: auto; left: auto; display: grid; width: 3.8rem; height: 10rem; border: 3px solid var(--ink); border-right: 0; background: #b9855b; color: var(--surface); font-size: .62rem; font-weight: 900; letter-spacing: .14em; transform: translateY(-50%); place-items: center; }
 .restaurant-hud { top: 1rem; right: 1rem; width: min(21rem, 32vw); padding: .9rem 1rem; }.restaurant-hud h2 { font-size: clamp(1.25rem, 2.2vw, 1.9rem); }.restaurant-status { margin: .35rem 0 0; font-size: .78rem; }.restaurant-hud.is-minimal { opacity: .82; }.restaurant-hud.is-hidden { display: none; }
 .restaurant-mobile-controls { display: none; }
 .meal-display { position: absolute; z-index: 4; inset: .65rem; display: grid; opacity: 1; filter: none; transform: none; place-items: center; }
 .meal-display .food-plate { display: grid; width: 7.2rem; height: 4.8rem; border: 3px solid var(--ink); border-radius: 50%; background: #fff; place-items: center; }
 .meal-display .food-plate span { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #8f5c32; box-shadow: inset -.45rem -.55rem 0 rgb(32 37 31 / 15%); }
+.restaurant-stool > .meal-display { inset: auto auto 4rem 50%; width: 7rem; height: 4.8rem; transform: translateX(-50%); }
 .meal-display.is-eaten .food-plate span { opacity: 0; }
 .food-action { position: absolute; z-index: 5; top: 50%; left: 50%; display: grid; width: 3.4rem; height: 3.4rem; border: 0; border-radius: 50%; background: conic-gradient(var(--accent) var(--eat-progress, 0%), var(--surface) 0); box-shadow: 0 0 0 2px var(--ink), 0 .35rem 0 rgb(32 37 31 / 18%); transform: translate(-50%, -50%); cursor: pointer; place-items: center; }.food-action::before { grid-area: 1 / 1; width: 2.45rem; height: 2.45rem; border-radius: 50%; background: var(--surface); content: ""; }.food-action kbd { z-index: 1; grid-area: 1 / 1; }
 .staff-tray { top: var(--tray-y, 30%); left: var(--tray-x, 65%); width: 5rem; height: 3.2rem; background: #fff; }.staff-tray::after { position: absolute; inset: .55rem; border-radius: 50%; background: #8f5c32; content: ""; }
@@ -254,6 +261,7 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .restaurant-service-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(20rem, .85fr); gap: 1.25rem; min-height: min(41rem, calc(100vh - 9rem)); }
 .restaurant-menu-pane { min-width: 0; max-height: calc(100vh - 8rem); overflow-y: auto; border-right: 1px solid var(--line); padding-right: 1.25rem; }.restaurant-menu-pane .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.35rem; padding-top: 1rem; }
 .restaurant-dialogue-pane { align-self: start; position: sticky; top: 0; display: grid; gap: 1.1rem; border-radius: 1rem; background: var(--paper); padding: clamp(1.25rem, 2.5vw, 2rem); }.restaurant-dialogue-pane .dialogue-primary { font-size: clamp(2.1rem, 4vw, 3.6rem); }.restaurant-dialogue-pane .dialogue-translation { font-size: clamp(.82rem, 1.2vw, 1rem); }
+.order-readiness-options { display: grid; gap: .7rem; margin-top: .35rem; }.order-readiness-options button { min-height: 3.5rem; justify-content: center; }
 .server-waiting { display: grid; min-height: 16rem; color: var(--muted); text-align: center; place-items: center; }.server-waiting > span { font-size: 2rem; letter-spacing: .35em; }
 .server-response { display: grid; min-height: 16rem; align-content: center; gap: 1rem; }.response-mark { display: grid; width: 3rem; height: 3rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--sky); font-size: 1.25rem; place-items: center; }
 
@@ -265,7 +273,6 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .fixture-drinks { top: 6%; left: 7%; width: 28%; height: 15%; background: #d9edf1; }.fixture-frozen { top: 6%; left: 39%; width: 25%; height: 15%; background: #dcebf4; }.fixture-snacks { top: 33%; left: 10%; width: 25%; height: 11%; background: #f3d999; }.fixture-fresh { top: 53%; left: 10%; width: 25%; height: 11%; background: #d7e4bf; }.fixture-instant { top: 33%; left: 43%; width: 25%; height: 11%; background: #efc8ad; }
 .market-counter { top: 8%; right: 5%; width: 25%; height: 15%; background: var(--accent); }.market-counter-action, .market-nearby-action { position: absolute; z-index: 8; display: flex; align-items: center; gap: .45rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--surface); box-shadow: 0 .35rem 0 rgb(32 37 31 / 17%); padding: .45rem .65rem; font-size: .68rem; font-weight: 850; white-space: nowrap; cursor: pointer; }.market-counter-action { right: 1rem; bottom: -2.6rem; }.market-nearby-action { transform: translateX(-50%); }
 .market-staff { position: absolute; z-index: 4; top: 24%; right: 13%; display: grid; width: 4.4rem; height: 4.4rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--sky); font-size: .58rem; font-weight: 900; place-items: center; }.market-staff > span { width: 1.45rem; height: 2.1rem; border: 2px solid var(--ink); border-radius: 50% 50% 38% 38%; background: var(--surface); }.market-staff small { position: absolute; top: calc(100% + .2rem); border-radius: 999px; background: var(--surface); padding: .12rem .35rem; }
-.market-decoration { color: var(--muted); background: #ddd; }.market-microwave { top: 54%; left: 45%; width: 11%; height: 9%; }.market-magazines { top: 53%; right: 8%; width: 20%; height: 10%; background: #d6cab9; }
 .market-player { position: absolute; z-index: 7; top: var(--market-player-y, 88%); left: var(--market-player-x, 50%); display: grid; justify-items: center; gap: .2rem; font-size: .58rem; font-weight: 900; transform: translate(-50%, -50%); will-change: top, left; }.market-player > span { width: 1.55rem; height: 2.2rem; border: 2px solid var(--ink); border-radius: 50% 50% 35% 35%; background: var(--accent); }.market-player small { border-radius: 999px; background: var(--surface); padding: .12rem .35rem; }.market-entrance { position: absolute; bottom: -1px; left: 50%; display: grid; width: 10rem; height: 3.8rem; border: 3px solid var(--ink); border-bottom: 0; background: #8ab3ad; color: var(--surface); font-size: .62rem; font-weight: 900; letter-spacing: .14em; transform: translateX(-50%); place-items: center; }
 .market-overlay { position: absolute; z-index: 12; inset: 0; display: grid; overflow: hidden; background: rgb(32 37 31 / 52%); padding: clamp(.7rem, 2vw, 1.5rem); place-items: center; }.market-modal { position: relative; width: min(72rem, 100%); max-height: 100%; overflow: auto; border: 1px solid var(--line); border-radius: 1.35rem; background: var(--surface); box-shadow: var(--shadow); padding: clamp(1rem, 2vw, 1.6rem); }.market-modal-close { position: absolute; z-index: 4; top: .7rem; right: .7rem; }
 .market-product-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(17rem, .65fr); gap: 1.2rem; }.fixture-view { min-width: 0; }.fixture-view header { display: flex; justify-content: space-between; padding-right: 3rem; }.market-cart-count { margin: 0; font-size: .72rem; font-weight: 850; }.fixture-image { position: relative; aspect-ratio: 4/3; overflow: hidden; border: 2px solid var(--ink); border-radius: .9rem; background-position: center; background-size: cover; }.product-hotspot { position: absolute; top: var(--y); left: var(--x); width: var(--w); height: var(--h); border: 2px solid transparent; border-radius: .55rem; background: transparent; cursor: pointer; }.product-hotspot:hover { border-color: #fff; background: rgb(239 107 68 / 20%); box-shadow: 0 0 0 3px var(--accent); }.product-hotspot.is-selected { border-color: #fff; background: rgb(239 107 68 / 27%); box-shadow: 0 0 0 4px var(--accent); }
@@ -348,53 +355,92 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .dialogue-panel .dialogue-primary { padding-right: 2rem; font-size: clamp(1.7rem, 3vw, 2.7rem); }.dialogue-panel .dialogue-translation { font-size: .82rem; }
 .dialogue-close { position: absolute; top: .65rem; right: .65rem; width: 2rem; height: 2rem; font-size: 1rem; }
 
-/* Japanese immersion mode: the neighborhood shows only Japanese learning content. */
-#app[data-learning-language="Japanese"] [data-screen="game"] .game-footer,
-#app[data-learning-language="Japanese"] [data-screen="game"] .current-language > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .brand-button > span:last-child,
-#app[data-learning-language="Japanese"] [data-screen="game"] .bag-button > span:nth-child(2),
-#app[data-learning-language="Japanese"] [data-screen="game"] .key-lead,
-#app[data-learning-language="Japanese"] [data-screen="game"] .key-to,
-#app[data-learning-language="Japanese"] [data-screen="game"] [lang="en"],
-#app[data-learning-language="Japanese"] [data-screen="game"] .dialogue-translation,
-#app[data-learning-language="Japanese"] [data-screen="game"] .product-english,
-#app[data-learning-language="Japanese"] [data-screen="game"] small,
-#app[data-learning-language="Japanese"] [data-screen="game"] .map-park > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .restaurant-counter > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .table-number,
-#app[data-learning-language="Japanese"] [data-screen="game"] .restaurant-cashier > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .restaurant-entrance > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .market-fixture > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .market-decoration > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .market-counter > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .market-entrance > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .station-entrance > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .station-departures > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-front-desk > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-luggage,
-#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-seating > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-elevator > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-bed > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-key-card > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .hotel-entrance > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .mall-info-desk > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .mall-entrance > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .mall-you-are-here,
-#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-lounge > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-room-door > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-tablet > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-score > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-entrance > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .venue-counter > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .venue-pickup > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .venue-entrance > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .fixture-view .eyebrow,
-#app[data-learning-language="Japanese"] [data-screen="game"] .mall-shop header > div > span,
-#app[data-learning-language="Japanese"] [data-screen="game"] .mall-product-hero p,
-#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-song-detail > p,
-#app[data-learning-language="Japanese"] [data-screen="game"] .karaoke-song-detail dl {
+/* Shared immersion mode: hide decorative labels and duplicate translations. */
+#app [data-screen="game"] .game-footer,
+#app [data-screen="game"] .current-language > span,
+#app [data-screen="game"] .brand-button > span:last-child,
+#app [data-screen="game"] .bag-button > span:nth-child(2),
+#app [data-screen="game"] .key-lead,
+#app [data-screen="game"] .key-to,
+#app [data-screen="game"] [lang="en"],
+#app [data-screen="game"] .dialogue-translation,
+#app [data-screen="game"] .product-english,
+#app [data-screen="game"] small,
+#app [data-screen="game"] .map-park > span,
+#app [data-screen="game"] .restaurant-counter > span,
+#app [data-screen="game"] .table-number,
+#app [data-screen="game"] .restaurant-cashier > span,
+#app [data-screen="game"] .restaurant-entrance > span,
+#app [data-screen="game"] .market-fixture > span,
+#app [data-screen="game"] .market-decoration > span,
+#app [data-screen="game"] .market-counter > span,
+#app [data-screen="game"] .market-entrance > span,
+#app [data-screen="game"] .station-entrance > span,
+#app [data-screen="game"] .station-departures > span,
+#app [data-screen="game"] .hotel-front-desk > span,
+#app [data-screen="game"] .hotel-luggage,
+#app [data-screen="game"] .hotel-seating > span,
+#app [data-screen="game"] .hotel-elevator > span,
+#app [data-screen="game"] .hotel-bed > span,
+#app [data-screen="game"] .hotel-key-card > span,
+#app [data-screen="game"] .hotel-entrance > span,
+#app [data-screen="game"] .mall-info-desk > span,
+#app [data-screen="game"] .mall-entrance > span,
+#app [data-screen="game"] .mall-you-are-here,
+#app [data-screen="game"] .karaoke-lounge > span,
+#app [data-screen="game"] .karaoke-room-door > span,
+#app [data-screen="game"] .karaoke-tablet > span,
+#app [data-screen="game"] .karaoke-score > span,
+#app [data-screen="game"] .karaoke-entrance > span,
+#app [data-screen="game"] .venue-counter > span,
+#app [data-screen="game"] .venue-pickup > span,
+#app [data-screen="game"] .venue-entrance > span,
+#app [data-screen="game"] .fixture-view .eyebrow,
+#app [data-screen="game"] .mall-shop header > div > span,
+#app [data-screen="game"] .mall-product-hero p,
+#app [data-screen="game"] .karaoke-song-detail > p,
+#app [data-screen="game"] .karaoke-song-detail dl {
   display: none !important;
 }
 #app[data-learning-language="Japanese"] [data-screen="game"] .venue-zone { color: transparent !important; }
 .speaker-avatar { display: grid; width: 5rem; height: 5rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--yellow); place-items: center; }.speaker-avatar span { width: 1.8rem; height: 2.5rem; border: 2px solid var(--ink); border-radius: 50% 50% 40% 40%; background: var(--surface); }
 [hidden] { display: none !important; }
+.venue-pharmacy .venue-zone { top: calc(12% + var(--row, 0) * 32%); left: calc(8% + var(--col, 0) * 28%); width: 23%; height: 20%; border: 3px solid #547d68; border-radius: .4rem; background: repeating-linear-gradient(0deg, #e8eedc 0 24%, #547d68 25% 28%); color: #254d3a !important; font-size: 1rem; font-weight: 800; text-shadow: 0 0 4px #fff; }
+#app[data-learning-language="Japanese"] .venue-pharmacy .venue-zone { color: #254d3a !important; }
+.venue-pharmacy [data-venue-zone="0"] { --col: 0; --row: 0; }.venue-pharmacy [data-venue-zone="1"] { --col: 1; --row: 0; }.venue-pharmacy [data-venue-zone="2"] { --col: 2; --row: 0; }.venue-pharmacy [data-venue-zone="3"] { --col: 0; --row: 1; }.venue-pharmacy [data-venue-zone="4"] { --col: 1; --row: 1; }.venue-pharmacy [data-venue-zone="5"] { --col: 2; --row: 1; }
+.venue-pharmacy .venue-counter { left: auto; right: 3%; top: auto; bottom: 5%; width: 16%; height: 12%; }.venue-pharmacy .venue-staff { transition: left .7s linear, top .7s linear; }
+.pharmacy-symptoms { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }.pharmacy-symptoms .text-button { grid-column: 1/-1; padding: 1rem; }
+.pharmacy-shelf-view { padding: .5rem; }.pharmacy-shelf-view > h2 { font-size: 1.7rem; color: #335c45; }.pharmacy-shelf-rows { margin-top: 1rem; display: grid; gap: 1.2rem; }.pharmacy-shelf-rows section { border: 2px solid #9baf99; background: #e8eddf; border-radius: .4rem; padding: .7rem; }.pharmacy-shelf-rows h3 { margin: 0 0 .5rem; font-size: 1rem; }.pharmacy-stock-row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; }.pharmacy-stock-item { position: relative; display: grid; justify-items: center; align-items: end; gap: .5rem; border: 2px solid transparent; background: none; padding: .4rem; cursor: pointer; }.pharmacy-stock-item:hover, .pharmacy-stock-item.is-selected { border-color: #52785e; background: #fff9; border-radius: .4rem; }.pharmacy-package { display: grid; align-content: center; gap: .4rem; width: 100%; max-width: 10rem; min-height: 7rem; border: 2px solid #355345; border-top: 1.1rem solid var(--pack-color); border-radius: .3rem; background: #fffdf5; padding: .5rem; box-shadow: .25rem .25rem #0002; }.pharmacy-package b { font-size: 1rem; }.pharmacy-package span { font-size: .7rem; }.pharmacy-package i { font-size: .6rem; font-style: normal; color: #547d68; }.pharmacy-package.shape-1 { max-width: 7rem; border-radius: 1rem 1rem .5rem .5rem; }.pharmacy-price-tag { display: grid; width: 100%; border: 1px solid #aaa; background: #fff; padding: .25rem; font-size: .65rem; }.pharmacy-price-tag b { color: #9b422d; font-size: .9rem; }.pharmacy-hover-description { display: none; position: absolute; z-index: 20; top: 100%; left: 0; width: min(17rem,65vw); background: #263e32; color: #fff; border-radius: .4rem; padding: .7rem; font-size: .8rem; line-height: 1.4; text-align: left; box-shadow: 0 .3rem .5rem #0003; }.pharmacy-stock-item:hover .pharmacy-hover-description, .pharmacy-stock-item:focus-visible .pharmacy-hover-description { display: block; }.pharmacy-shelf-view > footer { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.menu-item-copy { position: relative; }
+.pharmacy-stock-item { min-height: 14rem; padding-top: 2rem; }
+.pharmacy-package { position: relative; display: flex; align-items: center; justify-content: center; width: 8.2rem; max-width: 95%; height: 10rem; min-height: 0; border: 1px solid #577264; border-top: 1px solid #577264; border-radius: .2rem; padding: .35rem; background: linear-gradient(100deg,#fffdf4 0 83%,#dbddcd 84%); box-shadow: .25rem .25rem 0 #31473930; }
+.pharmacy-package .pack-label { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .45rem; width: 100%; height: 100%; min-height: 0; border-top: .45rem solid var(--pack-color); border-bottom: .35rem solid var(--pack-color); background: #fffdf4; padding: .5rem .3rem; text-align: center; overflow: hidden; }
+.pharmacy-package .pack-brand { color: #526c5c; font-size: .55rem; font-style: normal; letter-spacing: .1em; }
+.pharmacy-package .pack-label > b { display: block; flex: 0 0 auto; max-width: 100%; font-size: .85rem; line-height: 1.5; letter-spacing: .015em; color: #233f34; overflow-wrap: anywhere; text-wrap: balance; }
+.pharmacy-package .pack-description { display: block; flex: 0 0 auto; max-width: 100%; font-size: .6rem; line-height: 1.6; color: #4d6155; overflow-wrap: anywhere; text-wrap: balance; }
+.pharmacy-package .pack-quantity { font-size: .43rem; line-height: 1.3; color: #788478; }
+.pharmacy-package .pack-mark { display: flex; flex: 0 0 auto; justify-content: center; align-items: center; height: 1.3rem; gap: .22rem; }
+.pack-mark > i { width: .8rem; height: 1.15rem; border: 1px solid #466554; border-radius: 999px; background: linear-gradient(0deg,var(--pack-color) 50%,#fff 50%); transform: rotate(35deg); }
+.pharmacy-package .pack-cap, .pharmacy-package .pack-nozzle, .pharmacy-package .pack-seal { display: none; }
+.pharmacy-package.pack-bottle { width: 6.7rem; height: 8.7rem; border-radius: 1.5rem 1.5rem .7rem .7rem; background: linear-gradient(90deg,#78522d,#b58a46 30%,#6a4829); padding: .8rem .2rem .5rem; }
+.pharmacy-package.pack-bottle .pack-cap { display: block; position: absolute; top: -1.1rem; left: 10%; width: 80%; height: 1.3rem; border: 1px solid #55705f; border-radius: .2rem; background: repeating-linear-gradient(90deg,#f6f2df 0 3px,#cdd0bb 3px 4px); }
+.pharmacy-package.pack-bottle .pack-label { height: 6.7rem; border-top-width: .35rem; border-bottom-width: .35rem; }
+.pharmacy-package.pack-spray { width: 5.8rem; height: 8rem; border-radius: .8rem .8rem .5rem .5rem; background: linear-gradient(90deg,#dfefeb,#fff,#bdd8cf); }
+.pharmacy-package.pack-spray .pack-cap { display: block; position: absolute; top: -1rem; width: 2.3rem; height: 1rem; background: var(--pack-color); border: 1px solid #577264; }
+.pharmacy-package.pack-spray .pack-nozzle { display: block; position: absolute; top: -2.15rem; left: 45%; width: 3rem; height: 1.2rem; border: 1px solid #577264; border-radius: .3rem .6rem .1rem .1rem; background: #fffef5; }
+.pharmacy-package.pack-drops { width: 6.3rem; height: 8rem; border-radius: 1rem 1rem .7rem .7rem; background: linear-gradient(110deg,#d7eff4aa,#a3c9d6); }
+.pharmacy-package.pack-drops .pack-label, .pharmacy-package.pack-spray .pack-label { gap: .3rem; padding: .3rem .25rem; }
+.pharmacy-package.pack-drops .pack-cap { display: block; position: absolute; top: -2rem; width: 2.8rem; height: 2rem; border: 1px solid #577264; border-radius: .8rem .8rem .15rem .15rem; background: repeating-linear-gradient(90deg,var(--pack-color) 0 4px,#ffffff66 4px 5px); }
+.pharmacy-package.pack-drops .pack-mark > i { width: .7rem; height: .9rem; border-radius: 60% 40% 60% 50%; background: var(--pack-color); }
+.pharmacy-package.pack-tube { width: 6rem; height: 9rem; border-radius: .1rem .1rem 1.5rem 1.5rem; background: linear-gradient(90deg,#d6ddd2,#fff 30%,#fff 70%,#d6ddd2); padding-bottom: .9rem; }
+.pharmacy-package.pack-tube .pack-cap { display: block; position: absolute; bottom: -.9rem; width: 3rem; height: 1.3rem; border: 1px solid #577264; border-radius: .1rem .1rem .3rem .3rem; background: var(--pack-color); }
+.pharmacy-package.pack-tube .pack-seal { display: block; position: absolute; top: -.25rem; left: 0; width: 100%; height: .45rem; border: 1px solid #577264; background: repeating-linear-gradient(90deg,#ccd2c5 0 2px,#f4f1e3 2px 4px); }
+.pharmacy-package.pack-pouch { width: 9rem; height: 8.7rem; border-radius: .7rem .7rem 1.3rem 1.3rem; background: linear-gradient(90deg,#d3d5c5,#fffdf4 15% 85%,#d3d5c5); padding: .55rem; }
+.pharmacy-package.pack-pouch .pack-seal { display: block; position: absolute; top: -.25rem; left: 3%; width: 94%; height: .6rem; border-block: 2px solid #8e9c8a; background: var(--pack-color); }
+.pharmacy-package.pack-pouch .pack-mark > i { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--pack-color); transform: none; }
+.venue-pharmacy .venue-decor { display: none; }
+.venue-pharmacy .venue-staff { left: 86%; top: 77%; }
+@media (max-width: 48rem) { .pharmacy-stock-row { gap: .25rem; }.pharmacy-stock-item { padding: .15rem; }.pharmacy-package { padding: .25rem; min-height: 6rem; }.pharmacy-package b { font-size: .75rem; }.pharmacy-package span { font-size: .55rem; }.pharmacy-symptoms { grid-template-columns: 1fr; } }
+.menu-item-copy > strong { cursor: help; }
+.menu-item-romaji { display: none; position: absolute; top: 100%; left: 0; z-index: 12; width: max-content; max-width: 15rem; border: 1px solid #b89c73; border-radius: .3rem; background: #fff9e9; padding: .25rem .4rem; color: #61422d; font-size: .72rem; font-weight: 400; box-shadow: 0 .15rem .3rem #0002; }
+.menu-item-copy:hover .menu-item-romaji, .menu-item-copy:focus-within .menu-item-romaji { display: block; }

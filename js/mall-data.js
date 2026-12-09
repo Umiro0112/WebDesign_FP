@@ -1,4 +1,5 @@
-const item = (id, store, icon, ja, en, price, description, descriptionEn, options = []) => ({ id, store, icon, ja, en, price, description, descriptionEn, options, type: "daily", effect: "" });
+import { gamePrice } from "./game-prices.js?v=pause-18";
+const item = (id, store, icon, ja, en, price, description, descriptionEn, options = []) => ({ id, store, icon, ja, en, price: gamePrice(price, "mall"), description, descriptionEn, options, type: "daily", effect: "" });
 
 export const mallProducts = [
   item("mall-linen-shirt", "fashion", "👕", "リネンシャツ", "Linen Shirt", 4900, "旅行にも着やすい軽いシャツ。", "A lightweight shirt that packs easily.", [{ name: "サイズ", en: "Size", values: ["S", "M", "L"] }, { name: "色", en: "Color", values: ["White", "Navy", "Beige"] }]),
@@ -13,9 +14,9 @@ export const mallProducts = [
 ];
 
 export const mallStores = {
-  fashion: { ja: "ファッション", en: "Fashion", floor: "1F · EAST", accent: "#d98272" },
-  gifts: { ja: "ギフト", en: "Gifts", floor: "1F · NORTH", accent: "#d5a84f" },
-  lifestyle: { ja: "ライフスタイル", en: "Lifestyle", floor: "1F · WEST", accent: "#6f9d8b" },
+  fashion: { ja: "ファッション", en: "Fashion", floor: "西側", accent: "#d98272" },
+  gifts: { ja: "ギフト", en: "Gifts", floor: "正面", accent: "#d5a84f" },
+  lifestyle: { ja: "ライフスタイル", en: "Lifestyle", floor: "東側", accent: "#6f9d8b" },
 };
 
 export function mallProductById(id) { return mallProducts.find((product) => product.id === id); }

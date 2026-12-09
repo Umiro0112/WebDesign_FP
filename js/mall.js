@@ -1,4 +1,10 @@
-import { mallProductById, mallStores, productsForMallStore } from "./mall-data.js";
+import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
+import { mallProductById, mallStores, productsForMallStore } from "./mall-data.js?v=pause-18";
+import { initializeMallConcierge } from "./mall-concierge.js?v=l10n-28";
+import { playerState } from "./player-state.js?v=pause-18";
+import {activeLanguage} from './locale-core.js?v=l10n-28';
+
+import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 
 const MOVE_SPEED = 235;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
@@ -10,15 +16,13 @@ export function initializeMall(app, { inventory }) {
   const room = app.querySelector("[data-mall-room]");
   const player = app.querySelector("[data-mall-player]");
   const stores = [...app.querySelectorAll("[data-mall-store]")];
-  const directory = app.querySelector("[data-mall-directory]");
-  const directoryAction = app.querySelector("[data-mall-directory-action]");
-  const route = app.querySelector("[data-mall-route]");
-  const routeLabel = app.querySelector("[data-mall-route-label]");
   const overlay = app.querySelector("[data-mall-overlay]");
   const modalContent = app.querySelector("[data-mall-modal-content]");
   const toast = app.querySelector("[data-mall-toast]");
   const pressed = new Set();
-  let position = { x: 0, y: 0 }, roomSize = { width: 0, height: 0 }, nearestStore = null, nearDirectory = false;
+  const purchases = [];
+  const concierge = initializeMallConcierge({ overlay, content: modalContent, getPurchases: () => purchases });
+  let position = { x: 0, y: 0 }, roomSize = { width: 0, height: 0 }, nearestStore = null;
   let activeStore = null, selectedProduct = null, stage = "catalog", optionIndex = 0, selections = {}, giftWrap = false, bag = false, paying = false, lastTime = performance.now(), toastTimer;
   if (!scene) return { start() {}, closeOverlay() { return false; } };
 
@@ -28,7 +32,7 @@ export function initializeMall(app, { inventory }) {
   function renderPlayer() { player.style.setProperty("--mall-player-x", `${position.x}px`); player.style.setProperty("--mall-player-y", `${position.y}px`); }
   function distanceTo(element) { const x = Math.max(element.offsetLeft, Math.min(position.x, element.offsetLeft + element.offsetWidth)); const y = Math.max(element.offsetTop, Math.min(position.y, element.offsetTop + element.offsetHeight)); return Math.hypot(position.x - x, position.y - y); }
   function showToast(message) { clearTimeout(toastTimer); toast.textContent = message; toast.hidden = false; toastTimer = setTimeout(() => { toast.hidden = true; }, 1800); }
-  function placeAtEntrance() { roomSize = { width: room.clientWidth, height: room.clientHeight }; position = { x: room.clientWidth / 2, y: room.clientHeight - 60 }; renderPlayer(); updateNearby(); }
+  function placeAtEntrance() { roomSize = { width: room.clientWidth, height: room.clientHeight }; position = interiorSpawn(room); renderPlayer(); updateNearby(); }
   function isBlocked(next) {
     const halfX = 18, halfY = 25;
     if (next.x - halfX < 8 || next.x + halfX > room.clientWidth - 8 || next.y - halfY < 8 || next.y + halfY > room.clientHeight - 8) return true;
@@ -45,20 +49,9 @@ export function initializeMall(app, { inventory }) {
     nearestStore = null; let nearestDistance = Infinity;
     stores.forEach((store) => { const distance = distanceTo(store); if (distance < nearestDistance) { nearestDistance = distance; nearestStore = store; } });
     if (nearestDistance > 72) nearestStore = null;
-    nearDirectory = distanceTo(directory) < 70;
     stores.forEach((store) => { store.querySelector("[data-mall-store-action]").hidden = store !== nearestStore; });
-    directoryAction.hidden = !nearDirectory;
   }
 
-  function openDirectory() {
-    overlay.hidden = false; pressed.clear();
-    modalContent.innerHTML = `<section class="mall-directory-panel">${line("どちらをお探しですか？", "Where would you like to go?")}<div class="mall-directory-map"><div class="mall-you-are-here">YOU<br>ARE<br>HERE</div>${Object.entries(mallStores).map(([id, store]) => `<button type="button" data-mall-destination="${id}" style="--store-accent:${store.accent}"><strong lang="ja">${store.ja}</strong><small>${store.en}</small><span>${store.floor}</span></button>`).join("")}</div></section>`;
-  }
-  function chooseDestination(id) {
-    const store = mallStores[id]; if (!store) return;
-    stores.forEach((element) => element.classList.toggle("is-destination", element.dataset.mallStore === id));
-    route.hidden = false; route.dataset.destination = id; routeLabel.textContent = `${store.ja} · ${store.floor}`; overlay.hidden = true; showToast(`${store.ja} まで案内します`);
-  }
 
   function productCard(product) { return `<article class="mall-selected-product"><span>${product.icon}</span><div><strong lang="ja">${product.ja}</strong><small>${product.en}</small></div><b>¥${product.price.toLocaleString("en-US")}</b></article>`; }
   function renderCatalog() {
@@ -69,17 +62,18 @@ export function initializeMall(app, { inventory }) {
     modalContent.innerHTML = `<section class="mall-product-dialogue"><button class="text-button mall-back-to-products" type="button" data-mall-back>← 商品一覧</button><div class="mall-product-hero"><span>${selectedProduct.icon}</span><div><h2 lang="ja">${selectedProduct.ja}</h2><strong>¥${selectedProduct.price.toLocaleString("en-US")}</strong></div></div><p lang="ja">${selectedProduct.description}</p><button class="primary-button" type="button" data-mall-start-selection>${activeStore === "fashion" ? "試着する" : "これにする"}</button></section>`;
   }
   function renderOption() {
-    const option = selectedProduct.options[optionIndex];
+    let option = selectedProduct.options[optionIndex];
+    if(option&&selectedProduct.id==='mall-sneakers'&&activeLanguage()!=='Japanese')option={...option,values:['37','39','41','43']};
     if (!option) { if (activeStore === "fashion") { stage = "fit"; renderTransaction(); } else if (activeStore === "gifts") { stage = "gift"; renderTransaction(); } else { stage = "bag"; renderTransaction(); } return; }
     modalContent.innerHTML = `<section class="venue-dialogue mall-dialogue">${line(`${option.name}をお選びください。`, `Please choose a ${option.en.toLowerCase()}.`)}${productCard(selectedProduct)}<div class="mall-option-grid">${option.values.map((value) => `<button type="button" data-mall-option="${value}">${value}</button>`).join("")}</div></section>`;
   }
-  function total() { return selectedProduct.price + (giftWrap ? 300 : 0) + (bag ? 10 : 0); }
+  function total() { return selectedProduct.price + (giftWrap ? 12 : 0) + (bag ? 1 : 0); }
   function renderTransaction() {
     let body = "";
     if (stage === "fit") body = `${line("サイズはいかがですか？", "How does it fit?")}${productCard(selectedProduct)}<div class="checkout-actions"><button class="primary-button" type="button" data-mall-fit="good">ちょうどいい <small>It fits well</small></button><button class="secondary-button" type="button" data-mall-fit="again">別のサイズ <small>Another size</small></button></div>`;
-    else if (stage === "gift") body = `${line("ギフト用ですか？", "Is this a gift?")}${productCard(selectedProduct)}<div class="checkout-actions"><button class="primary-button" type="button" data-mall-wrap="yes">はい、包んでください <small>Yes, gift wrap · ¥300</small></button><button class="secondary-button" type="button" data-mall-wrap="no">いいえ <small>No, thank you</small></button></div>`;
-    else if (stage === "bag") body = `${line("袋はご利用ですか？", "Would you like a shopping bag?")}${productCard(selectedProduct)}<div class="checkout-actions"><button class="primary-button" type="button" data-mall-bag="yes">お願いします <small>Yes · ¥10</small></button><button class="secondary-button" type="button" data-mall-bag="no">結構です <small>No, thank you</small></button></div>`;
-    else if (stage === "payment") body = `${line("お支払い方法はいかがなさいますか？", "How would you like to pay?")}<article class="mall-receipt">${productCard(selectedProduct)}${Object.entries(selections).map(([name, value]) => `<p><span>${name}</span><b>${value}</b></p>`).join("")}${giftWrap ? "<p><span>ギフト包装</span><b>¥300</b></p>" : ""}${bag ? "<p><span>買い物袋</span><b>¥10</b></p>" : ""}<footer><span>合計</span><strong>¥${total().toLocaleString("en-US")}</strong></footer></article><div class="market-payment-options">${payments.map((method) => `<button type="button" data-mall-payment="${method.id}" ${paying ? "disabled" : ""}><span>${method.icon}</span><strong>${method.ja}</strong><small>${method.en}</small></button>`).join("")}</div>${paying ? '<div class="payment-pending">•••</div>' : ""}`;
+    else if (stage === "gift") body = `${line("ギフト用ですか？", "Is this a gift?")}${productCard(selectedProduct)}<div class="checkout-actions"><button class="primary-button" type="button" data-mall-wrap="yes">はい、包んでください <small>Yes, gift wrap · ◈12</small></button><button class="secondary-button" type="button" data-mall-wrap="no">いいえ <small>No, thank you</small></button></div>`;
+    else if (stage === "bag") body = `${line("袋はご利用ですか？", "Would you like a shopping bag?")}${productCard(selectedProduct)}<div class="checkout-actions"><button class="primary-button" type="button" data-mall-bag="yes">お願いします <small>Yes · ◈1</small></button><button class="secondary-button" type="button" data-mall-bag="no">結構です <small>No, thank you</small></button></div>`;
+    else if (stage === "payment") body = `${line("お支払い方法はいかがなさいますか？", "How would you like to pay?")}<article class="mall-receipt">${productCard(selectedProduct)}${Object.entries(selections).map(([name, value]) => `<p><span>${name}</span><b>${value}</b></p>`).join("")}${giftWrap ? "<p><span>ギフト包装</span><b>◈12</b></p>" : ""}${bag ? "<p><span>買い物袋</span><b>◈1</b></p>" : ""}<footer><span>合計</span><strong>¥${total().toLocaleString("en-US")}</strong></footer></article><div class="market-payment-options">${payments.map((method) => `<button type="button" data-mall-payment="${method.id}" ${paying ? "disabled" : ""}><span>${method.icon}</span><strong>${method.ja}</strong><small>${method.en}</small></button>`).join("")}</div>${paying ? '<div class="payment-pending">•••</div>' : ""}`;
     else if (stage === "full") body = `${line("バッグに空きがありません。", "There is not enough room in your backpack.")}<button class="secondary-button" type="button" data-mall-close-dialogue>閉じる <small>Close</small></button>`;
     else body = `${line("ありがとうございました。", "Thank you very much.")}<div class="mall-payment-success">✓</div><p class="mall-purchase-note">商品をバッグに入れました。<small>The item was added to your backpack.</small></p><button class="primary-button" type="button" data-mall-continue>買い物を続ける <small>Continue shopping</small></button>`;
     modalContent.innerHTML = `<section class="venue-dialogue mall-dialogue">${body}</section>`;
@@ -91,21 +85,20 @@ export function initializeMall(app, { inventory }) {
   function proceedToBag() { stage = "bag"; renderTransaction(); }
   function beginPayment() { if (!inventory.canAdd([{ productId: selectedProduct.id, quantity: 1 }])) { stage = "full"; renderTransaction(); return; } stage = "payment"; renderTransaction(); }
   function pay() {
-    if (paying || !selectedProduct) return; paying = true; renderTransaction(); const purchased = selectedProduct;
-    setTimeout(() => { paying = false; if (!inventory.addPurchased([{ productId: purchased.id, quantity: 1 }])) { stage = "full"; } else { selectedProduct = purchased; stage = "complete"; } renderTransaction(); }, 900);
+    if (paying || !selectedProduct || stage !== "payment" || !playerState.afford(total())) return; paying = true; renderTransaction(); const purchased = selectedProduct, cost = total();
+    setTimeout(() => { paying = false; if (!inventory.addPurchased([{ productId: purchased.id, quantity: 1 }], { cost })) { stage = "full"; } else { purchases.push({ name: purchased.ja, store: purchased.store, price: purchased.price, wrapped: giftWrap }); selectedProduct = purchased; stage = "complete"; playerState.reward("mall:checkout", 20); } renderTransaction(); }, 900);
   }
-  function closeOverlay() { if (overlay.hidden) return false; overlay.hidden = true; return true; }
-  function interact() { if (!overlay.hidden) { closeOverlay(); return; } if (nearDirectory) openDirectory(); else if (nearestStore) openStore(nearestStore.dataset.mallStore); }
+  function closeOverlay() { if (overlay.hidden) return false; if (paying) return true; overlay.hidden = true; return true; }
+  function interact() { if (!overlay.hidden) { closeOverlay(); return; } if (nearestStore) openStore(nearestStore.dataset.mallStore); }
   function loop(time) { const elapsed = Math.min((time - lastTime) / 1000 || 0, .04); lastTime = time; if (canMove() && pressed.size) { const vector = [...pressed].reduce((sum, d) => ({ x: sum.x + VECTORS[d].x, y: sum.y + VECTORS[d].y }), { x: 0, y: 0 }); const length = Math.hypot(vector.x, vector.y) || 1; moveBy(vector.x / length * MOVE_SPEED * elapsed, vector.y / length * MOVE_SPEED * elapsed); } requestAnimationFrame(loop); }
   function beginMove(direction, immediate = false) { if (!VECTORS[direction] || !canMove()) return; if (immediate && !pressed.has(direction)) moveBy(VECTORS[direction].x * 11, VECTORS[direction].y * 11); pressed.add(direction); }
   function stopMove(direction) { pressed.delete(direction); }
 
   stores.forEach((store) => store.addEventListener("click", () => { if (store === nearestStore && canMove()) openStore(store.dataset.mallStore); }));
-  directory.addEventListener("click", () => nearDirectory && openDirectory()); app.querySelector("[data-mall-close]").addEventListener("click", closeOverlay); overlay.addEventListener("click", (event) => { if (event.target === overlay) closeOverlay(); });
+  app.querySelector("[data-mall-close]").addEventListener("click", closeOverlay); overlay.addEventListener("click", (event) => { if (event.target === overlay) closeOverlay(); });
   modalContent.addEventListener("click", (event) => {
     const destination = event.target.closest("[data-mall-destination]"), product = event.target.closest("[data-mall-product]"), option = event.target.closest("[data-mall-option]"), fit = event.target.closest("[data-mall-fit]"), wrap = event.target.closest("[data-mall-wrap]"), bagChoice = event.target.closest("[data-mall-bag]"), payment = event.target.closest("[data-mall-payment]");
-    if (destination) chooseDestination(destination.dataset.mallDestination);
-    else if (product) selectProduct(product.dataset.mallProduct);
+    if (product) selectProduct(product.dataset.mallProduct);
     else if (event.target.closest("[data-mall-back]")) renderCatalog();
     else if (event.target.closest("[data-mall-start-selection]")) beginSelection();
     else if (option) chooseOption(option.dataset.mallOption);
@@ -122,5 +115,5 @@ export function initializeMall(app, { inventory }) {
   window.addEventListener("blur", () => pressed.clear()); window.addEventListener("resize", () => { if (!roomSize.width) return; const next = { width: room.clientWidth, height: room.clientHeight }; position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby(); });
   function start() { activeStore = null; selectedProduct = null; closeOverlay(); requestAnimationFrame(placeAtEntrance); }
   requestAnimationFrame(loop);
-  return { start, closeOverlay };
+  return { start, closeOverlay, openConcierge() { pressed.clear(); concierge.open(); } };
 }

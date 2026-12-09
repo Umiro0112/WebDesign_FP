@@ -1,0 +1,15 @@
+#app .street-dialogue { left:auto; right:1rem; bottom:1rem; width:min(36rem,calc(50vw - 1.5rem)); max-height:calc(100dvh - 8rem); overflow:auto; grid-template-columns:1fr; gap:0; padding:1.25rem; transform:translateY(calc(100% + 4rem)); }
+#app .street-dialogue.is-open { transform:translateY(0); }
+.street-dialogue .speaker-avatar { display:none; }
+.passerby[data-passerby-id="resident"] span { background:#81a9b7; }
+#app .street-dialogue .dialogue-primary { font-size:1.05rem; line-height:1.6; margin:0 0 .9rem; padding-right:1.5rem; }
+.street-dialogue .dialogue-translation { display:none; }
+.passerby-conversation { display:grid; gap:.65rem; font-size:.85rem; }
+.passerby-conversation button { font-size:.83rem; line-height:1.5; padding:.6rem .8rem; min-width:0; }
+.street-actions,.street-tokens,.street-built { display:flex; flex-wrap:wrap; gap:.45rem; }
+.street-built { min-height:3.3rem; padding:.5rem; border:1px dashed #a49b80; border-radius:.5rem; align-items:center; background:#f4efdf; }
+.street-player-line { padding:.6rem .8rem; border-left:3px solid #759b79; background:#edf2e7; margin:0; }
+.street-retry { color:#a54735; margin:0; }.street-hint { color:#6a684f; margin:0; }
+[data-street-form] { display:flex; gap:.4rem; }[data-street-form] input { min-width:0; width:100%; padding:.65rem; border:1px solid #aaa38b; border-radius:.5rem; background:#fffdf5; font:inherit; }
+[data-street-form] input[aria-invalid="true"] { border:2px solid #b34b3a; background:#fff0e9; }
+@media(max-width:48rem){#app .street-dialogue{width:calc(100% - 1.2rem);right:.6rem;bottom:.6rem;max-height:52dvh;padding:1rem;}.street-dialogue .dialogue-copy{padding-right:0;}}

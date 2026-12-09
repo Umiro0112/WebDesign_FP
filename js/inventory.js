@@ -1,4 +1,6 @@
-import { productById } from "./catalog.js";
+import { sceneTimeout as setTimeout } from "./scene-time.js?v=pause-18";
+import { productById } from "./catalog.js?v=pause-18";
+import { playerState, stateLabels } from "./player-state.js?v=pause-18";
 
 const STORAGE_KEY = "neighborhood-item-inventory";
 const CAPACITY = 10;
@@ -44,9 +46,10 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
       return;
     }
     const product = productById(stack.productId);
-    const usable = product.type === "food" || product.type === "drink" || product.type === "medicine";
+    const usable = ["food", "drink", "medicine", "book"].includes(product.type);
+    const text = stateLabels[app.dataset.learningLanguage] || stateLabels.Japanese;
     detail.hidden = false;
-    detail.innerHTML = `<div class="inventory-confirm"><span class="item-icon" aria-hidden="true">${product.icon}</span><div><h3 lang="ja">${usable ? "この商品を使いますか？" : "この商品は使用できません。"}</h3><p>${usable ? "Use this item?" : "This item cannot be used."}</p><strong>${product.ja}</strong><small>${product.en} · ${stack.quantity}</small></div><div class="inventory-actions">${usable ? '<button class="primary-button" type="button" data-inventory-use>使う <small>Use</small></button>' : ""}<button class="secondary-button" type="button" data-inventory-cancel>キャンセル <small>Cancel</small></button><button class="text-button" type="button" data-inventory-discard>捨てる / Discard</button></div></div>`;
+    detail.innerHTML = `<div class="inventory-confirm"><span class="item-icon" aria-hidden="true">${product.icon}</span><div><h3>${usable ? product.type === "book" ? text.askBook : text.ask : text.unavailable}</h3><strong>${product.ja}</strong></div><div class="inventory-actions">${usable ? `<button class="primary-button" type="button" data-inventory-use>${product.type === "book" ? text.read : text.use}</button>` : ""}<button class="secondary-button" type="button" data-inventory-cancel>${text.cancel}</button><button class="text-button" type="button" data-inventory-discard>${text.discard}</button></div></div>`;
   }
 
   function render() {
@@ -67,19 +70,25 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
     return total() + incoming <= CAPACITY;
   }
 
-  function addPurchased(cart) {
+  function addPurchased(cart, { alreadyPaid = false, cost } = {}) {
+    if (!playerState.canPlay()) return false;
     if (!canAdd(cart)) return false;
-    cart.forEach((entry) => {
+    const price = cost ?? cart.reduce((sum, entry) => sum + productById(entry.productId).price * entry.quantity, 0);
+    const mood = cart.reduce((sum, entry) => sum + (["fashion", "gifts"].includes(productById(entry.productId).store) ? 12 * entry.quantity : 0), 0);
+    const deliver = () => { cart.forEach((entry) => {
       const stack = stacks.find((item) => item.productId === entry.productId);
       if (stack) stack.quantity += entry.quantity;
       else stacks.push({ productId: entry.productId, quantity: entry.quantity });
-    });
+    }); return true; };
+    if (alreadyPaid) { deliver(); if (mood) playerState.change(0, mood); }
+    else if (!playerState.purchase(price, deliver, mood)) return false;
     save();
     render();
     return true;
   }
 
   function open() {
+    if(app.dataset.stationTraveling)return;
     if (!gameScreen?.classList.contains("is-active")) return;
     onBeforeOpen?.();
     selectedId = null;
@@ -100,15 +109,16 @@ export function initializeInventory(app, { onBeforeOpen } = {}) {
     const stack = stacks.find((entry) => entry.productId === selectedId);
     if (!stack) return;
     const product = productById(stack.productId);
-    stack.quantity -= 1;
+    if (use && !playerState.consume(product)) return;
+    if (!use || product.type !== "book") stack.quantity -= 1;
     if (stack.quantity <= 0) stacks = stacks.filter((entry) => entry !== stack);
     save();
     selectedId = null;
     render();
     if (use) {
       detail.hidden = false;
-      detail.innerHTML = `<div class="inventory-feedback"><span aria-hidden="true">${product.type === "drink" ? "🥤" : "✨"}</span><strong lang="ja">使用しました。</strong><p>Used ${product.en}. ${product.effect}</p></div>`;
-      window.setTimeout(() => { if (!overlay.hidden) renderDetail(); }, 1_100);
+      detail.innerHTML = `<div class="inventory-feedback"><span aria-hidden="true">${product.type === "book" ? "📖" : product.type === "drink" ? "🥤" : "✨"}</span><strong>${(stateLabels[app.dataset.learningLanguage] || stateLabels.Japanese).used}</strong></div>`;
+      setTimeout(() => { if (!overlay.hidden) renderDetail(); }, 1_100);
     }
   }
 

@@ -1,14 +1,14 @@
 import { dialoguePracticeData } from "./dialogue-practice-data.js?v=20261203-8";
 import { readSavedPhrases, savePhrase } from "./lesson.js?v=20261203-8";
+import { playerState } from "./player-state.js?v=pause-18";
+import {localizedPractice} from './locale-practice.js?v=l10n-28';
+import {localeCodes,normalizeReply,L} from './locale-core.js?v=l10n-28';
+import {guestNameReply} from './locale-answers.js?v=l10n-28';
 
 const retryLine = { ja: "すみません、もう一度お願いします。", en: "Sorry, one more time, please." };
 
 function normalize(value) {
-  return String(value || "")
-    .normalize("NFKC")
-    .toLocaleLowerCase()
-    .replace(/[\s.,!?。！？、，・]/g, "")
-    .trim();
+  return normalizeReply(value);
 }
 
 function editDistance(first, second) {
@@ -43,12 +43,14 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   let solved = false;
   let response = null;
   let activePhrase = null;
+  let inputAttempts=0;
 
   if (!overlay || !content || !launcher) return { start() {}, prepare() {}, open() {}, close() { return false; }, leave() {}, isOpen() { return false; } };
 
-  function isJapanese() { return (getLanguage?.() || "Japanese") === "Japanese"; }
+  function language() { return getLanguage?.() || 'Japanese'; }
+  function canPractice() { return Boolean(localeCodes[language()]); }
   function isOpen() { return !overlay.hidden; }
-  function isSaved() { return activePhrase && readSavedPhrases().some((item) => item.language === "Japanese" && item.phrase === activePhrase.phrase); }
+  function isSaved() { return activePhrase && readSavedPhrases().some((item) => item.language === language() && item.phrase === activePhrase.phrase); }
   function progress() { return `${Math.max(1, stepIndex + 2)} / ${config.steps.length + 1}`; }
   function responseMarkup() { return response ? `<div class="practice-response ${solved ? "is-correct" : "is-retry"}">${lineMarkup(response)}</div>` : ""; }
   function actionsMarkup() {
@@ -82,6 +84,7 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
     if (step.type === "input" && !solved) content.querySelector("input")?.focus();
   }
   function renderComplete() {
+    playerState.reward(`practice:${venueId}`, 40);
     shell(`<section class="practice-conversation practice-complete">${lineMarkup({ ja: "ありがとうございました。よく伝わりました。", en: "" }, "is-staff")}<div class="practice-actions"><button class="secondary-button" type="button" data-practice-restart><span>もう一度</span></button><button class="primary-button" type="button" data-practice-finish><span>閉じる</span></button></div></section>`);
   }
 
@@ -106,24 +109,24 @@ export function initializeDialoguePractice(app, { getLanguage, onSaved }) {
   }
   function checkInput(value) {
     const step = config.steps[stepIndex]; const answer = normalize(value); const accepted = [step.answer, ...(step.accepted || [])].map(normalize);
-    const correct = accepted.some((candidate) => candidate === answer || (candidate.length >= 6 && editDistance(candidate, answer) <= 1));
+    const correct = venueId==='hotel'&&language()!=='Japanese'?guestNameReply(value,language()).valid:accepted.some((candidate) => candidate === answer || (candidate.length >= 6 && editDistance(candidate, answer) <= 1));
     if (correct) { setSolved(step.answer, step.meaning, step.reply); renderStep(); }
-    else { solved = false; response = retryLine; activePhrase = null; renderStep(); }
+    else { solved = false; inputAttempts++;response = inputAttempts>=2?{ja:L(retryLine.ja,language())+' '+step.answer,en:''}:retryLine; activePhrase = null; renderStep(); }
   }
   function saveCurrent() {
     if (!activePhrase) return;
-    const phrases = savePhrase({ id: `Japanese-${activePhrase.phrase}`, language: "Japanese", locale: "ja", phrase: activePhrase.phrase, meaning: activePhrase.meaning, guide: config.name });
+    const phrases = savePhrase({ id: `${language()}-${activePhrase.phrase}`, language: language(), locale: localeCodes[language()], phrase: activePhrase.phrase, meaning: language()==='Japanese'?activePhrase.meaning:'', guide: config.name });
     onSaved?.(phrases); stepIndex < 0 ? renderBranch() : renderStep();
   }
   function advance() {
     if (!solved) return;
     if (stepIndex === config.steps.length - 1) { renderComplete(); return; }
-    stepIndex += 1; selectedChoice = null; builtTokens = []; solved = false; response = null; activePhrase = null; renderStep();
+    stepIndex += 1; inputAttempts=0;selectedChoice = null; builtTokens = []; solved = false; response = null; activePhrase = null; renderStep();
   }
   function reset() { stepIndex = -1; selectedBranch = null; selectedChoice = null; builtTokens = []; solved = false; response = null; activePhrase = null; renderBranch(); }
-  function open() { if (!config || !isJapanese()) return; overlay.hidden = false; app.dataset.practiceOpen = "true"; reset(); }
+  function open() { if (!config || !canPractice()) return; overlay.hidden = false; app.dataset.practiceOpen = "true"; reset(); }
   function close() { if (overlay.hidden) return false; overlay.hidden = true; delete app.dataset.practiceOpen; return true; }
-  function prepare(nextVenue) { venueId = nextVenue; config = dialoguePracticeData[venueId]; launcher.hidden = true; close(); }
+  function prepare(nextVenue) { venueId = nextVenue; config = localizedPractice(venueId,language()); launcher.hidden = true; close(); }
   function start(nextVenue) { prepare(nextVenue); open(); }
   function leave() { close(); launcher.hidden = true; config = null; venueId = null; }
 

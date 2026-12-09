@@ -1,4 +1,9 @@
-import { marketFixtures, productsForFixture, productById } from "./market-data.js";
+import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
+import { marketFixtures, productsForFixture, productById } from "./market-data.js?v=pause-18";
+import { marketShelf, marketPackage } from "./market-shelf.js?v=market-13";
+import { playerState } from "./player-state.js?v=pause-18";
+
+import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 
 const MOVE_SPEED = 235;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
@@ -58,6 +63,9 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   let cart = [];
   let previousMoveTime = performance.now();
   let toastTimer = null;
+  let guiding = false, visitToken = 0, exitReminderActive = false;
+  const staff = app.querySelector("[data-market-staff]");
+  const exitBubble = document.createElement("div"); exitBubble.className = "pharmacy-exit-bubble"; exitBubble.hidden = true; exitBubble.setAttribute("role", "status"); room.append(exitBubble);
 
   if (!scene || !room || !player || !overlay || !modalContent) return { start() {}, closeOverlay() { return false; }, isOverlayOpen() { return false; } };
 
@@ -70,9 +78,9 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   }
   function bounds(element) { return { left: element.offsetLeft, top: element.offsetTop, right: element.offsetLeft + element.offsetWidth, bottom: element.offsetTop + element.offsetHeight }; }
   function isActive() { return !scene.hidden; }
-  function canMove() { return isActive() && overlay.hidden && !inventory.isOpen(); }
+  function canMove() { return isActive() && !guiding && overlay.hidden && !inventory.isOpen(); }
   function renderPlayer() { player.style.setProperty("--market-player-x", `${position.x}px`); player.style.setProperty("--market-player-y", `${position.y}px`); }
-  function placeAtEntrance() { roomSize = { width: room.clientWidth, height: room.clientHeight }; position = { x: room.clientWidth / 2, y: room.clientHeight - 62 }; renderPlayer(); updateNearby(); }
+  function placeAtEntrance() { roomSize = { width: room.clientWidth, height: room.clientHeight }; position = interiorSpawn(room); renderPlayer(); updateNearby(); }
 
   function isBlocked(next) {
     const halfWidth = playerBody.offsetWidth / 2 + 5;
@@ -114,27 +122,27 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   }
 
   function showToast(message) {
-    window.clearTimeout(toastTimer);
+    clearTimeout(toastTimer);
     toast.textContent = message;
     toast.hidden = false;
-    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 1_500);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 1_500);
   }
 
   function cartCount() { return cart.reduce((sum, item) => sum + item.quantity, 0); }
   function cartTotal() { return cart.reduce((sum, item) => sum + productById(item.productId).price * item.quantity, 0); }
   function addSelectedProduct() {
-    if (!selectedProduct || overlayMode !== "fixture") return;
-    if (cartCount() >= 10) { showToast("最多只能拿取 10 件商品"); return; }
+    if (!selectedProduct || !["fixture", "purchase-confirm"].includes(overlayMode)) return;
+    if (cartCount() >= 10) { showToast("買い物かごには10点まで入れられます。"); return; }
     const stack = cart.find((item) => item.productId === selectedProduct.id);
     if (stack) stack.quantity += 1; else cart.push({ productId: selectedProduct.id, quantity: 1 });
-    showToast(`已拿取：${selectedProduct.ja}`);
-    renderFixtureView();
+    showToast(`「${selectedProduct.ja}」をかごに入れました。レジでお会計をお願いします。`);
+    closeOverlay();
   }
 
   function renderFixtureView() {
     const fixture = marketFixtures.find((item) => item.id === selectedFixture);
     const products = productsForFixture(selectedFixture);
-    modalContent.innerHTML = `<div class="market-product-layout"><section class="fixture-view"><header><p class="eyebrow">商品</p><p class="market-cart-count">かご ${cartCount()}/10</p></header><div class="fixture-image" style="background-image:url('${fixture.image}')">${products.map((product) => `<button class="product-hotspot${selectedProduct?.id === product.id ? " is-selected" : ""}" type="button" data-market-product="${product.id}" aria-label="${product.ja}" style="--x:${product.x}%;--y:${product.y}%;--w:${product.w}%;--h:${product.h}%"></button>`).join("")}</div></section><aside class="product-detail">${selectedProduct ? `<span class="product-detail-icon" aria-hidden="true">${selectedProduct.icon}</span><h2 lang="ja">${selectedProduct.ja}</h2><strong>¥${selectedProduct.price}</strong><p lang="ja">${selectedProduct.description}</p><button class="primary-button take-product" type="button" data-market-take><kbd>B</kbd><span>取る</span></button>` : `<span class="selection-cue" aria-hidden="true">＋</span>`}</aside></div>`;
+    modalContent.innerHTML = marketShelf(fixture, products, cartCount());
   }
 
   function cartMarkup() {
@@ -162,10 +170,10 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   }
 
   function openCheckout() {
+    if (paymentProcessing) return;
     overlayMode = "checkout";
     checkoutStage = "question";
     selectedCartItem = null;
-    paymentProcessing = false;
     overlay.hidden = false;
     pressedDirections.clear();
     inventory.close();
@@ -174,6 +182,7 @@ export function initializeMarket(app, { inventory, getLanguage }) {
 
   function closeOverlay() {
     if (overlay.hidden) return false;
+    if (paymentProcessing) return true;
     overlay.hidden = true;
     overlayMode = null;
     selectedFixture = null;
@@ -184,22 +193,24 @@ export function initializeMarket(app, { inventory, getLanguage }) {
 
   function beginPayment(methodId) {
     if (checkoutStage !== "payment" || paymentProcessing) return;
+    if (!playerState.afford(cartTotal())) return;
     if (!inventory.canAdd(cart)) { checkoutStage = "full"; renderCheckout(); return; }
     paymentProcessing = true;
     renderCheckout();
-    window.setTimeout(() => {
+    setTimeout(() => {
       if (!inventory.addPurchased(cart)) { paymentProcessing = false; checkoutStage = "full"; renderCheckout(); return; }
       cart = [];
+      playerState.reward("market:checkout", 20);
       paymentProcessing = false;
       checkoutStage = "complete";
       renderCheckout();
-      showToast(`${paymentMethods.find((method) => method.id === methodId)?.en || "Payment"} ✓`);
+      showToast("お支払いが完了しました。商品をバッグに入れました。");
     }, 950);
   }
 
   function interact() {
-    if (!overlay.hidden) { closeOverlay(); return; }
-    if (nearCounter) openCheckout();
+    if (!overlay.hidden) { if (overlayMode === "purchase-confirm") addSelectedProduct(); else closeOverlay(); return; }
+    if (nearCounter) { if (cart.length) openCheckout(); else openConsultation(); }
     else if (nearestFixture) openFixture(nearestFixture.dataset.marketFixture);
   }
 
@@ -217,15 +228,20 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   function stopMove(direction) { pressedDirections.delete(direction); }
 
   fixtures.forEach((fixture) => fixture.addEventListener("click", () => { if (canMove() && nearestFixture === fixture) openFixture(fixture.dataset.marketFixture); }));
-  counterAction.addEventListener("click", openCheckout);
+  counterAction.addEventListener("click", () => cart.length ? openCheckout() : openConsultation());
   nearbyAction.addEventListener("click", () => nearestFixture && openFixture(nearestFixture.dataset.marketFixture));
   closeButton.addEventListener("click", closeOverlay);
   overlay.addEventListener("click", (event) => { if (event.target === overlay) closeOverlay(); });
   modalContent.addEventListener("click", (event) => {
+    const guide = event.target.closest("[data-market-guide]");
+    if (guide) { guideToFixture(guide.dataset.marketGuide); return; }
+    if (event.target.closest("[data-market-browse]")) { if (overlayMode === "guide") playerState.reward("market:guide", 10); closeOverlay(); returnStaff(); return; }
+    if (event.target.closest("[data-market-cancel-purchase]")) { overlayMode = "fixture"; selectedProduct = null; renderFixtureView(); return; }
+    if (paymentProcessing) return;
     const productButton = event.target.closest("[data-market-product]");
     const cartItem = event.target.closest("[data-cart-item]");
     const payment = event.target.closest("[data-market-payment]");
-    if (productButton) { selectedProduct = productById(productButton.dataset.marketProduct); renderFixtureView(); }
+    if (productButton) { selectedProduct = productById(productButton.dataset.marketProduct); overlayMode = "purchase-confirm"; modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue">${lineMarkup({ Japanese: "こちらの商品をかごに入れますか？", en: "" })}<article class="grocery-selected" style="--pack-color:#9eb39c">${marketPackage(selectedProduct)}<div><strong>${selectedProduct.ja}</strong><p>¥${selectedProduct.price}</p></div></article><button class="primary-button" type="button" data-market-take><kbd>Space</kbd><span>購入する</span></button><button class="secondary-button" type="button" data-market-cancel-purchase>キャンセル</button><p>お会計はレジでお願いします。</p></section>`; modalContent.parentElement.scrollTop = 0; }
     else if (event.target.closest("[data-market-take]")) addSelectedProduct();
     else if (cartItem) { selectedCartItem = cartItem.dataset.cartItem; renderCheckout(); }
     else if (event.target.closest("[data-cart-delete]") && selectedCartItem) { cart = cart.filter((entry) => entry.productId !== selectedCartItem); selectedCartItem = null; if (!cart.length) checkoutStage = "question"; renderCheckout(); }
@@ -239,7 +255,6 @@ export function initializeMarket(app, { inventory, getLanguage }) {
     if (!isActive() || event.target.matches("input, textarea, select")) return;
     const direction = MOVE_KEYS[event.key];
     if (direction) { if (canMove()) { event.preventDefault(); beginMove(direction, true); } return; }
-    if ((event.key === "b" || event.key === "B") && overlayMode === "fixture") { event.preventDefault(); addSelectedProduct(); return; }
     if (event.code === "Space") { event.preventDefault(); if (!event.repeat) interact(); }
   });
   document.addEventListener("keyup", (event) => { const direction = MOVE_KEYS[event.key]; if (direction) stopMove(direction); });
@@ -255,7 +270,40 @@ export function initializeMarket(app, { inventory, getLanguage }) {
     position.x *= next.width / roomSize.width; position.y *= next.height / roomSize.height; roomSize = next; renderPlayer(); updateNearby();
   });
 
-  function start() { requestAnimationFrame(placeAtEntrance); }
+  function start() {
+    visitToken += 1; const token = visitToken; guiding = false; exitReminderActive = false; exitBubble.hidden = true; returnStaff();
+    fixtures.forEach((fixture) => { fixture.querySelector("span").textContent = marketFixtures.find((item) => item.id === fixture.dataset.marketFixture)?.label || ""; });
+    requestAnimationFrame(() => { placeAtEntrance(); guiding = true; staff.style.left = `${position.x + 70}px`; staff.style.right = "auto"; staff.style.top = `${position.y - 30}px`; setTimeout(() => { guiding = false; if (token === visitToken && isActive()) openConsultation(); }, 850); });
+  }
   requestAnimationFrame(movementLoop);
-  return { start, closeOverlay, isOverlayOpen: () => !overlay.hidden };
+  function returnStaff() { staff.style.removeProperty("left"); staff.style.removeProperty("right"); staff.style.removeProperty("top"); }
+  function openConsultation() {
+    overlayMode = "consultation"; overlay.hidden = false; pressedDirections.clear();
+    modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue">${lineMarkup({ Japanese: "いらっしゃいませ。何かお探しですか？", en: "" })}<div class="concierge-choices">${marketFixtures.map((fixture) => `<button class="secondary-button" type="button" data-market-guide="${fixture.id}">${fixture.request}</button>`).join("")}<button class="text-button" type="button" data-market-browse>自分で見てみたいです。</button></div></section>`;
+  }
+  function guideToFixture(id) {
+    if (guiding) return;
+    closeOverlay(); guiding = true; pressedDirections.clear(); const token = visitToken;
+    const fixture = fixtures.find((item) => item.dataset.marketFixture === id), rect = bounds(fixture);
+    const goal = { x: (rect.left + rect.right) / 2, y: rect.bottom + 32 };
+    const points = [{ ...position }, { x: 35, y: position.y }, { x: 35, y: goal.y }, goal]; const began = performance.now();
+    function tick(now) {
+      if (token !== visitToken || !isActive()) { guiding = false; return; }
+      const fraction = Math.min(1, (now - began) / 3000), segment = Math.min(2, Math.floor(fraction * 3)), t = fraction * 3 - segment;
+      position = { x: points[segment].x + (points[segment + 1].x - points[segment].x) * t, y: points[segment].y + (points[segment + 1].y - points[segment].y) * t }; renderPlayer(); staff.style.left = `${Math.max(20, position.x - 60)}px`; staff.style.right = "auto"; staff.style.top = `${position.y - 30}px`;
+      if (fraction < 1) requestAnimationFrame(tick); else { guiding = false; updateNearby(); overlayMode = "guide"; overlay.hidden = false; modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue">${lineMarkup({ Japanese: `「${marketFixtures.find((item) => item.id === id).label}」はこちらです。ごゆっくりご覧ください。`, en: "" })}<button class="primary-button" type="button" data-market-browse>ありがとうございます。</button></section>`; }
+    }
+    requestAnimationFrame(tick);
+  }
+  function requestExit() {
+    if (!cart.length) return true;
+    if (exitReminderActive || guiding || paymentProcessing) return false;
+    exitReminderActive = true; guiding = true; pressedDirections.clear(); const token = visitToken;
+    staff.style.left = `${Math.min(room.clientWidth - 80, position.x + 65)}px`; staff.style.right = "auto"; staff.style.top = `${position.y - 30}px`;
+    exitBubble.style.left = `${Math.max(12, Math.min(room.clientWidth - 330, position.x))}px`; exitBubble.style.top = `${Math.max(25, position.y - 160)}px`;
+    setTimeout(() => { if (token !== visitToken || !isActive()) return; guiding = false; exitBubble.textContent = "お客様、まだお会計がお済みではありません。商品をお持ちのままお帰りにはなれません。レジでお支払いをお願いします。"; exitBubble.hidden = false; }, 800);
+    setTimeout(() => { if (token !== visitToken) return; exitBubble.hidden = true; exitReminderActive = false; guiding = false; returnStaff(); }, 6000);
+    return false;
+  }
+  return { start, closeOverlay, requestExit, isOverlayOpen: () => !overlay.hidden };
 }

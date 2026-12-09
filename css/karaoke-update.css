@@ -1,0 +1,22 @@
+.karaoke-desk::before { content:""; position:absolute; top:-.5rem; left:10%; width:4rem; height:2.5rem; border:4px solid #544654; background:#b6c6ae; transform:skew(-8deg); box-shadow:0 .5rem #544654; }
+.karaoke-desk > span { display:block!important; background:#fff9e9; border-radius:.3rem; padding:.4rem .7rem; font-size:.85rem; }
+.karaoke-dialogue form { display:flex; gap:.6rem; flex-wrap:wrap; }
+.karaoke-dialogue input { min-width:0; flex:1; border:1px solid #827485; border-radius:.5rem; background:#fffdf5; padding:.8rem; font-size:1rem; }
+.karaoke-dialogue input.is-error { border:2px solid #b64242; background:#fff0ed; }
+.karaoke-dialogue [data-karaoke-feedback] { font-size:.85rem; color:#a43e3e; min-height:1.4em; }
+.karaoke-sentence { min-height:3.5rem; padding:.7rem; border:1px dashed #827485; background:#fffaf1; border-radius:.5rem; font-size:1.15rem; }
+.karaoke-room.is-private > .karaoke-entrance { display:none!important; }
+.karaoke-room-exit { top:75%; right:-1px; bottom:auto; width:3.5rem; height:min(9rem,23vh); transform:translateY(-50%); border:3px solid var(--ink); border-right:0; border-radius:0; background:#79516a; color:#fff; padding:0; cursor:default; }
+.karaoke-room-exit-action { position:absolute; z-index:9; display:flex; align-items:center; gap:.4rem; border:1px solid var(--ink); border-radius:999px; background:var(--surface); padding:.45rem .65rem; white-space:nowrap; transform:translate(-50%,-100%); }
+.karaoke-room-door > strong { color:#fff; font-size:1.2rem; }
+.karaoke-tablet > strong { font-size:1rem; }
+.karaoke-song-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+.karaoke-song-card { display:grid; gap:.6rem; min-height:7rem; padding:1rem; border:1px solid #ac8ca3; border-radius:.7rem; background:#f3e8ed; text-align:left; cursor:pointer; }
+.karaoke-song-card:hover,.karaoke-song-card.is-selected { outline:2px solid #946580; background:#fff9e9; }
+.karaoke-song-card > span { font-size:1.7rem; color:#946580; }
+.karaoke-song-progress { height:.65rem; width:90%; border:1px solid #fff9; }
+.karaoke-song-progress i { display:block; height:100%; background:#f3cf68; transition:none; }
+.karaoke-sing-ring { --sing-progress:0deg; }
+#app .karaoke-mic > .karaoke-hold-state { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); width:max-content; padding:.3rem .6rem; border-radius:.4rem; background:#fff9df; color:#49364a; font-size:.75rem; }
+.karaoke-song-status { font-size:.8rem; color:#fff; }
+@media(max-width:48rem){.karaoke-song-list{grid-template-columns:repeat(2,minmax(0,1fr));}}

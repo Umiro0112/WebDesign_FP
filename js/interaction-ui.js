@@ -1,3 +1,4 @@
+import { sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 export function initializeInteractionUI(app) {
   function formatSpaceKey(kbd) {
     if (kbd.dataset.spaceFormatted || kbd.textContent.trim().toLowerCase() !== "space") return;
@@ -30,7 +31,6 @@ export function initializeInteriorDialogueTriggers(app, { onTalk }) {
     ["restaurant", ".restaurant-room", "[data-restaurant-player]", "[data-restaurant-staff]", "[data-restaurant-overlay]"],
     ["market", "[data-market-room]", "[data-market-player]", "[data-market-staff]", "[data-market-overlay]"],
     ["venue", "[data-venue-room]", "[data-venue-player]", "[data-venue-staff]", "[data-venue-overlay]"],
-    ["station", "[data-station-room]", "[data-station-player]", ".station-staff", "[data-station-overlay]"],
     ["hotel", "[data-hotel-room]", "[data-hotel-player]", ".hotel-staff", "[data-hotel-overlay]"],
     ["mall", "[data-mall-room]", "[data-mall-player]", "[data-mall-staff]", "[data-mall-overlay]"],
     ["karaoke", "[data-karaoke-room]", "[data-karaoke-player]", ".karaoke-staff", "[data-karaoke-overlay]"],
@@ -60,7 +60,8 @@ export function initializeInteriorDialogueTriggers(app, { onTalk }) {
 
   function update(config) {
     const { scene, room, player, staff, overlay, prompt } = config;
-    const unavailable = scene.hidden || config.name !== activeSceneName() || talked || !staff.getClientRects().length || (overlay && !overlay.hidden) || app.dataset.practiceOpen === "true" || app.dataset.inventoryOpen === "true";
+    const restaurantSeatAction = config.name === "restaurant" || config.name === "market" || (config.name === "venue" && (room.classList.contains("venue-pharmacy") || room.classList.contains("venue-cafe") || room.classList.contains("venue-bookstore")));
+    const unavailable = scene.hidden || restaurantSeatAction || config.name !== activeSceneName() || (talked && config.name !== "mall") || !staff.getClientRects().length || (overlay && !overlay.hidden) || app.dataset.practiceOpen === "true" || app.dataset.inventoryOpen === "true";
     prompt.querySelector(":scope > span:last-child").textContent = labels[app.dataset.learningLanguage] || labels.Japanese;
     if (unavailable) { prompt.hidden = true; return; }
     const roomRect = room.getBoundingClientRect();
@@ -78,8 +79,8 @@ export function initializeInteriorDialogueTriggers(app, { onTalk }) {
   function updateAll() { configs.forEach(update); }
   function talk() {
     const active = configs.find((config) => !config.prompt.hidden);
-    if (!active || talked) return false;
-    talked = true; updateAll(); onTalk?.(); return true;
+    if (!active || (talked && active.name !== "mall")) return false;
+    talked = active.name !== "mall"; updateAll(); onTalk?.(); return true;
   }
   configs.forEach((config) => config.prompt.addEventListener("click", talk));
   document.addEventListener("keydown", (event) => {

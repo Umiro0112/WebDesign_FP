@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passerby interaction test</title><link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/passerby.css"></head><body><main id="app"><label>Test language<select id="language"><option>Japanese</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option></select></label><button id="open">Talk</button><button id="restart">Start test journey</button><output id="saved"></output><output id="money"></output><section class="dialogue-panel" data-panel="dialogue" aria-hidden="true"><button id="close">×</button><div class="dialogue-copy"><h2 data-dialogue-primary></h2><p data-dialogue-translation></p></div></section></main><script type="module">
+import {initializePasserby} from '../js/passerby.js?v=neighbors-21';
+import {playerState} from '../js/player-state.js?v=pause-18';
+const app=document.querySelector('#app'),panel=app.querySelector('[data-panel]'),language=app.querySelector('#language');
+const person=document.createElement('select');person.id='person';person.setAttribute('aria-label','Test person');person.innerHTML='<option value="guide">Guide</option><option value="resident">Resident</option>';app.querySelector('#open').before(person);
+const close=()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');};
+const passerby=initializePasserby(app,{close,onSaved:phrases=>app.querySelector('#saved').textContent=JSON.stringify(phrases)});
+app.querySelector('#open').onclick=()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');passerby.open(language.value,person.value);};
+app.querySelector('#restart').onclick=()=>playerState.restartJourney(language.value);
+app.querySelector('#close').onclick=close;
+playerState.subscribe(state=>app.querySelector('#money').textContent=String(state.money));
+</script></body></html>

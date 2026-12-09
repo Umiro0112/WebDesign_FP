@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const moduleFrom=async name=>import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(new URL('../js/'+name,import.meta.url),'utf8')).toString('base64'));
+const {createPlayerState}=await moduleFrom('player-state.js');
+const {createSceneScheduler}=await moduleFrom('scene-time.js');
+let time=1000;const player=createPlayerState({now:()=>time});player.startJourney('Japanese');time+=20000;player.sync();player.reward('conversation',40);player.consume({id:'book',type:'book'});
+player.setPaused(true);const before=player.snapshot();time+=86400000;player.sync();player.tick(600);
+assert.equal(player.snapshot().journey.elapsed,before.journey.elapsed);assert.equal(player.snapshot().fullness,before.fullness);assert.equal(player.snapshot().mood,before.mood);assert.equal(player.spend(1),false);assert.equal(player.consume({id:'rice',type:'food'}),false);
+player.setPaused(false);assert.equal(player.reward('conversation',40),false);assert.equal(player.consume({id:'book',type:'book'}),false);time+=1000;player.sync();assert.ok(Math.abs(player.snapshot().journey.elapsed-before.journey.elapsed-1)<.001);
+player.setPaused(true);let saved;const storage={getItem:()=>saved,setItem:(_,v)=>{saved=v}};saved=JSON.stringify(player.snapshot());const restored=createPlayerState({storage,now:()=>time+99999999});restored.sync();assert.equal(restored.snapshot().journey.paused,true);assert.equal(restored.snapshot().journey.elapsed,player.snapshot().journey.elapsed);
+let now=0,id=0;const timers=new Map(),frames=new Map();
+const host={now:()=>now,setTimeout:(fn,ms)=>{const key=++id;timers.set(key,{fn,due:now+ms});return key},clearTimeout:key=>timers.delete(key),raf:fn=>{const key=++id;frames.set(key,fn);return key},caf:key=>frames.delete(key)};
+const advance=ms=>{const target=now+ms;while(true){const entry=[...timers].sort((a,b)=>a[1].due-b[1].due)[0];if(!entry||entry[1].due>target)break;now=entry[1].due;timers.delete(entry[0]);entry[1].fn();}now=target;};
+const scheduler=createSceneScheduler(host);let served=0;
+scheduler.timeout(()=>served++,100);advance(60);scheduler.setPaused(true);const frozen=scheduler.now();advance(100000);assert.equal(served,0);assert.equal(scheduler.now(),frozen);scheduler.setPaused(false);advance(39);assert.equal(served,0);advance(1);assert.equal(served,1);
+let repeats=0;const interval=scheduler.interval(()=>repeats++,50);advance(20);scheduler.setPaused(true);advance(10000);assert.equal(repeats,0);scheduler.setPaused(false);advance(30);assert.equal(repeats,1);scheduler.clear(interval);advance(500);assert.equal(repeats,1);
+let frameTime=null;scheduler.frame(t=>{frameTime=t});scheduler.setPaused(true);assert.equal(frames.size,0);advance(1000);scheduler.setPaused(false);for(const [key,fn] of [...frames]){frames.delete(key);fn();}assert.equal(frameTime,scheduler.now());
+console.log('Pause passed: journey, fullness, mood, spending, reading/reward cooldowns, reload, delayed service, intervals and animation clock freeze/resume.');

@@ -1,3 +1,5 @@
+import { sceneTime as performance, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
+import {initializeStreetLife} from './street-life.js?v=life-24';
 const MOVE_KEYS = {
   ArrowUp: "up", w: "up", W: "up",
   ArrowDown: "down", s: "down", S: "down",
@@ -55,6 +57,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   if (!viewport || !mapWorld || !player || !playerBody || !prompt || !status) {
     return { interact() {}, reset() {}, updateNearbyEncounter() {} };
   }
+  const streetLife=initializeStreetLife(mapWorld);
 
   function getWorldScale() {
     if (viewport.clientWidth < 600) return 0.6;
@@ -132,10 +135,12 @@ export function initializeGame(app, { onEncounter, isPaused }) {
 
     if (nearbyEncounter) {
       const label = INTERACTION_LABELS[language]?.[nearbyEncounter.dataset.encounter] ?? mapCopy.interact;
-      promptLabel.textContent = label;
-      status.textContent = label;
+      const isPerson = nearbyEncounter.dataset.encounter === "passerby";
+      const action=isPerson ? label : ({ Japanese: "入る", Spanish: "Entrar", French: "Entrer", German: "Eintreten", Chinese: "进入" }[language] || "入る");
+      if(promptLabel.textContent!==action)promptLabel.textContent=action;
+      if(status.textContent!==label)status.textContent = label;
     } else {
-      status.textContent = mapCopy.explore;
+      if(status.textContent!==mapCopy.explore)status.textContent = mapCopy.explore;
     }
   }
 
@@ -179,10 +184,16 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   function renderCamera() {
     mapWorld.style.setProperty("--camera-x", `${camera.x}px`);
     mapWorld.style.setProperty("--camera-y", `${camera.y}px`);
+    if (!prompt.hidden) {
+      const halfPrompt = prompt.offsetWidth / 2 + 8;
+      prompt.style.left = `${clamp(camera.x + position.x * worldScale, halfPrompt, viewport.clientWidth - halfPrompt)}px`;
+      prompt.style.top = `${Math.max(prompt.offsetHeight + 8, camera.y + position.y * worldScale - 28 * worldScale)}px`;
+    }
   }
 
-  function interact() {
-    if (nearbyEncounter && !isPaused()) onEncounter(nearbyEncounter.dataset.encounter);
+  function interact(target) {
+    updateNearbyEncounter();
+    if (nearbyEncounter && (!target || target===nearbyEncounter) && !isPaused()) onEncounter(nearbyEncounter.dataset.encounter,nearbyEncounter.dataset.passerbyId);
   }
 
   function animationLoop(time) {
@@ -201,6 +212,9 @@ export function initializeGame(app, { onEncounter, isPaused }) {
       moveBy((vector.x / length) * MOVE_SPEED * elapsed, (vector.y / length) * MOVE_SPEED * elapsed);
     }
 
+    const active=!viewport.hidden&&Boolean(app.querySelector('[data-screen="game"].is-active'))&&!app.querySelector('[data-journey-dialog][open]');
+    streetLife.update(elapsed,{player:position,freezePeople:isPaused(),active});
+    if(active&&!isPaused())updateNearbyEncounter();
     const target = getCameraTarget();
     const cameraProgress = 1 - Math.exp(-CAMERA_EASING * elapsed);
     camera.x += (target.x - camera.x) * cameraProgress;
@@ -266,6 +280,7 @@ export function initializeGame(app, { onEncounter, isPaused }) {
 
   function reset() {
     position = { ...START_POSITION };
+    streetLife.reset();
     pressedDirections.clear();
     updateWorldScale();
     renderPosition();
@@ -279,5 +294,6 @@ export function initializeGame(app, { onEncounter, isPaused }) {
   updateWorldScale();
   renderPosition();
   requestAnimationFrame(animationLoop);
-  return { interact, reset, updateNearbyEncounter };
+  function returnToCenter(){position={...START_POSITION};pressedDirections.clear();renderPosition();updateWorldScale();requestAnimationFrame(()=>{camera=getCameraTarget();renderCamera();updateNearbyEncounter();});}
+  return { interact, reset, updateNearbyEncounter,returnToCenter };
 }

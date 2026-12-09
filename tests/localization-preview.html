@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Localization interaction review</title><style>.review-controls{position:fixed;left:8px;top:8px;z-index:3000;display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:#fff;border:1px solid #354d38;border-radius:8px;max-width:95vw}.review-controls button,.review-controls select{font:12px sans-serif;padding:5px}#review-result{max-width:260px;font:12px sans-serif}</style></head><body><nav class="review-controls" data-locale-ignore><select id="review-language"><option>Japanese</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option></select><select id="review-scene"></select><button id="review-practice">Practice</button><button id="review-desk">Reception</button><button id="review-concierge">Concierge</button><button id="review-quiz">Karaoke quiz</button><button id="review-reset">Reset test</button><output id="review-result"></output></nav><script type="module">
+import {initializeLocale} from '../js/locale-core.js?v=l10n-28';
+import {initializeInteractionUI} from '../js/interaction-ui.js?v=station-29';
+import {initializeInventory} from '../js/inventory.js?v=station-29';
+import {playerState,initializePlayerHUD} from '../js/player-state.js?v=pause-18';
+import {initializeDialoguePractice} from '../js/dialogue-practice.js?v=l10n-28';
+import {initializeHotel} from '../js/hotel.js?v=l10n-28';
+import {initializeMall} from '../js/mall.js?v=l10n-28';
+import {initializeMarket} from '../js/market.js?v=pause-18';
+import {initializeRestaurant} from '../js/restaurant.js?v=l10n-28';
+import {initializeVenue} from '../js/venue.js?v=l10n-28';
+import {initializeKaraoke} from '../js/karaoke.js?v=l10n-28';
+import {initializeStation} from '../js/station.js?v=station-31';
+import {initializeGame} from '../js/game.js?v=station-29';
+import {karaokeReceptionQuiz} from '../js/karaoke-reception.js?v=l10n-28';
+import {initializeMallConcierge} from '../js/mall-concierge.js?v=l10n-28';
+const source=new DOMParser().parseFromString(await(await fetch('../index.html',{cache:'no-store'})).text(),'text/html');
+for(const link of source.querySelectorAll('link[rel="stylesheet"]')){link.href=new URL(link.getAttribute('href'),new URL('../',location.href));document.head.append(link);}
+const app=source.querySelector('#app');document.body.append(app);const language=document.querySelector('#review-language'),scene=document.querySelector('#review-scene');
+language.value=new URLSearchParams(location.search).get('language')||'Spanish';app.dataset.learningLanguage=language.value;app.querySelectorAll('[data-selected-language]').forEach(el=>el.textContent={Japanese:'日本語',Spanish:'Español',French:'Français',German:'Deutsch',Chinese:'中文'}[language.value]);
+app.querySelectorAll('[data-screen]').forEach(el=>{el.classList.toggle('is-active',el.dataset.screen==='game');el.setAttribute('aria-hidden',el.dataset.screen==='game'?'false':'true');});
+initializeLocale(app);initializeInteractionUI(app);initializePlayerHUD(app);playerState.restartJourney(language.value);
+const inventory=initializeInventory(app),practice=initializeDialoguePractice(app,{getLanguage:()=>language.value});
+const hotel=initializeHotel(app,{inventory}),mall=initializeMall(app,{inventory}),market=initializeMarket(app,{inventory,getLanguage:()=>language.value}),restaurant=initializeRestaurant(app),venue=initializeVenue(app,{inventory}),karaoke=initializeKaraoke(app,{inventory}),station=initializeStation(app,{inventory,onExit:()=>{app.querySelectorAll('[data-scene]').forEach(el=>el.hidden=el.dataset.scene!=='map');game.returnToCenter();document.querySelector('#review-result').textContent='Returned to neighborhood center';}});
+const game=initializeGame(app,{onEncounter:()=>{},isPaused:()=>app.querySelector('[data-scene="map"]').hidden});
+const receiptOverlay=document.createElement('div');receiptOverlay.className='venue-overlay';receiptOverlay.hidden=true;receiptOverlay.innerHTML='<section class="venue-modal" role="dialog"><button class="close-button" id="receipt-close">×</button><div data-review-receipt></div></section>';app.append(receiptOverlay);
+const receiptService=initializeMallConcierge({overlay:receiptOverlay,content:receiptOverlay.querySelector('[data-review-receipt]'),getPurchases:()=>demoPurchases}),demoPurchases=[{name:'リネンシャツ',store:'fashion',price:64,wrapped:false}];
+const receiptButton=document.createElement('button');receiptButton.textContent='Receipt services';receiptButton.id='review-receipt';document.querySelector('#review-reset').after(receiptButton);receiptButton.onclick=()=>{scene.value='shopping-mall';start();receiptService.open();};document.querySelector('#receipt-close').onclick=()=>receiptOverlay.hidden=true;
+const options=['restaurant','market','bookstore','pharmacy','cafe','karaoke','shopping-mall','hotel','station'];for(const name of options)scene.add(new Option(name,name));
+let quizStage='party';const quizOverlay=document.createElement('div');quizOverlay.className='venue-overlay';quizOverlay.hidden=true;quizOverlay.innerHTML='<section class="venue-modal" role="dialog"><div data-review-karaoke></div></section>';app.append(quizOverlay);const content=quizOverlay.querySelector('[data-review-karaoke]');const quiz=karaokeReceptionQuiz({content,getLanguage:()=>language.value,getStage:()=>quizStage,getPlan:()=> 'drink',advance(value){quizStage=quizStage==='party'?'duration':quizStage==='duration'?'phrase':'complete';document.querySelector('#review-result').textContent=quizStage+' '+(value||'');if(quizStage!=='complete')quiz.render();else content.innerHTML='<h2>✓</h2>';}});content.addEventListener('click',e=>quiz.click(e));
+function start(){practice.leave();receiptOverlay.hidden=true;quizOverlay.hidden=true;for(const c of [hotel,mall,market,restaurant,venue,karaoke,station])c.closeOverlay();const name=scene.value,actual=['bookstore','pharmacy','cafe'].includes(name)?'venue':name==='shopping-mall'?'mall':name;app.querySelectorAll('[data-scene]').forEach(el=>el.hidden=el.dataset.scene!==actual);({hotel,mall,market,restaurant,venue,karaoke,station})[actual].start(...(actual==='venue'?[name]:[]));practice.prepare(name);}
+scene.onchange=start;language.onchange=()=>location.search='?language='+language.value+'&build=station-32';
+document.querySelector('#review-reset').onclick=()=>{playerState.restartJourney(language.value);start();};
+document.querySelector('#review-practice').onclick=()=>practice.start(scene.value);
+document.querySelector('#review-desk').onclick=()=>{scene.value='hotel';start();hotel.openDesk();};
+document.querySelector('#review-concierge').onclick=()=>{scene.value='shopping-mall';start();mall.openConcierge();};
+document.querySelector('#review-quiz').onclick=()=>{scene.value='karaoke';start();quizStage='party';quizOverlay.hidden=false;quiz.render();};start();
+</script></body></html>

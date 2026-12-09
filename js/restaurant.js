@@ -1,4 +1,8 @@
-import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=20261207-9";
+import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
+import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
+import { playerState } from "./player-state.js?v=pause-18";
+import {activeLanguage} from './locale-core.js?v=l10n-28';
+import {localizedOrderAliases} from './locale-answers.js?v=l10n-28';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
@@ -20,6 +24,7 @@ const VECTORS = {
 
 const lines = {
   orderQuestion: { ja: "ご注文はお決まりですか？", en: "Are you ready to order?" },
+  orderQuestionAgain: { ja: "もうお決まりですか？", en: "Have you decided now?" },
   accepted: { ja: "かしこまりました。", en: "Certainly." },
   unavailable: { ja: "申し訳ございませんが、こちらはご用意しておりません。", en: "Sorry, we don’t have that." },
   served: { ja: "お待たせしました。", en: "Thank you for waiting. Here is your order." },
@@ -35,10 +40,10 @@ const paymentMethods = [
 
 function normalize(value) {
   return value
-    .normalize("NFKC")
+    .normalize("NFKD").replace(/\p{M}/gu,'')
     .toLocaleLowerCase()
     .replace(/[ァ-ヶ]/g, (character) => String.fromCharCode(character.charCodeAt(0) - 0x60))
-    .replace(/[^a-z0-9ぁ-ん一-龯]/g, "");
+    .replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 function levenshtein(first, second) {
@@ -61,15 +66,13 @@ function levenshtein(first, second) {
   return matrix[second.length][first.length];
 }
 
-function findMenuItem(value) {
+export function findMenuItem(value,language=activeLanguage()) {
   const query = normalize(value);
   if (!query) return null;
   const candidates = restaurantMenu.flatMap((item) =>
-    [item.ja, item.en, ...(item.aliases ?? [])].map((name) => ({ item, value: normalize(name) })),
+    localizedOrderAliases(item,language).map((name) => ({ item, value: normalize(name) })),
   );
-  const exact = candidates.find(({ value: candidate }) =>
-    candidate === query || (candidate.length >= 3 && query.includes(candidate)),
-  );
+  const exact = candidates.find(({value:candidate})=>candidate===query)||candidates.filter(({value:candidate})=>candidate.length >= (language==='Chinese'?2:3)&&query.includes(candidate)).sort((a,b)=>b.value.length-a.value.length)[0];
   if (exact) return exact.item;
 
   let closest = null;
@@ -126,8 +129,10 @@ export function initializeRestaurant(app) {
   let position = { x: 0, y: 0 };
   let roomSize = { width: 0, height: 0 };
   let orderPromptTriggered = false;
+  let orderPromptRound = 0;
   let deliveryTriggered = false;
   let paymentProcessing = false;
+  let exitReminderActive = false;
   let eatingAmount = 0;
   let eatingActive = false;
   let eatingFrame = null;
@@ -171,7 +176,7 @@ export function initializeRestaurant(app) {
 
   function placeAtEntrance() {
     roomSize = { width: room.clientWidth, height: room.clientHeight };
-    position = { x: roomSize.width / 2, y: roomSize.height - 72 };
+    position = { x: roomSize.width - 72, y: roomSize.height / 2 };
     renderPlayer();
     updateNearbyAction();
   }
@@ -187,6 +192,10 @@ export function initializeRestaurant(app) {
     const obstacles = [counter, cashier, ...tables];
     return obstacles.some((obstacle) => {
       const rect = elementBounds(obstacle);
+      if (obstacle.matches(".restaurant-stool")) {
+        const radius = rect.width / 2 + Math.max(halfWidth, halfHeight) + 4;
+        return Math.hypot(nextPosition.x - (rect.left + rect.width / 2), nextPosition.y - (rect.top + rect.height / 2)) < radius;
+      }
       return (
         nextPosition.x + halfWidth > rect.left && nextPosition.x - halfWidth < rect.right &&
         nextPosition.y + halfHeight > rect.top && nextPosition.y - halfHeight < rect.bottom
@@ -232,7 +241,7 @@ export function initializeRestaurant(app) {
       else nearestTable = null;
     }
 
-    if (["seated", "ordering", "waiting"].includes(stage) && selectedTable) {
+    if (["seated", "decision", "thinking", "ordering", "waiting"].includes(stage) && selectedTable) {
       setTableAction(selectedTable, menuLanguage === "ja" ? "メニュー" : "View menu", true);
     }
 
@@ -246,13 +255,18 @@ export function initializeRestaurant(app) {
   function renderHud() {
     hud.classList.remove("is-hidden", "is-minimal");
     const tableNumber = selectedTable?.dataset.restaurantTable;
+    const seatLabel = selectedTable?.dataset.seatLabel || `${tableNumber}番テーブル`;
     const content = {
+      arriving: ["いらっしゃいませ", "店員が参ります。"],
+      greeting: ["いらっしゃいませ", "ご来店人数をお知らせください。"],
       exploring: ["席を選ぶ", "空いている席に近づいてください。"],
-      seated: [`${tableNumber}番テーブル`, "テーブルにメニューがあります。"],
+      seated: [seatLabel, "テーブルにメニューがあります。"],
+      decision: [seatLabel, "店員がご注文を伺っています。"],
+      thinking: [seatLabel, "メニューをご覧ください。"],
       ordering: ["ご注文", "メニューを見て注文を入力してください。"],
       waiting: ["ご注文を承りました", "店員がお席までお持ちします。"],
       served: ["", ""],
-      "checkout-walk": ["お会計", "入口横のレジまでお越しください。"],
+      "checkout-walk": ["レジでお会計をお願いします", "お帰りの前にレジへお越しください。"],
       payment: ["お会計", "お支払い方法を選んでください。"],
       complete: ["ありがとうございました", "お支払いが完了しました。"],
     }[stage];
@@ -294,7 +308,7 @@ export function initializeRestaurant(app) {
   }
 
   function sendStaffBack(delay = 900) {
-    window.setTimeout(() => {
+    setTimeout(() => {
       staff.classList.remove("is-serving", "is-placing");
       staff.style.removeProperty("left");
       staff.style.removeProperty("top");
@@ -311,7 +325,7 @@ export function initializeRestaurant(app) {
         <ul class="menu-list">
           ${restaurantMenu.filter((item) => item.category === category.id).map((item) => {
             const column = item.sprite % 4, row = Math.floor(item.sprite / 4);
-            return `<li class="menu-item"><span class="menu-item-art" role="img" aria-label="${item.en}" style="--sprite-x:${column * 100 / 3}%;--sprite-y:${row * 100 / 3}%"></span><span class="menu-item-copy"><strong lang="${isJapanese ? "ja" : "en"}">${isJapanese ? item.ja : item.en}</strong><small lang="${isJapanese ? "en" : "ja"}">${isJapanese ? item.en : item.ja}</small></span><b>¥${item.price.toLocaleString("en-US")}</b></li>`;
+            return `<li class="menu-item"><span class="menu-item-art" role="img" aria-label="${item.ja}" style="--sprite-x:${column * 100 / 3}%;--sprite-y:${row * 100 / 3}%"></span><span class="menu-item-copy"><strong lang="ja">${item.ja}</strong><span class="menu-item-romaji">${item.romaji}</span></span><b>¥${item.price.toLocaleString("en-US")}</b></li>`;
           }).join("")}
         </ul>
       </section>`).join("");
@@ -321,9 +335,15 @@ export function initializeRestaurant(app) {
     if (stage === "seated") {
       return `<div class="server-waiting" aria-label="Waiting for the staff"><span aria-hidden="true">•••</span></div>`;
     }
+    if (stage === "decision") {
+      return `${bilingualLine(lines.orderQuestion)}<div class="order-readiness-options"><button class="primary-button" type="button" data-order-readiness="ready">はい、注文します。</button><button class="secondary-button" type="button" data-order-readiness="wait">まだです。もう少し時間をください。</button></div>`;
+    }
+    if (stage === "thinking") {
+      return `<div class="server-waiting"><span aria-hidden="true">•••</span><p>メニューをご覧ください。</p></div>`;
+    }
     if (stage === "ordering") {
       return `
-        ${bilingualLine(lines.orderQuestion)}
+        ${bilingualLine(orderPromptRound > 1 ? lines.orderQuestionAgain : lines.orderQuestion)}
         <form class="order-form" data-order-form>
           <label class="visually-hidden" for="restaurant-order-input">Your reply</label>
           <div class="order-input-row"><input id="restaurant-order-input" name="order" autocomplete="off" placeholder="…" required><button class="primary-button bilingual-control" type="submit"><span lang="ja">注文する</span><small lang="en">Order</small></button></div>
@@ -353,6 +373,7 @@ export function initializeRestaurant(app) {
     modalContent.innerHTML = `
       <div class="payment-dialog">
         ${bilingualLine(lines.payment, { id: "restaurant-modal-title" })}
+        <p>お預かり済み　◈${orderedItem?.price || 0}　／　追加のお支払いはありません。</p>
         <div class="payment-options">${paymentMethods.map((method) => `<button class="payment-option" type="button" data-payment-method="${method.id}" ${paymentProcessing ? "disabled" : ""}><span class="payment-icon">${method.icon}</span><span class="choice-primary" lang="ja">${method.ja}</span><small class="choice-translation" lang="en">${method.en}</small></button>`).join("")}</div>
         <div class="payment-pending" role="status" aria-label="${paymentProcessing ? "Processing payment" : ""}">${paymentProcessing ? "•••" : ""}</div>
       </div>`;
@@ -366,14 +387,17 @@ export function initializeRestaurant(app) {
     pressedDirections.clear();
     if (mode === "service") renderServicePanel();
     if (mode === "payment") renderPaymentPanel();
+    if (mode === "greeting") modalContent.innerHTML = `<section class="venue-dialogue">${bilingualLine({ ja: "いらっしゃいませ。何名様ですか？", en: "" })}<div class="order-readiness-options"><button class="primary-button" type="button" data-restaurant-party>一人です。</button></div></section>`;
   }
 
   function closeOverlay() {
     if (overlay.hidden) return false;
+    if (stage === "greeting") return true;
     overlay.hidden = true;
     overlayMode = null;
     renderHud();
-    if (stage === "ordering") setBubble("orderQuestion");
+    if (stage === "decision") setBubble("orderQuestion");
+    if (stage === "ordering") setBubble(orderPromptRound > 1 ? "orderQuestionAgain" : "orderQuestion");
     if (stage === "payment") setBubble("payment");
     if (stage === "complete") setBubble("goodbye");
     return true;
@@ -391,22 +415,55 @@ export function initializeRestaurant(app) {
     renderPlayer();
     renderHud();
     updateNearbyAction();
-    window.setTimeout(promptForOrder, ORDER_DELAY);
+    setTimeout(promptForOrder, ORDER_DELAY);
   }
 
   function promptForOrder() {
     if (orderPromptTriggered || stage !== "seated") return;
     orderPromptTriggered = true;
-    stage = "ordering";
+    orderPromptRound = 1;
+    stage = "decision";
     moveStaffToTable(false);
     setBubble("orderQuestion");
     renderHud();
     updateNearbyAction();
-    if (overlayMode === "service") renderServicePanel();
+    if (overlay.hidden) openOverlay("service");
+    else renderServicePanel();
+  }
+
+  function answerReadiness(answer) {
+    if (stage !== "decision") return;
+    if (answer === "ready") {
+      stage = "ordering";
+      renderHud();
+      updateNearbyAction();
+      renderServicePanel();
+      return;
+    }
+    stage = "thinking";
+    setBubble(null);
+    renderHud();
+    updateNearbyAction();
+    closeOverlay();
+    sendStaffBack(500);
+    setTimeout(promptAgainForOrder, ORDER_DELAY);
+  }
+
+  function promptAgainForOrder() {
+    if (stage !== "thinking") return;
+    orderPromptRound = 2;
+    stage = "ordering";
+    moveStaffToTable(false);
+    setBubble("orderQuestionAgain");
+    renderHud();
+    updateNearbyAction();
+    openOverlay("service");
   }
 
   function confirmOrder(item) {
     if (stage !== "ordering" || orderedItem) return;
+    // Reserve the meal cost before serving; checkout never charges twice.
+    if (!playerState.spend(item.price)) return;
     orderedItem = item;
     stage = "waiting";
     setBubble("accepted");
@@ -414,7 +471,7 @@ export function initializeRestaurant(app) {
     updateNearbyAction();
     renderServicePanel();
     sendStaffBack(1_250);
-    window.setTimeout(deliverOrder, DELIVERY_DELAY);
+    setTimeout(deliverOrder, DELIVERY_DELAY);
   }
 
   function deliverOrder() {
@@ -423,8 +480,8 @@ export function initializeRestaurant(app) {
     moveStaffToTable(true);
     staffTray.hidden = false;
     if (!overlay.hidden) closeOverlay();
-    window.setTimeout(() => staff.classList.add("is-placing"), 750);
-    window.setTimeout(() => {
+    setTimeout(() => staff.classList.add("is-placing"), 750);
+    setTimeout(() => {
       selectedTable.append(mealDisplay);
       mealDisplay.hidden = false;
       foodAction.hidden = false;
@@ -442,14 +499,15 @@ export function initializeRestaurant(app) {
 
   function finishEating() {
     if (stage !== "served") return;
+    playerState.consume(orderedItem);
     eatingActive = false;
     stage = "checkout-walk";
     mealDisplay.classList.add("is-eaten");
     foodAction.hidden = true;
     player.classList.remove("is-seated");
     position = {
-      x: selectedTable.offsetLeft + selectedTable.offsetWidth / 2,
-      y: Math.min(room.clientHeight - 45, selectedTable.offsetTop + selectedTable.offsetHeight + 38),
+      x: Math.min(room.clientWidth - 45, selectedTable.offsetLeft + selectedTable.offsetWidth + 42),
+      y: selectedTable.offsetTop + selectedTable.offsetHeight / 2,
     };
     renderPlayer();
     renderHud();
@@ -506,8 +564,9 @@ export function initializeRestaurant(app) {
     paymentProcessing = true;
     const method = paymentMethods.find((entry) => entry.id === methodId);
     renderPaymentPanel();
-    window.setTimeout(() => {
+    setTimeout(() => {
       stage = "complete";
+      playerState.reward("restaurant:checkout", 20);
       paymentProcessing = false;
       setBubble("goodbye");
       renderHud();
@@ -516,7 +575,8 @@ export function initializeRestaurant(app) {
   }
 
   function toggleLanguage() {
-    menuLanguage = menuLanguage === "ja" ? "en" : "ja";
+    // The selected map language is the language of every menu and interaction.
+    menuLanguage = 'ja';
     if (overlayMode === "service") renderServicePanel();
     if (overlayMode === "payment") renderPaymentPanel();
     updateNearbyAction();
@@ -524,7 +584,7 @@ export function initializeRestaurant(app) {
 
   function interact() {
     if (stage === "exploring" && nearestTable) seatAt(nearestTable);
-    else if (["seated", "ordering", "waiting"].includes(stage) && selectedTable) openOverlay("service");
+    else if (["seated", "decision", "thinking", "ordering", "waiting"].includes(stage) && selectedTable) openOverlay("service");
     else if (stage === "checkout-walk" && nearbyCashier) openCheckout();
   }
 
@@ -575,8 +635,18 @@ export function initializeRestaurant(app) {
     }
   });
   modalContent.addEventListener("click", (event) => {
+    if (event.target.closest("[data-restaurant-party]") && stage === "greeting") {
+      stage = "exploring";
+      closeOverlay();
+      sendStaffBack(200);
+      renderHud();
+      updateNearbyAction();
+      return;
+    }
     const paymentButton = event.target.closest("[data-payment-method]");
-    if (paymentButton) finishPayment(paymentButton.dataset.paymentMethod);
+    const readinessButton = event.target.closest("[data-order-readiness]");
+    if (readinessButton) answerReadiness(readinessButton.dataset.orderReadiness);
+    else if (paymentButton) finishPayment(paymentButton.dataset.paymentMethod);
   });
   foodAction.addEventListener("pointerdown", (event) => {
     event.preventDefault();
@@ -622,14 +692,24 @@ export function initializeRestaurant(app) {
     position.y *= nextSize.height / roomSize.height;
     roomSize = nextSize;
     renderPlayer();
-    if (selectedTable && ["seated", "ordering", "waiting", "served"].includes(stage)) positionServiceElements();
+    if (selectedTable && ["seated", "decision", "thinking", "ordering", "waiting", "served"].includes(stage)) positionServiceElements();
     updateNearbyAction();
   });
 
   function start() {
     if (!started) {
       started = true;
-      requestAnimationFrame(placeAtEntrance);
+      stage = "arriving";
+      requestAnimationFrame(() => {
+        placeAtEntrance();
+        staff.style.left = `${position.x - 85}px`;
+        staff.style.top = `${position.y - 25}px`;
+        setTimeout(() => {
+          stage = "greeting";
+          renderHud();
+          openOverlay("greeting");
+        }, 1000);
+      });
     } else {
       renderPlayer();
       updateNearbyAction();
@@ -638,5 +718,22 @@ export function initializeRestaurant(app) {
   }
 
   requestAnimationFrame(movementLoop);
-  return { start, closeOverlay };
+  function requestExit() {
+    if (["arriving", "greeting"].includes(stage)) return false;
+    if (!orderedItem || stage === "complete") return true;
+    if (exitReminderActive) return false;
+    exitReminderActive = true;
+    pressedDirections.clear();
+    staff.style.left = `${Math.max(35, position.x - 85)}px`;
+    staff.style.top = `${Math.max(40, position.y - 25)}px`;
+    staffBubble.style.setProperty("--bubble-x", `${Math.max(20, Math.min(room.clientWidth - 380, position.x - 330))}px`);
+    staffBubble.style.setProperty("--bubble-y", `${Math.max(35, position.y - 90)}px`);
+    setTimeout(() => {
+      staffBubble.innerHTML = bilingualLine({ ja: "お客様、まだお会計がお済みではありません。レジでお支払いをお願いします。", en: "" }, { compact: true });
+      staffBubble.hidden = false;
+    }, 850);
+    setTimeout(() => { exitReminderActive = false; sendStaffBack(0); }, 5000);
+    return false;
+  }
+  return { start, closeOverlay, requestExit };
 }
