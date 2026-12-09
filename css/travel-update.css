@@ -21,3 +21,10 @@
 @keyframes hotel-key-handoff{from{opacity:0;transform:translateY(-20px) rotate(-8deg);}to{opacity:1;transform:none;}}
 .inventory-document{grid-column:1/-1;text-align:center;}.inventory-document>p{font-size:.8rem;line-height:1.5;}.inventory-confirm:has(.inventory-document){display:grid;}
 @media(prefers-reduced-motion:reduce){.day-phase-veil{transition:none;}.hotel-key-delivery .travel-room-card{animation:none;}}
+
+/* A persistent canvas avoids asynchronous CSS-mask image swaps on phones. */
+.day-phase-veil[data-lighting-renderer="canvas"]{background-color:transparent!important;mask-image:none!important;}
+.night-light-canvas{display:block;width:100%;height:100%;pointer-events:none;}
+@media(pointer:coarse),(max-width:64rem){
+  #app[data-day-phase="night"] :is(.facade-window,.street-lamp-bulb,.street-night-glow,[data-traffic-axis]){filter:none!important;}
+}

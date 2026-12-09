@@ -1,9 +1,9 @@
-import { initializeUI } from "./ui.js?v=touch-67";
+import { initializeUI } from "./ui.js?v=night-69";
 import { initializeStreetDecor } from './street-decor.js?v=tasks-64';
 import {initializeNeighborhood} from './neighborhood.js?v=tasks-64';
 import { initializeBuildingFacades } from './building-facades.js?v=lights-38';
 import {initializeLocale} from './locale-core.js?v=stay-36';
-import {initializeNightLighting} from './night-lighting.js?v=lights-39';
+import {initializeNightLighting} from './night-lighting.js?v=night-69';
 import {initializeBackgroundMusic} from './background-music.js?v=music-62';
 import {initializeHoverEnglish} from './hover-english.js?v=gloss-61';
 import {initializePhraseCollection} from './phrase-collection.js?v=collection-57';

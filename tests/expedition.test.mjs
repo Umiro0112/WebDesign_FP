@@ -34,3 +34,11 @@ winner.restartJourney('German');assert.equal(winner.snapshot().money,1000);asser
 const follower=createPlayerState({now:()=>time});follower.acceptExternal(p.snapshot());const sharedElapsed=follower.snapshot().journey.elapsed;
 follower.stopJourney();p.acceptExternal(follower.snapshot());time+=600000;p.sync();near(p.snapshot().journey.elapsed,sharedElapsed);assert.equal(p.snapshot().journey.active,false);
 console.log('Expedition passed: five spring profiles, 80/24 daily depletion, night multipliers, background catch-up, exit/resume, both failures, two-meal 21-day survival, victory, endless mode and restart.');
+
+// Background tabs can deliver a more recent save with an older game clock.
+const live=createPlayerState({now:()=>time});live.restartJourney('Chinese');live.tick(DAY_SECONDS*.6);
+const liveSave=structuredClone(live.snapshot()),late=structuredClone(liveSave);late.updatedAt+=1000;late.journey.elapsed=1;
+live.acceptExternal(late);near(live.snapshot().journey.elapsed,liveSave.journey.elapsed);
+live.restartJourney('Chinese');const restarted=live.snapshot();live.acceptExternal({...liveSave,updatedAt:restarted.updatedAt+2000});near(live.snapshot().journey.elapsed,0);
+const staleTab=createPlayerState({now:()=>time});staleTab.acceptExternal({...liveSave,updatedAt:restarted.updatedAt+3000});staleTab.acceptExternal(restarted);near(staleTab.snapshot().journey.elapsed,0);
+console.log('Cross-tab clock: delayed saves cannot rewind time or revive an older trip; explicit restarts still synchronize.');

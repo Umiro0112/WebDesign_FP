@@ -36,7 +36,7 @@ export function createPlayerState({ storage, now = () => Date.now() } = {}) {
   let saved;
   try { saved = JSON.parse(storage?.getItem(KEY) || "null"); } catch { /* New player. */ }
   const number = (value, fallback) => typeof value === "number" && Number.isFinite(value) ? value : fallback;
-  const initialJourney = () => ({ elapsed: 0, active: false, paused:false, pausedAt:null, status: "ready", language: "Japanese", lastAt: now(), acknowledged: false });
+  const initialJourney = () => ({ runStartedAt:0, elapsed: 0, active: false, paused:false, pausedAt:null, status: "ready", language: "Japanese", lastAt: now(), acknowledged: false });
   const journey = { ...initialJourney(), ...(saved?.journey || {}) };
   journey.elapsed = Math.max(0, number(journey.elapsed, 0)); journey.lastAt = number(journey.lastAt, now());
   const state = { money: Math.max(0, Math.floor(number(saved?.money, 1000))), fullness: clamp(number(saved?.fullness, 80)), mood: clamp(number(saved?.mood, 75)), rewards: saved?.rewards || {}, reads: saved?.reads || {}, journey, updatedAt:number(saved?.updatedAt,0) };
@@ -118,11 +118,17 @@ export function createPlayerState({ storage, now = () => Date.now() } = {}) {
   }
   return { snapshot: () => ({ ...state, journey: { ...state.journey } }), canAfford, afford, spend, purchase, reward, consume, change, canPlay, sync, beginSleep, finishSleep,
     cancelSleep(plan){if(pendingSleep===plan)pendingSleep=null;},
-    acceptExternal(value) { if (!value?.journey || !Number.isFinite(value.journey.elapsed) || !Number.isFinite(value.updatedAt) || !Number.isFinite(value.money) || !Number.isFinite(value.fullness) || !Number.isFinite(value.mood) || value.updatedAt < state.updatedAt) return; Object.assign(state, value, { money:Math.max(0,Math.floor(value.money)), fullness:clamp(value.fullness), mood:clamp(value.mood), journey:{ ...value.journey } }); emit(); },
+    acceptExternal(value) {
+      if (!value?.journey || !Number.isFinite(value.journey.elapsed) || !Number.isFinite(value.updatedAt) || !Number.isFinite(value.money) || !Number.isFinite(value.fullness) || !Number.isFinite(value.mood)) return;
+      const incomingRun=number(value.journey.runStartedAt,0),currentRun=number(state.journey.runStartedAt,0);
+      // A delayed background tab must not rewind this trip or overwrite a restart.
+      if(incomingRun<currentRun||incomingRun===currentRun&&(value.updatedAt<state.updatedAt||value.journey.elapsed<state.journey.elapsed))return;
+      Object.assign(state,value,{money:Math.max(0,Math.floor(value.money)),fullness:clamp(value.fullness),mood:clamp(value.mood),journey:{...value.journey,runStartedAt:incomingRun}});emit();
+    },
     startJourney(language) { sync(); if (["failed", "won"].includes(state.journey.status)) return false; state.journey.language = language; state.journey.status = state.journey.status === "endless" ? "endless" : "running"; state.journey.active = true; state.journey.lastAt = now(); persist(); emit(); return true; },
     setPaused(value) { if (!state.journey.active || !["running","endless"].includes(state.journey.status) || state.journey.paused === value) return false; if (value) { sync(); if (!state.journey.active) return false; state.journey.paused=true;state.journey.pausedAt=now(); } else { const duration=Math.max(0,now()-(state.journey.pausedAt??now()));for(const values of [state.rewards,state.reads])for(const key of Object.keys(values))values[key]+=duration;state.journey.paused=false;state.journey.pausedAt=null;state.journey.lastAt=now(); } persist();emit();return true; },
     stopJourney() { pendingSleep=null; state.journey.acknowledged = true; sync(); state.journey.active = false; state.journey.paused=false; state.journey.pausedAt=null; state.journey.acknowledged = true; persist(); emit(); },
-    restartJourney(language) { pendingSleep=null; Object.assign(state, { money:1000, fullness:80, mood:75, rewards:{}, reads:{}, journey:{ ...initialJourney(), language, status:"running", active:true } }); storage?.removeItem?.("neighborhood-item-inventory"); persist(); emit(); },
+    restartJourney(language) { pendingSleep=null; Object.assign(state, { money:1000, fullness:80, mood:75, rewards:{}, reads:{}, journey:{ ...initialJourney(), runStartedAt:Math.max(now(),number(state.journey.runStartedAt,0)+1), language, status:"running", active:true } }); storage?.removeItem?.("neighborhood-item-inventory"); persist(); emit(); },
     continueJourney() { if (state.journey.status !== "won") return false; state.journey.status = "endless"; state.journey.active = true; state.journey.acknowledged = true; state.journey.lastAt = now(); persist(); emit(); return true; },
     tick(seconds) { advance(seconds); persist(); emit(); },
     save: persist, subscribe(listener) { listeners.add(listener); listener({ ...state }); return () => listeners.delete(listener); }, setNotice(callback) { notice = callback; } };

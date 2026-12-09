@@ -1,10 +1,10 @@
 import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
-import { playerState } from "./player-state.js?v=tasks-64";
+import { playerState } from "./player-state.js?v=night-69";
 import {activeLanguage} from './locale-core.js?v=stay-36';
 import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
-import {initializeRestaurantGuest} from './restaurant-guest.js?v=guest-65';
+import {initializeRestaurantGuest} from './restaurant-guest.js?v=night-69';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;

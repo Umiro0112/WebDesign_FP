@@ -2,7 +2,7 @@ import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 import { karaokeReceptionQuiz } from "./karaoke-reception.js?v=tasks-64";
-import { playerState } from "./player-state.js?v=tasks-64";
+import { playerState } from "./player-state.js?v=night-69";
 import { gamePrice } from "./game-prices.js?v=pause-18";
 
 import { karaokeSongs as songs, songCover } from "./karaoke-songs.js?v=songs-40";

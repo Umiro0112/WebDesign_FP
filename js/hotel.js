@@ -1,7 +1,7 @@
 import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
-import { playerState } from "./player-state.js?v=tasks-64";
+import { playerState } from "./player-state.js?v=night-69";
 import { gamePrice } from "./game-prices.js?v=pause-18";
 import {sleepCopy,sleepOpacity,SLEEP_DURATION} from './hotel-sleep.js?v=sleep-22';
 import {normalizeReply} from './locale-core.js?v=stay-36';

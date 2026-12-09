@@ -1,5 +1,5 @@
 import {guestDialogue,restaurantGuestCopy} from './restaurant-guest-data.js?v=guest-65';
-import {playerState} from './player-state.js?v=tasks-64';
+import {playerState} from './player-state.js?v=night-69';
 export function initializeRestaurantGuest(app,{room,scene,getPosition,canChat,onClose}){
   const npc=document.createElement('div');npc.className='restaurant-local-guest';npc.dataset.restaurantGuest='';npc.setAttribute('aria-hidden','true');npc.innerHTML='<i></i>';room.append(npc);
   const prompt=document.createElement('button');prompt.className='restaurant-guest-prompt';prompt.type='button';prompt.innerHTML='<kbd>Space</kbd><span></span>';prompt.hidden=true;room.append(prompt);

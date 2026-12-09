@@ -1,6 +1,6 @@
 import { dialoguePracticeData } from "./dialogue-practice-data.js?v=20261203-8";
 import { readSavedPhrases, savePhrase } from "./lesson.js?v=collection-52";
-import { playerState } from "./player-state.js?v=tasks-64";
+import { playerState } from "./player-state.js?v=night-69";
 import {localizedPractice} from './locale-practice.js?v=stay-36';
 import {localeCodes,normalizeReply,L} from './locale-core.js?v=stay-36';
 import {guestNameReply} from './locale-answers.js?v=stay-36';
