@@ -1,3 +1,4 @@
+import {nearestFreePosition} from './safe-position.js?v=unstuck-74';
 import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
@@ -208,8 +209,16 @@ export function initializeRestaurant(app) {
     });
   }
 
+  function recoverFreePosition(){
+    if(!canMove()||app.dataset.gamePaused==='true'||!room.clientWidth)return;
+    guest.update();
+    const safe=nearestFreePosition(position,{blocked:isBlocked,width:room.clientWidth,height:room.clientHeight});
+    if(safe&&(safe.x!==position.x||safe.y!==position.y)){position=safe;renderPlayer();}
+  }
+
   function moveBy(deltaX, deltaY) {
     if (!canMove()) return;
+    recoverFreePosition();
     const nextX = { x: position.x + deltaX, y: position.y };
     const nextY = { x: position.x, y: position.y + deltaY };
     if (deltaX && !isBlocked(nextX)) position.x = nextX.x;
@@ -529,9 +538,10 @@ export function initializeRestaurant(app) {
     foodAction.hidden = true;
     player.classList.remove("is-seated");
     position = {
-      x: Math.min(room.clientWidth - 45, selectedTable.offsetLeft + selectedTable.offsetWidth + 42),
-      y: selectedTable.offsetTop + selectedTable.offsetHeight / 2,
+      x: selectedTable.offsetLeft + selectedTable.offsetWidth / 2,
+      y: Math.min(room.clientHeight-45,selectedTable.offsetTop+selectedTable.offsetHeight+42),
     };
+    recoverFreePosition();
     renderPlayer();
     renderHud();
     updateNearbyAction();
@@ -615,6 +625,7 @@ export function initializeRestaurant(app) {
   function movementLoop(time) {
     const elapsed = Math.min((time - previousMoveTime) / 1000 || 0, .04);
     previousMoveTime = time;
+    recoverFreePosition();
     if (canMove() && pressedDirections.size) {
       const vector = [...pressedDirections].reduce((result, direction) => ({
         x: result.x + VECTORS[direction].x,
