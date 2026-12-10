@@ -444,3 +444,5 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .menu-item-copy > strong { cursor: help; }
 .menu-item-romaji { display: none; position: absolute; top: 100%; left: 0; z-index: 12; width: max-content; max-width: 15rem; border: 1px solid #b89c73; border-radius: .3rem; background: #fff9e9; padding: .25rem .4rem; color: #61422d; font-size: .72rem; font-weight: 400; box-shadow: 0 .15rem .3rem #0002; }
 .menu-item-copy:hover .menu-item-romaji, .menu-item-copy:focus-within .menu-item-romaji { display: block; }
+
+.menu-item-art.regional-menu-art{background:none;image-rendering:auto;}

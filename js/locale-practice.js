@@ -1,3 +1,4 @@
+import {restaurantFor} from './restaurant-regions.js?v=regional-77';
 import {L} from './locale-core.js?v=stay-36';
 import {dialoguePracticeData} from './dialogue-practice-data.js?v=20261203-8';
 const chineseParts={
@@ -12,6 +13,11 @@ export function localizedPractice(venue,language){
   const config=JSON.parse(JSON.stringify(source));
   const convert=value=>{if(Array.isArray(value))return value.map(convert);if(value&&typeof value==='object'){for(const key of Object.keys(value))value[key]=typeof value[key]==='string'&&['ja','name','answer','meaning'].includes(key)?L(value[key],language):convert(value[key]);}return value;};
   convert(config);
+  if(venue==='restaurant'){
+    const {items}=restaurantFor(language);
+    config.branch.options[0].en=items[0].en+", please.";
+    config.steps[0].staff.en="I recommend the "+items[1].en.toLowerCase()+".";
+  }
   config.steps.forEach((step,i)=>{
     if(step.type==='build'){
       const words=step.answer.split(/\s+/),parts=[];

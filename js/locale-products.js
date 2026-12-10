@@ -1,3 +1,4 @@
+import {registerRestaurantTranslations} from './restaurant-regions.js?v=regional-77';
 import {restaurantMenu} from './restaurant-menu.js?v=pause-18';
 import {marketProducts} from './market-data.js?v=pause-18';
 import {venueProducts} from './venue-data.js?v=pause-18';
@@ -105,4 +106,5 @@ export function registerProducts(register){
     const brief=category==='medicine'?['Consulta en farmacia','Conseil en pharmacie','In der Apotheke nachfragen','请咨询药师']:category==='food'?['Listo para llevar','À emporter','Für unterwegs','便携食品']:category==='drink'?['Listo para tomar','Prêt à boire','Trinkfertig','即饮饮品']:descriptions[category]||descriptions.daily;
     if(item.description)register(item.description,brief);if(item.descriptionEn)register(item.descriptionEn,desc);
   }
+  registerRestaurantTranslations(register);
 }

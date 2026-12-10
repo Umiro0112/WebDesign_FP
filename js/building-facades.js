@@ -1,11 +1,12 @@
+import {restaurantFor} from './restaurant-regions.js?v=regional-77';
 // Small reusable vector storefronts: local architectural cues, no image assets.
 const places={restaurant:[520,348,1],market:[546,273,0],bookstore:[286,429,2],pharmacy:[546,273,1],cafe:[293,390,2],karaoke:[299,449,2],'shopping-mall':[624,312,1],hotel:[312,468,3],station:[611,261,0]};
 const themes={
   Japanese:{locale:'ja',enter:'入る',wall:'#ded6c2',trim:'#655a49',roof:'#69736c',glass:'#a3b8b0',accent:'#805144',labels:['一番ラーメン','722','青空書房','さくら薬局','喫茶ひなた','カラオケ星空','ひかりモール','ホテル青葉','青葉駅']},
-  Spanish:{locale:'es',enter:'Entrar',wall:'#ead8b4',trim:'#96745b',roof:'#b96f51',glass:'#9db9b1',accent:'#9a5749',labels:['RESTAURANTE','ALIMENTACIÓN','LIBRERÍA','FARMACIA','CAFÉ','KARAOKE','CENTRO COMERCIAL','HOTEL','ESTACIÓN']},
-  French:{locale:'fr',enter:'Entrer',wall:'#e2dac8',trim:'#827b69',roof:'#75818a',glass:'#a4bab9',accent:'#4d7063',labels:['RESTAURANT','ÉPICERIE','LIBRAIRIE','PHARMACIE','CAFÉ','KARAOKÉ','CENTRE COMMERCIAL','HÔTEL','GARE']},
-  German:{locale:'de',enter:'Betreten',wall:'#ddd2be',trim:'#786953',roof:'#9a6453',glass:'#a6bbb3',accent:'#5d7868',labels:['RESTAURANT','MINIMARKT','BUCHHANDLUNG','APOTHEKE','CAFÉ','KARAOKE-BAR','EINKAUFSZENTRUM','HOTEL','BAHNHOF']},
-  Chinese:{locale:'zh',enter:'进入',wall:'#d4d8d0',trim:'#65746e',roof:'#78857e',glass:'#91b6be',accent:'#a65243',labels:['一番拉面','便利店','青空书店','药房','咖啡馆','星空KTV','购物中心','青叶酒店','青叶站']}
+  Spanish:{locale:'es',enter:'Entrar',wall:'#ead8b4',trim:'#96745b',roof:'#b96f51',glass:'#9db9b1',accent:'#9a5749',labels:[restaurantFor('Spanish').name,'ALIMENTACIÓN','LIBRERÍA','FARMACIA','CAFÉ','KARAOKE','CENTRO COMERCIAL','HOTEL','ESTACIÓN']},
+  French:{locale:'fr',enter:'Entrer',wall:'#e2dac8',trim:'#827b69',roof:'#75818a',glass:'#a4bab9',accent:'#4d7063',labels:[restaurantFor('French').name,'ÉPICERIE','LIBRAIRIE','PHARMACIE','CAFÉ','KARAOKÉ','CENTRE COMMERCIAL','HÔTEL','GARE']},
+  German:{locale:'de',enter:'Betreten',wall:'#ddd2be',trim:'#786953',roof:'#9a6453',glass:'#a6bbb3',accent:'#5d7868',labels:[restaurantFor('German').name,'MINIMARKT','BUCHHANDLUNG','APOTHEKE','CAFÉ','KARAOKE-BAR','EINKAUFSZENTRUM','HOTEL','BAHNHOF']},
+  Chinese:{locale:'zh',enter:'进入',wall:'#d4d8d0',trim:'#65746e',roof:'#78857e',glass:'#91b6be',accent:'#a65243',labels:[restaurantFor('Chinese').name,'便利店','青空书店','药房','咖啡馆','星空KTV','购物中心','青叶酒店','青叶站']}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const box=(x,y,w,h,fill,stroke='#655f50',rx=1)=>`<rect x="${x}" y="${y}" width="${Math.max(1,w)}" height="${Math.max(1,h)}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;

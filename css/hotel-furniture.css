@@ -16,7 +16,7 @@
 .bed-duvet{position:absolute;inset:29% 0 0;border:1px solid #c9c4b4;border-radius:.2rem .2rem .5rem .5rem;background:repeating-linear-gradient(90deg,#eeece1 0 20%,#e5e2d7 21% 22%);box-shadow:inset 0 .7rem #fffdf1,inset -.4rem -.45rem #d7d2c4;}
 .bed-duvet i{position:absolute;top:10%;left:8%;width:82%;border-top:1px solid #c8c3b6;}
 .bed-runner{position:absolute;left:-1%;right:-1%;bottom:12%;height:15%;border-block:2px solid #658078;background:repeating-linear-gradient(90deg,#8caaa0 0 20px,#96b1a8 21px 24px);box-shadow:0 .2rem #0002;}
-#app .hotel-bed-action{z-index:6;bottom:20%;}
+#app .hotel-bed-action{z-index:6;left:50%;bottom:20%;transform:translateX(-50%);min-width:max-content;width:auto;padding:.5rem .7rem;border-radius:.7rem;white-space:nowrap;}
 #app .hotel-elevator{left:10%;top:12%;width:clamp(6.5rem,12vw,10rem);height:clamp(9rem,29vh,14rem);border:5px solid #666e6d;border-top-width:1.6rem;border-bottom-width:.5rem;border-radius:.3rem;background:#344744;box-shadow:.4rem .4rem #0002;}
 #app .hotel-elevator>b{top:-1.4rem;left:calc(50% - 1.6rem);width:3.2rem;height:1.1rem;font:700 .65rem monospace;}
 .lift-doors{position:absolute;inset:0;display:flex;gap:3px;background:#263735;}

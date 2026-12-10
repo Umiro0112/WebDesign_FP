@@ -2,7 +2,7 @@ import {nearestFreePosition} from './safe-position.js?v=unstuck-74';
 import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
+import {restaurantFor,regionalDishArt} from "./restaurant-regions.js?v=regional-77";
 import { playerState, stateLabels } from "./player-state.js?v=comfort-76";
 import {activeLanguage} from './locale-core.js?v=stay-36';
 import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
@@ -73,8 +73,8 @@ function levenshtein(first, second) {
 export function findMenuItem(value,language=activeLanguage()) {
   const query = normalize(value);
   if (!query) return null;
-  const candidates = restaurantMenu.flatMap((item) =>
-    localizedOrderAliases(item,language).map((name) => ({ item, value: normalize(name) })),
+  const candidates = restaurantFor(language).items.flatMap((item) =>
+    (item.regional ? [item.ja,item.en,...item.aliases] : localizedOrderAliases(item,language)).map((name) => ({ item, value: normalize(name) })),
   );
   const exact = candidates.find(({value:candidate})=>candidate===query)||candidates.filter(({value:candidate})=>candidate.length >= (language==='Chinese'?2:3)&&query.includes(candidate)).sort((a,b)=>b.value.length-a.value.length)[0];
   if (exact) return exact.item;
@@ -344,14 +344,14 @@ export function initializeRestaurant(app) {
   }
 
   function menuItemsMarkup() {
-    const isJapanese = menuLanguage === "ja";
-    return menuCategories.map((category) => `
-      <section class="menu-section">
-        <h3><span>${isJapanese ? category.ja : category.en}</span><small>${isJapanese ? category.en : category.ja}</small></h3>
+    const {categories,items} = restaurantFor(activeLanguage());
+    return categories.map((category) => `
+      <section class="menu-section" data-locale-ignore>
+        <h3><span>${category.ja}</span></h3>
         <ul class="menu-list">
-          ${restaurantMenu.filter((item) => item.category === category.id).map((item) => {
+          ${items.filter((item) => item.category === category.id).map((item) => {
             const column = item.sprite % 4, row = Math.floor(item.sprite / 4);
-            return `<li class="menu-item"><span class="menu-item-art" role="img" aria-label="${item.ja}" style="--sprite-x:${column * 100 / 3}%;--sprite-y:${row * 100 / 3}%"></span><span class="menu-item-copy"><strong lang="ja">${item.ja}</strong><span class="menu-item-romaji">${item.romaji}</span></span><b>¥${item.price.toLocaleString("en-US")}</b></li>`;
+            return `<li class="menu-item">${item.regional ? regionalDishArt(item) : `<span class="menu-item-art" role="img" aria-label="${item.ja}" style="--sprite-x:${column * 100 / 3}%;--sprite-y:${row * 100 / 3}%"></span>`}<span class="menu-item-copy"><strong>${item.ja}</strong><span class="menu-item-romaji">${item.romaji}</span></span><b>◈${item.price.toLocaleString("en-US")}</b></li>`;
           }).join("")}
         </ul>
       </section>`).join("");
@@ -383,11 +383,10 @@ export function initializeRestaurant(app) {
   }
 
   function renderServicePanel() {
-    const isJapanese = menuLanguage === "ja";
     modalContent.innerHTML = `
       <div class="restaurant-service-layout">
         <section class="restaurant-menu-pane">
-          <header class="restaurant-modal-header"><div><p class="eyebrow">お品書き</p><h2 id="restaurant-modal-title">メニュー</h2></div></header>
+          <header class="restaurant-modal-header"><div><p class="eyebrow" data-locale-ignore>${restaurantFor(activeLanguage()).name}</p><h2 id="restaurant-modal-title">メニュー</h2></div></header>
           <div class="menu-grid">${menuItemsMarkup()}</div>
         </section>
         <section class="restaurant-dialogue-pane">${dialoguePaneMarkup()}</section>
