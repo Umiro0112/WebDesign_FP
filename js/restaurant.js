@@ -295,6 +295,16 @@ export function initializeRestaurant(app) {
     if (!overlay.hidden) hud.classList.add("is-hidden");
   }
 
+  function anchorStaffBubble(){
+    if(staffBubble.hidden||!isActive())return;
+    const r=room.getBoundingClientRect(),person=staff.getBoundingClientRect();
+    const width=staffBubble.offsetWidth,height=staffBubble.offsetHeight;
+    const left=Math.max(8,Math.min(room.clientWidth-width-8,person.left-r.left+person.width/2-width/2));
+    const above=person.top-r.top-height-12;
+    const top=above>=8?above:Math.min(room.clientHeight-height-8,person.bottom-r.top+12);
+    staffBubble.style.left=`${left}px`;staffBubble.style.top=`${Math.max(8,top)}px`;
+  }
+
   function setBubble(key) {
     if (!key) {
       staffBubble.hidden = true;
@@ -302,6 +312,7 @@ export function initializeRestaurant(app) {
     }
     staffBubble.innerHTML = bilingualLine(lines[key], { compact: true });
     staffBubble.hidden = !overlay.hidden;
+    anchorStaffBubble();
   }
 
   function positionServiceElements() {
@@ -603,7 +614,8 @@ export function initializeRestaurant(app) {
       paymentProcessing = false;
       setBubble("goodbye");
       renderHud();
-      modalContent.innerHTML = `<div class="payment-dialog payment-complete">${bilingualLine(lines.goodbye, { id: "restaurant-modal-title" })}<div class="payment-result" aria-label="Paid with ${method.en}"><strong aria-hidden="true">✓</strong></div></div>`;
+      modalContent.innerHTML = `<div class="payment-dialog payment-complete"><div class="payment-result" aria-label="Paid with ${method.en}"><strong aria-hidden="true">✓</strong></div></div>`;
+      closeOverlay();
     }, 1_250);
   }
 
@@ -626,6 +638,7 @@ export function initializeRestaurant(app) {
     const elapsed = Math.min((time - previousMoveTime) / 1000 || 0, .04);
     previousMoveTime = time;
     recoverFreePosition();
+    anchorStaffBubble();
     if (canMove() && pressedDirections.size) {
       const vector = [...pressedDirections].reduce((result, direction) => ({
         x: result.x + VECTORS[direction].x,
