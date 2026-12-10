@@ -1,20 +1,20 @@
 import {createTripLoading} from './trip-loading.js?v=trip-72';
-import { initializeGame } from "./game.js?v=scale-83";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=scale-83";
-import { initializeInventory } from "./inventory.js?v=scale-83";
-import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=mobile-70";
-import { initializeHotel } from "./hotel.js?v=scale-83";
-import { initializeKaraoke } from "./karaoke.js?v=scale-83";
-import { initializeMall } from "./mall.js?v=scale-83";
-import { readSavedPhrases } from "./lesson.js?v=scale-83";
-import {decorateSavedCard} from './phrase-collection.js?v=scale-83';
-import { initializeMarket } from "./market.js?v=scale-83";
-import { initializeRestaurant } from "./restaurant.js?v=scale-83";
-import { initializeStation } from "./station.js?v=scale-83";
-import { initializeVenue } from "./venue.js?v=scale-83";
+import { initializeGame } from "./game.js?v=neighbors-88";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=neighbors-88";
+import { initializeInventory } from "./inventory.js?v=neighbors-88";
+import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=neighbors-88";
+import { initializeHotel } from "./hotel.js?v=neighbors-88";
+import { initializeKaraoke } from "./karaoke.js?v=neighbors-88";
+import { initializeMall } from "./mall.js?v=neighbors-88";
+import { readSavedPhrases } from "./lesson.js?v=neighbors-88";
+import {decorateSavedCard} from './phrase-collection.js?v=neighbors-88';
+import { initializeMarket } from "./market.js?v=neighbors-88";
+import { initializeRestaurant } from "./restaurant.js?v=neighbors-88";
+import { initializeStation } from "./station.js?v=neighbors-88";
+import { initializeVenue } from "./venue.js?v=neighbors-88";
 import { initializePlayerHUD, playerState } from "./player-state.js?v=comfort-76";
 import { initializeExpeditionUI } from "./expedition-ui.js?v=comfort-76";
-import { initializePasserby } from "./passerby.js?v=scale-83";
+import { initializePasserby } from "./passerby.js?v=neighbors-88";
 
 const screenNames = ["welcome", "language", "game"];
 

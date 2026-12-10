@@ -2,11 +2,11 @@ import {nearestFreePosition} from './safe-position.js?v=unstuck-74';
 import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import {restaurantFor,regionalDishArt} from "./restaurant-regions.js?v=scale-83";
+import {restaurantFor,regionalDishArt} from "./restaurant-regions.js?v=neighbors-88";
 import { playerState, stateLabels } from "./player-state.js?v=comfort-76";
-import {activeLanguage} from './locale-core.js?v=scale-83';
-import {localizedOrderAliases} from './locale-answers.js?v=scale-83';
-import {initializeRestaurantGuest} from './restaurant-guest.js?v=scale-83';
+import {activeLanguage} from './locale-core.js?v=neighbors-88';
+import {localizedOrderAliases} from './locale-answers.js?v=neighbors-88';
+import {initializeRestaurantGuest} from './restaurant-guest.js?v=neighbors-88';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
@@ -297,7 +297,7 @@ export function initializeRestaurant(app) {
 
   function anchorStaffBubble(){
     if(staffBubble.hidden||!isActive())return;
-    const r=room.getBoundingClientRect(),person=staff.getBoundingClientRect();
+    const r=room.getBoundingClientRect(),person=(staff.querySelector('.npc-avatar-art')||staff).getBoundingClientRect();
     const width=staffBubble.offsetWidth,height=staffBubble.offsetHeight;
     const left=Math.max(8,Math.min(room.clientWidth-width-8,person.left-r.left+person.width/2-width/2));
     const above=person.top-r.top-height-12;

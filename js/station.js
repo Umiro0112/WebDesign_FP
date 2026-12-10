@@ -3,7 +3,7 @@ import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 import { playerState } from "./player-state.js?v=comfort-76";
 import { gamePrice } from "./game-prices.js?v=pause-18";
-import {L,activeLanguage} from './locale-core.js?v=scale-83';
+import {L,activeLanguage} from './locale-core.js?v=neighbors-88';
 import {stationText,stationPayments,renderTicketScreen} from './station-ui.js?v=station-29';
 
 const MOVE_SPEED = 188;

@@ -1,5 +1,5 @@
-import {activeLanguage,normalizeReply} from './locale-core.js?v=scale-83';
-import {parseKaraokeReply,karaokeSentence} from './locale-answers.js?v=scale-83';
+import {activeLanguage,normalizeReply} from './locale-core.js?v=neighbors-88';
+import {parseKaraokeReply,karaokeSentence} from './locale-answers.js?v=neighbors-88';
 const normalize = (value) => String(value).normalize("NFKC").toLowerCase().replace(/[\s。、,.!?！？ー-]/g, "");
 export function matchKaraokeAnswer(value, kind,language='Japanese') {
   if(language!=='Japanese')return parseKaraokeReply(value,kind,language);

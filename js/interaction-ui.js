@@ -70,7 +70,8 @@ export function initializeInteriorDialogueTriggers(app, { onTalk }) {
     prompt.hidden = Math.hypot(point.x - nearestX, point.y - nearestY) > 130;
     if (!prompt.hidden) {
       prompt.style.left = `${point.x - roomRect.left}px`;
-      prompt.style.top = `${playerRect.top - roomRect.top - 8}px`;
+      const head=(player.querySelector('.player-avatar-art')||player).getBoundingClientRect();
+      prompt.style.top = `${Math.max(prompt.offsetHeight+8,head.top-roomRect.top-8)}px`;
     }
   }
   function updateAll() { configs.forEach(update); }
@@ -132,7 +133,8 @@ export function initializeInteriorExits(app, { onExit }) {
     prompt.hidden = Math.hypot(point.x - nearestX, point.y - nearestY) > 90;
     if (!prompt.hidden) {
       prompt.style.left = `${point.x - roomRect.left}px`;
-      prompt.style.top = `${playerRect.top - roomRect.top - 8}px`;
+      const head=(player.querySelector('.player-avatar-art')||player).getBoundingClientRect();
+      prompt.style.top = `${Math.max(prompt.offsetHeight+8,head.top-roomRect.top-8)}px`;
     }
   }
 

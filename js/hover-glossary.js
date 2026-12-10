@@ -1,8 +1,8 @@
-import {bookTitleGlosses} from './book-glosses.js?v=scale-83';
-import {marketFor} from './market-regions.js?v=scale-83';
-import {restaurantFor} from './restaurant-regions.js?v=scale-83';
+import {bookTitleGlosses} from './book-glosses.js?v=neighbors-88';
+import {marketFor} from './market-regions.js?v=neighbors-88';
+import {restaurantFor} from './restaurant-regions.js?v=neighbors-88';
 import {vocabulary} from './hover-vocabulary.js?v=context-51';
-import {L} from './locale-core.js?v=scale-83';
+import {L} from './locale-core.js?v=neighbors-88';
 import {reviewedAt,reviewedMeaning,clauseAt} from './hover-context.js?v=context-51';
 const languages=['Japanese','Spanish','French','German','Chinese'];
 export const languageCode={Japanese:'ja',Spanish:'es',French:'fr',German:'de',Chinese:'zh-CN'};

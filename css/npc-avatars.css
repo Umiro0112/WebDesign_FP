@@ -1,0 +1,29 @@
+/* Keep existing actor boxes and paths; replace their circular badges with people. */
+#app .npc-figure{background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
+#app .npc-figure>.npc-avatar-body{position:relative;display:block;border:0!important;border-radius:0;background:none!important;box-shadow:none;overflow:visible;}
+.npc-avatar-art{position:absolute;bottom:-4px;left:50%;width:calc(var(--npc-height,104px) * .8);height:var(--npc-height,104px);max-width:none;transform:translateX(-50%);pointer-events:none;overflow:visible;filter:drop-shadow(0 1px 1px #2b392d30);}
+#app .restaurant-local-guest>i{display:none;}
+#app .restaurant-local-guest>.npc-avatar-body,#app [data-mall-staff]>.npc-avatar-body,#app .karaoke-counter-host>.npc-avatar-body{width:100%;height:100%;}
+#app .passerby.npc-figure>.npc-avatar-body{--npc-height:84px;animation:none;}
+#app .market-staff.npc-figure,#app .station-staff.npc-figure,#app .hotel-staff.npc-figure,#app .venue-staff.npc-figure,#app .restaurant-staff.npc-figure{transform:none;}
+#app .restaurant-staff.npc-figure.is-placing{transform:translate(.8rem,.8rem) rotate(8deg);}
+.npc-face,.npc-fringe{opacity:var(--npc-face-opacity,1);}
+.npc-back-hair{opacity:var(--npc-back-opacity,0);}
+[data-npc-facing="up"]{--npc-face-opacity:0;--npc-back-opacity:1;}
+[data-npc-facing="left"]>.npc-avatar-body>.npc-avatar-art{transform:translateX(-50%) scaleX(-1);}
+.npc-leg-left{transform-origin:25px 57px;animation:var(--npc-left-gait,none);}
+.npc-leg-right{transform-origin:39px 57px;animation:var(--npc-right-gait,none);}
+.npc-upper{animation:var(--npc-bob,none);}
+.npc-is-moving,.npc-figure.is-walking{--npc-left-gait:traveler-step .32s ease-in-out infinite alternate;--npc-right-gait:traveler-step .32s ease-in-out infinite alternate-reverse;--npc-bob:traveler-bob .32s ease-in-out infinite alternate;}
+#app[data-game-paused="true"] .npc-figure *{animation-play-state:paused!important;}
+.karaoke-counter-host{position:absolute;top:.8rem;left:72%;width:26px;height:35px;z-index:1;pointer-events:none;--npc-height:90px;}
+@media(max-width:600px){.npc-figure{--npc-height:86px;}#app .passerby.npc-figure>.npc-avatar-body{--npc-height:76px;}.karaoke-counter-host{--npc-height:80px;}}
+@media(orientation:landscape) and (max-height:500px){.npc-figure{--npc-height:78px;}#app .passerby.npc-figure>.npc-avatar-body{--npc-height:72px;}.karaoke-counter-host{--npc-height:72px;}}
+@media(prefers-reduced-motion:reduce){.npc-figure{--npc-left-gait:none!important;--npc-right-gait:none!important;--npc-bob:none!important;}}
+
+/* Service-counter attendants are seen from the waist up, behind the worktop. */
+.venue-cafe .npc-figure .npc-avatar-art,[data-mall-staff] .npc-avatar-art,.karaoke-counter-host .npc-avatar-art{bottom:calc(-4px - var(--npc-height,104px) * .25);clip-path:inset(0 0 25% 0);}
+@media(max-width:600px){#app .venue-pharmacy .venue-staff.npc-figure{left:auto;right:4%;}}
+/* The pharmacist stands on the floor behind the checkout, rather than on it. */
+#app .venue-pharmacy .venue-staff.npc-figure{top:calc(77% - 2rem);}
+@media(max-width:600px){#app .venue-pharmacy .venue-staff.npc-figure{top:calc(77% - 4rem);}}

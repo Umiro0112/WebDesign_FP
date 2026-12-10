@@ -1,5 +1,5 @@
 import {venueProducts} from './venue-data.js?v=pause-18';
-import {L} from './locale-core.js?v=scale-83';
+import {L} from './locale-core.js?v=neighbors-88';
 export const bookPlaces={Japanese:['Tokyo','Japanese'],Spanish:['Madrid','Spanish'],French:['Paris','French'],German:['Berlin','German'],Chinese:['Beijing','Chinese']};
 export function bookEnglishTitle(book,language='Japanese'){
  const [city,tongue]=bookPlaces[language]||bookPlaces.Japanese;

@@ -1,23 +1,24 @@
 <!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Localization interaction review</title><style>.review-controls{position:fixed;left:8px;top:8px;z-index:3000;display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:#fff;border:1px solid #354d38;border-radius:8px;max-width:95vw}.review-controls button,.review-controls select{font:12px sans-serif;padding:5px}#review-result{max-width:260px;font:12px sans-serif}</style></head><body><nav class="review-controls" data-locale-ignore><select id="review-language"><option>Japanese</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option></select><select id="review-scene"></select><button id="review-practice">Practice</button><button id="review-desk">Reception</button><button id="review-concierge">Concierge</button><button id="review-quiz">Karaoke quiz</button><button id="review-reset">Reset test</button><output id="review-result"></output></nav><script type="module">
-import {initializePlayerAvatars} from '../js/player-avatar.js?v=scale-83';
-import {initializeLocale} from '../js/locale-core.js?v=scale-83';
+import {initializeNpcAvatars} from '../js/npc-avatars.js?v=neighbors-84';
+import {initializePlayerAvatars} from '../js/player-avatar.js?v=neighbors-88';
+import {initializeLocale} from '../js/locale-core.js?v=neighbors-88';
 import {initializeBackgroundMusic} from '../js/background-music.js?v=music-62';
-import {initializeHoverEnglish} from '../js/hover-english.js?v=scale-83';
-import {initializePhraseCollection} from '../js/phrase-collection.js?v=scale-83';
-import {initializeInteractionUI} from '../js/interaction-ui.js?v=mobile-70';
-import {initializeInventory} from '../js/inventory.js?v=scale-83';
+import {initializeHoverEnglish} from '../js/hover-english.js?v=neighbors-88';
+import {initializePhraseCollection} from '../js/phrase-collection.js?v=neighbors-88';
+import {initializeInteractionUI} from '../js/interaction-ui.js?v=neighbors-88';
+import {initializeInventory} from '../js/inventory.js?v=neighbors-88';
 import {playerState,initializePlayerHUD} from '../js/player-state.js?v=comfort-76';
-import {initializeDialoguePractice} from '../js/dialogue-practice.js?v=scale-83';
-import {initializeHotel} from '../js/hotel.js?v=scale-83';
-import {initializeMall} from '../js/mall.js?v=scale-83';
-import {initializeMarket} from '../js/market.js?v=scale-83';
-import {initializeRestaurant} from '../js/restaurant.js?v=scale-83';
-import {initializeVenue} from '../js/venue.js?v=scale-83';
-import {initializeKaraoke} from '../js/karaoke.js?v=scale-83';
-import {initializeStation} from '../js/station.js?v=scale-83';
-import {initializeGame} from '../js/game.js?v=scale-83';
-import {karaokeReceptionQuiz} from '../js/karaoke-reception.js?v=scale-83';
-import {initializeMallConcierge} from '../js/mall-concierge.js?v=scale-83';
+import {initializeDialoguePractice} from '../js/dialogue-practice.js?v=neighbors-88';
+import {initializeHotel} from '../js/hotel.js?v=neighbors-88';
+import {initializeMall} from '../js/mall.js?v=neighbors-88';
+import {initializeMarket} from '../js/market.js?v=neighbors-88';
+import {initializeRestaurant} from '../js/restaurant.js?v=neighbors-88';
+import {initializeVenue} from '../js/venue.js?v=neighbors-88';
+import {initializeKaraoke} from '../js/karaoke.js?v=neighbors-88';
+import {initializeStation} from '../js/station.js?v=neighbors-88';
+import {initializeGame} from '../js/game.js?v=neighbors-88';
+import {karaokeReceptionQuiz} from '../js/karaoke-reception.js?v=neighbors-88';
+import {initializeMallConcierge} from '../js/mall-concierge.js?v=neighbors-88';
 const source=new DOMParser().parseFromString(await(await fetch('../index.html',{cache:'no-store'})).text(),'text/html');
 for(const link of source.querySelectorAll('link[rel="stylesheet"]')){link.href=new URL(link.getAttribute('href'),new URL('../',location.href));document.head.append(link);}
 const app=source.querySelector('#app');document.body.append(app);initializePlayerAvatars(app);const language=document.querySelector('#review-language'),scene=document.querySelector('#review-scene');
@@ -39,5 +40,5 @@ document.querySelector('#review-reset').onclick=()=>{playerState.restartJourney(
 document.querySelector('#review-practice').onclick=()=>practice.start(scene.value);
 document.querySelector('#review-desk').onclick=()=>{scene.value='hotel';start();hotel.openDesk();};
 document.querySelector('#review-concierge').onclick=()=>{scene.value='shopping-mall';start();mall.openConcierge();};
-document.querySelector('#review-quiz').onclick=()=>{scene.value='karaoke';start();quizStage='party';quizOverlay.hidden=false;quiz.render();};start();initializeBackgroundMusic(app);initializeHoverEnglish(app);initializePhraseCollection(app);
+document.querySelector('#review-quiz').onclick=()=>{scene.value='karaoke';start();quizStage='party';quizOverlay.hidden=false;quiz.render();};start();initializeNpcAvatars(app);initializeBackgroundMusic(app);initializeHoverEnglish(app);initializePhraseCollection(app);
 </script></body></html>

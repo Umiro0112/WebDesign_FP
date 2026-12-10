@@ -1,5 +1,5 @@
 import {phraseRows} from './locale-phrases.js?v=stay-36';
-import {registerProducts} from './locale-products.js?v=scale-83';
+import {registerProducts} from './locale-products.js?v=neighbors-88';
 import {extraRows} from './locale-extra.js?v=stay-36';
 import {practiceRows} from './locale-practice-phrases.js?v=stay-36';
 export const localeCodes={Japanese:'ja',Spanish:'es',French:'fr',German:'de',Chinese:'zh'};

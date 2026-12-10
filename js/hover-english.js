@@ -1,5 +1,5 @@
-import {wordAt,addPhrases,localGloss,isEnglish} from './hover-glossary.js?v=scale-83';
-import {englishGloss} from './hover-translate.js?v=scale-83';
+import {wordAt,addPhrases,localGloss,isEnglish} from './hover-glossary.js?v=neighbors-88';
+import {englishGloss} from './hover-translate.js?v=neighbors-88';
 export function initializeHoverEnglish(app){
   const layer=document.createElement('div');layer.className='english-hover-layer';layer.setAttribute('popover','manual');layer.setAttribute('aria-hidden','true');
   const tooltip=document.createElement('div');tooltip.className='english-hover-tooltip';tooltip.lang='en';layer.append(tooltip);document.body.append(layer);

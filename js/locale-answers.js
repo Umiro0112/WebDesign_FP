@@ -1,4 +1,4 @@
-import {L,normalizeReply} from './locale-core.js?v=scale-83';
+import {L,normalizeReply} from './locale-core.js?v=neighbors-88';
 export const nameHints={Japanese:'ヒント：「〇〇です。」と答えてみましょう。',Spanish:'Por ejemplo: «Me llamo Alex».',French:'Par exemple : «Je m’appelle Alex».',German:'Zum Beispiel: „Ich heiße Alex.“',Chinese:'例如：“我叫小林。”'};
 export function guestNameReply(value,language){
   const text=String(value).normalize('NFKC').trim();

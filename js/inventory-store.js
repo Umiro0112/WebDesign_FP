@@ -1,4 +1,4 @@
-import {productById} from './catalog.js?v=scale-83';
+import {productById} from './catalog.js?v=neighbors-88';
 import {starterItemIds} from './travel-items.js?v=stay-36';
 export const INVENTORY_KEY='neighborhood-item-inventory';
 export function createInventoryStore(storage,lookup=productById){

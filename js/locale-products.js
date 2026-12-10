@@ -1,5 +1,5 @@
-import {registerMarketTranslations} from './market-regions.js?v=scale-83';
-import {registerRestaurantTranslations} from './restaurant-regions.js?v=scale-83';
+import {registerMarketTranslations} from './market-regions.js?v=neighbors-88';
+import {registerRestaurantTranslations} from './restaurant-regions.js?v=neighbors-88';
 import {restaurantMenu} from './restaurant-menu.js?v=pause-18';
 import {marketProducts} from './market-data.js?v=pause-18';
 import {venueProducts} from './venue-data.js?v=pause-18';

@@ -1,6 +1,6 @@
 import { playerState } from './player-state.js?v=comfort-76';
-import { savePhrase,readSavedPhrases } from './lesson.js?v=scale-83';
-import { passerbyCopy,passerbyProfile,normalizePasserby,acceptsThanks } from './passerby-data.js?v=scale-83';
+import { savePhrase,readSavedPhrases } from './lesson.js?v=neighbors-88';
+import { passerbyCopy,passerbyProfile,normalizePasserby,acceptsThanks } from './passerby-data.js?v=neighbors-88';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function initializePasserby(app,{close,onSaved}){
   const panel=app.querySelector('[data-panel="dialogue"]'),primary=panel.querySelector('[data-dialogue-primary]');

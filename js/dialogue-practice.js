@@ -1,9 +1,9 @@
 import { dialoguePracticeData } from "./dialogue-practice-data.js?v=20261203-8";
-import { readSavedPhrases, savePhrase } from "./lesson.js?v=scale-83";
+import { readSavedPhrases, savePhrase } from "./lesson.js?v=neighbors-88";
 import { playerState } from "./player-state.js?v=comfort-76";
-import {localizedPractice} from './locale-practice.js?v=scale-83';
-import {localeCodes,normalizeReply,L} from './locale-core.js?v=scale-83';
-import {guestNameReply} from './locale-answers.js?v=scale-83';
+import {localizedPractice} from './locale-practice.js?v=neighbors-88';
+import {localeCodes,normalizeReply,L} from './locale-core.js?v=neighbors-88';
+import {guestNameReply} from './locale-answers.js?v=neighbors-88';
 
 const retryLine = { ja: "すみません、もう一度お願いします。", en: "Sorry, one more time, please." };
 

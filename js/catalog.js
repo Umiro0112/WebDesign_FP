@@ -1,6 +1,6 @@
-import {bookEnglishTitle,bookEnglishDescription} from './book-glosses.js?v=scale-83';
-import {marketProductById} from './market-regions.js?v=scale-83';
-import {activeLanguage} from './locale-core.js?v=scale-83';
+import {bookEnglishTitle,bookEnglishDescription} from './book-glosses.js?v=neighbors-88';
+import {marketProductById} from './market-regions.js?v=neighbors-88';
+import {activeLanguage} from './locale-core.js?v=neighbors-88';
 import { marketProducts } from "./market-data.js?v=pause-18";
 import { mallProducts } from "./mall-data.js?v=pause-18";
 import { venueProducts } from "./venue-data.js?v=pause-18";
