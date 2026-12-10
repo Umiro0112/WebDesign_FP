@@ -1,4 +1,4 @@
-import { restaurantLessons } from "./language-data.js";
+import { restaurantLessons } from "./language-data.js?v=traveler-80";
 
 const STORAGE_KEY = "neighborhood-saved-phrases";
 let memoryPhrases = [];

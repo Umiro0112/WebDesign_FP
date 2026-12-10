@@ -1,5 +1,5 @@
-import {restaurantFor} from './restaurant-regions.js?v=regional-77';
-import {L} from './locale-core.js?v=stay-36';
+import {restaurantFor} from './restaurant-regions.js?v=traveler-80';
+import {L} from './locale-core.js?v=traveler-80';
 import {dialoguePracticeData} from './dialogue-practice-data.js?v=20261203-8';
 const chineseParts={
   'はい、お願いします。':['好的','，麻烦您。'],

@@ -1,5 +1,5 @@
-import {wordAt,addPhrases,localGloss,isEnglish} from './hover-glossary.js?v=context-51';
-import {englishGloss} from './hover-translate.js?v=context-51';
+import {wordAt,addPhrases,localGloss,isEnglish} from './hover-glossary.js?v=traveler-80';
+import {englishGloss} from './hover-translate.js?v=traveler-80';
 export function initializeHoverEnglish(app){
   const layer=document.createElement('div');layer.className='english-hover-layer';layer.setAttribute('popover','manual');layer.setAttribute('aria-hidden','true');
   const tooltip=document.createElement('div');tooltip.className='english-hover-tooltip';tooltip.lang='en';layer.append(tooltip);document.body.append(layer);
@@ -30,7 +30,9 @@ export function initializeHoverEnglish(app){
     const target=event.target,language=app.dataset.learningLanguage;
     if(!app.querySelector('[data-screen="game"].is-active')||!app.contains(target)||(target.closest('input,textarea,script,style,kbd,.menu-item-romaji')||target.closest('[lang]')?.getAttribute('lang')==='en')||!language){hide();return;}
     const found=hit(event.clientX,event.clientY,target);if(!found){hide();return;}
-    const word=wordAt(found.node.data,found.offset,language);if(!word||!/[\p{L}]/u.test(word.text)||isEnglish(word.text,language)){hide();return;}
+    const authored=found.node.parentElement.closest('[data-english-gloss]');
+    const text=found.node.data,trimmed=text.trim(),start=text.indexOf(trimmed);
+    const word=authored?{text:trimmed,start,end:start+trimmed.length,meaning:authored.dataset.englishGloss}:wordAt(text,found.offset,language);if(!word||!/[\p{L}]/u.test(word.text)||isEnglish(word.text,language)){hide();return;}
     const range=document.createRange();range.setStart(found.node,word.start);range.setEnd(found.node,word.end);
     const rects=[...range.getClientRects()];if(!rects.some(r=>event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom)){hide();return;}
     if(current?.node===found.node&&current.start===word.start&&current.language===language){lastPoint={x:event.clientX,y:event.clientY};position(lastPoint.x,lastPoint.y);return;}

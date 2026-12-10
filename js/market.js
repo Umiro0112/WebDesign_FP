@@ -1,8 +1,8 @@
-import {marketGuide} from './market-guide.js?v=mobile-70';
+import {marketGuide} from './market-guide.js?v=traveler-80';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import { marketFixtures, productsForFixture, productById } from "./market-data.js?v=pause-18";
-import { marketShelf, marketPackage } from "./market-shelf.js?v=market-13";
+import {marketFor,marketProductById} from './market-regions.js?v=traveler-80';
+import { marketShelf, marketPackage } from "./market-shelf.js?v=traveler-80";
 import { playerState } from "./player-state.js?v=comfort-76";
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
@@ -71,6 +71,9 @@ export function initializeMarket(app, { inventory, getLanguage }) {
 
   if (!scene || !room || !player || !overlay || !modalContent) return { start() {}, closeOverlay() { return false; }, isOverlayOpen() { return false; } };
 
+  const productById=id=>marketProductById(id,language());
+  const productsForFixture=id=>marketFor(language()).products.filter(p=>p.fixture===id);
+  function labelFixtures(){for(const fixture of fixtures){const data=marketFor(language()).fixtures.find(f=>f.id===fixture.dataset.marketFixture);fixture.querySelector('span').textContent=data.label;fixture.setAttribute('aria-label',data.label);}}
   function language() { return getLanguage?.() || "Japanese"; }
   function lineMarkup(line, id = "") {
     return `<div class="conversation-line"><h2${id ? ` id="${id}"` : ""} class="dialogue-primary" lang="${LOCALES[language()] || "ja"}">${line[language()] || line.Japanese}</h2><p class="dialogue-translation" lang="en">${line.en}</p></div>`;
@@ -142,7 +145,7 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   }
 
   function renderFixtureView() {
-    const fixture = marketFixtures.find((item) => item.id === selectedFixture);
+    const fixture = marketFor(language()).fixtures.find((item) => item.id === selectedFixture);
     const products = productsForFixture(selectedFixture);
     modalContent.innerHTML = marketShelf(fixture, products, cartCount());
   }
@@ -273,8 +276,8 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   });
 
   function start() {
+    labelFixtures();
     visitToken += 1; const token = visitToken; guiding = false; exitReminderActive = false; exitBubble.hidden = true; returnStaff();
-    fixtures.forEach((fixture) => { fixture.querySelector("span").textContent = marketFixtures.find((item) => item.id === fixture.dataset.marketFixture)?.label || ""; });
     requestAnimationFrame(() => { placeAtEntrance(); guiding = true; staff.style.left = `${position.x + 70}px`; staff.style.right = "auto"; staff.style.top = `${position.y - 30}px`; setTimeout(() => { guiding = false; if (token === visitToken && isActive()) openConsultation(); }, 850); });
   }
   requestAnimationFrame(movementLoop);
@@ -282,7 +285,7 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   function openConsultation() {
     overlayMode = "consultation"; overlay.hidden = false; pressedDirections.clear();
     const copy=marketGuide(app.dataset.learningLanguage);
-    modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue" data-locale-ignore><h2 class="dialogue-primary">${copy.hello}</h2><div class="concierge-choices">${marketFixtures.map((fixture,index) => `<button class="secondary-button" type="button" data-market-guide="${fixture.id}">${copy.requests[index]}</button>`).join("")}<button class="text-button" type="button" data-market-browse>${copy.browse}</button></div></section>`;
+    modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue" data-locale-ignore><h2 class="dialogue-primary">${copy.hello}</h2><div class="concierge-choices">${marketFor(language()).fixtures.map((fixture,index) => `<button class="secondary-button" type="button" data-market-guide="${fixture.id}">${copy.requests[index]}</button>`).join("")}<button class="text-button" type="button" data-market-browse>${copy.browse}</button></div></section>`;
   }
   function guideToFixture(id) {
     if (guiding) return;

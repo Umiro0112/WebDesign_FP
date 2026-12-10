@@ -1,9 +1,9 @@
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { mallProductById, mallStores, productsForMallStore } from "./mall-data.js?v=pause-18";
-import { initializeMallConcierge } from "./mall-concierge.js?v=comfort-76";
+import { initializeMallConcierge } from "./mall-concierge.js?v=traveler-80";
 import { playerState } from "./player-state.js?v=comfort-76";
-import {activeLanguage} from './locale-core.js?v=stay-36';
+import {activeLanguage} from './locale-core.js?v=traveler-80';
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 

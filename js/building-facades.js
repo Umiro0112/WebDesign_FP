@@ -1,4 +1,4 @@
-import {restaurantFor} from './restaurant-regions.js?v=regional-77';
+import {restaurantFor} from './restaurant-regions.js?v=traveler-80';
 // Small reusable vector storefronts: local architectural cues, no image assets.
 const places={restaurant:[520,348,1],market:[546,273,0],bookstore:[286,429,2],pharmacy:[546,273,1],cafe:[293,390,2],karaoke:[299,449,2],'shopping-mall':[624,312,1],hotel:[312,468,3],station:[611,261,0]};
 const themes={

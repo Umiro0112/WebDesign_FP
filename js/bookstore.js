@@ -1,8 +1,12 @@
+import {bookEnglishTitle,bookEnglishDescription} from './book-glosses.js?v=traveler-80';
+export {bookEnglishDescription} from './book-glosses.js?v=traveler-80';
+import {activeLanguage} from './locale-core.js?v=traveler-80';
 import { sceneTimeout as setTimeout } from "./scene-time.js?v=pause-18";
 import { venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
 import { playerState } from "./player-state.js?v=comfort-76";
 
-const cover = (book, color = "#739b86") => `<span class="book-cover" style="--book-color:${color}"><strong>${book.ja}</strong><span class="book-cover-art" aria-hidden="true"><i></i><i></i></span><span class="book-blurb">${book.description}</span></span>`;
+const titleGloss = book => bookEnglishTitle(book,activeLanguage());
+const cover = (book, color = "#739b86") => `<span class="book-cover" style="--book-color:${color}"><strong data-english-gloss="${titleGloss(book)}">${book.ja}</strong><span class="book-cover-art" aria-hidden="true"><i></i><i></i></span><span class="book-blurb" data-english-gloss="${bookEnglishDescription(book,activeLanguage())}">${book.description}</span></span>`;
 const say = (text) => `<div class="conversation-line"><h2 class="dialogue-primary" lang="ja">${text}</h2></div>`;
 
 export function initializeBookstore({ content, inventory, close, showToast, renderGuide }) {
@@ -11,7 +15,7 @@ export function initializeBookstore({ content, inventory, close, showToast, rend
   const total = () => cart.reduce((sum, item) => sum + venueProductById(item.productId).price * item.quantity, 0);
   function renderShelf(zone) {
     const products = productsForVenueZone("bookstore", zone.id);
-    content.innerHTML = `<section class="pharmacy-shelf-view bookstore-shelf"><header><h2>${zone.label}</h2><p>買い物かご　${count()}/10</p></header><div class="pharmacy-shelf-rows">${products.map((book) => `<section><h3>${book.ja}</h3><div class="book-stock-row">${Array.from({ length: 4 }, () => `<button type="button" class="pharmacy-stock-item book-stock-item" data-book-select="${book.id}">${cover(book, zone.color)}<span class="pharmacy-price-tag">${book.ja}<b>¥${book.price}</b></span><span class="pharmacy-hover-description">${book.descriptionEn}</span></button>`).join("")}</div></section>`).join("")}</div></section>`;
+    content.innerHTML = `<section class="pharmacy-shelf-view bookstore-shelf"><header><h2>${zone.label}</h2><p>買い物かご　${count()}/10</p></header><div class="pharmacy-shelf-rows">${products.map((book) => `<section><h3 data-english-gloss="${titleGloss(book)}">${book.ja}</h3><div class="book-stock-row">${Array.from({ length: 4 }, () => `<button type="button" class="pharmacy-stock-item book-stock-item" data-book-select="${book.id}">${cover(book, zone.color)}<span class="pharmacy-price-tag"><span data-english-gloss="${titleGloss(book)}">${book.ja}</span><b>¥${book.price}</b></span><span class="pharmacy-hover-description" lang="en" data-locale-ignore>${bookEnglishDescription(book,activeLanguage())}</span></button>`).join("")}</div></section>`).join("")}</div></section>`;
     stage = "shelf";
   }
   function renderCounter() {

@@ -27,7 +27,7 @@ for(const [i,language]of ['Spanish','French','German','Chinese'].entries()){
  const recommendation=guestDialogue(language,2,[0,1]).line;
  assert.ok(!/ramen|gyoza|拉面/i.test(recommendation));
  assert.ok(!/ramen|拉面/i.test(JSON.stringify(localizedPractice('restaurant',language))));
- const player=createPlayerState();player.restartJourney(language);player.change(-50,0);const before=player.snapshot().fullness;
+ const player=createPlayerState({now:()=>100000});player.restartJourney(language);player.change(-50,0);const before=player.snapshot().fullness;
  assert.equal(player.consume(region.items[0]),true);assert.equal(player.snapshot().fullness,before+40);
 }
 console.log('Four regional menus: 60 dishes, native/English aliases, accented and whole-sentence orders, contextual glosses, recommendations, practice, unchanged prices and meal effects passed.');

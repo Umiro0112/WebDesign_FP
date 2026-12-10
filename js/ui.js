@@ -1,20 +1,20 @@
 import {createTripLoading} from './trip-loading.js?v=trip-72';
-import { initializeGame } from "./game.js?v=mobile-66";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=comfort-76";
-import { initializeInventory } from "./inventory.js?v=comfort-76";
+import { initializeGame } from "./game.js?v=traveler-80";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=traveler-80";
+import { initializeInventory } from "./inventory.js?v=traveler-80";
 import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=mobile-70";
-import { initializeHotel } from "./hotel.js?v=comfort-76";
-import { initializeKaraoke } from "./karaoke.js?v=comfort-76";
-import { initializeMall } from "./mall.js?v=comfort-76";
-import { readSavedPhrases } from "./lesson.js?v=collection-57";
-import {decorateSavedCard} from './phrase-collection.js?v=collection-57';
-import { initializeMarket } from "./market.js?v=comfort-76";
-import { initializeRestaurant } from "./restaurant.js?v=comfort-76";
-import { initializeStation } from "./station.js?v=comfort-76";
-import { initializeVenue } from "./venue.js?v=comfort-76";
+import { initializeHotel } from "./hotel.js?v=traveler-80";
+import { initializeKaraoke } from "./karaoke.js?v=traveler-80";
+import { initializeMall } from "./mall.js?v=traveler-80";
+import { readSavedPhrases } from "./lesson.js?v=traveler-80";
+import {decorateSavedCard} from './phrase-collection.js?v=traveler-80';
+import { initializeMarket } from "./market.js?v=traveler-80";
+import { initializeRestaurant } from "./restaurant.js?v=traveler-80";
+import { initializeStation } from "./station.js?v=traveler-80";
+import { initializeVenue } from "./venue.js?v=traveler-80";
 import { initializePlayerHUD, playerState } from "./player-state.js?v=comfort-76";
 import { initializeExpeditionUI } from "./expedition-ui.js?v=comfort-76";
-import { initializePasserby } from "./passerby.js?v=comfort-76";
+import { initializePasserby } from "./passerby.js?v=traveler-80";
 
 const screenNames = ["welcome", "language", "game"];
 

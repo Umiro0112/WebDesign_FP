@@ -1,4 +1,4 @@
-import {guestDialogue,restaurantGuestCopy} from './restaurant-guest-data.js?v=guest-65';
+import {guestDialogue,restaurantGuestCopy} from './restaurant-guest-data.js?v=traveler-80';
 import {playerState} from './player-state.js?v=comfort-76';
 export function initializeRestaurantGuest(app,{room,scene,getPosition,canChat,onClose}){
   const npc=document.createElement('div');npc.className='restaurant-local-guest';npc.dataset.restaurantGuest='';npc.setAttribute('aria-hidden','true');npc.innerHTML='<i></i>';room.append(npc);

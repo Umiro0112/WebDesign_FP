@@ -1,9 +1,9 @@
-import {readSavedPhrases,savePhrase} from './lesson.js?v=collection-57';
-import {localeCodes,L} from './locale-core.js?v=stay-36';
+import {readSavedPhrases,savePhrase} from './lesson.js?v=traveler-80';
+import {localeCodes,L} from './locale-core.js?v=traveler-80';
 import {pronunciation} from './pronunciation.js?v=collection-57';
-import {englishGloss} from './hover-translate.js?v=context-51';
-import {addPhrases} from './hover-glossary.js?v=context-51';
-import {buildingFacade} from './building-facades.js?v=lights-38';
+import {englishGloss} from './hover-translate.js?v=traveler-80';
+import {addPhrases} from './hover-glossary.js?v=traveler-80';
+import {buildingFacade} from './building-facades.js?v=traveler-80';
 const words={Japanese:['收藏本句','保存済み','保存する文を選ぶ','読みに変換中…','読みを再試行'],Spanish:['Guardar frase','Guardada','Elegir una frase','Cargando pronunciación…','Reintentar pronunciación'],French:['Garder cette phrase','Enregistrée','Choisir une phrase','Chargement de la prononciation…','Réessayer la prononciation'],German:['Satz merken','Gespeichert','Satz auswählen','Aussprache wird geladen…','Aussprache erneut laden'],Chinese:['收藏本句','已收藏','选择要收藏的句子','正在生成读音…','重新加载读音']};
 words.Japanese[0]='この文を保存';
 export const collectionWords=language=>words[language]||words.Japanese;

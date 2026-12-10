@@ -446,3 +446,5 @@ kbd { margin-right: .2rem; border: 1px solid var(--line); border-bottom-width: 2
 .menu-item-copy:hover .menu-item-romaji, .menu-item-copy:focus-within .menu-item-romaji { display: block; }
 
 .menu-item-art.regional-menu-art{background:none;image-rendering:auto;}
+/* Authored English product blurbs are the intentional exception to target-language UI. */
+#app [data-screen="game"] .pharmacy-stock-item:is(:hover,:focus-visible) > .pharmacy-hover-description[lang="en"]{display:block!important;}

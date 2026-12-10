@@ -1,4 +1,5 @@
-import {registerRestaurantTranslations} from './restaurant-regions.js?v=regional-77';
+import {registerMarketTranslations} from './market-regions.js?v=traveler-80';
+import {registerRestaurantTranslations} from './restaurant-regions.js?v=traveler-80';
 import {restaurantMenu} from './restaurant-menu.js?v=pause-18';
 import {marketProducts} from './market-data.js?v=pause-18';
 import {venueProducts} from './venue-data.js?v=pause-18';
@@ -107,4 +108,5 @@ export function registerProducts(register){
     if(item.description)register(item.description,brief);if(item.descriptionEn)register(item.descriptionEn,desc);
   }
   registerRestaurantTranslations(register);
+  registerMarketTranslations(register);
 }

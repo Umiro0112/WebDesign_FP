@@ -2,11 +2,11 @@ import {nearestFreePosition} from './safe-position.js?v=unstuck-74';
 import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import {restaurantFor,regionalDishArt} from "./restaurant-regions.js?v=regional-77";
+import {restaurantFor,regionalDishArt} from "./restaurant-regions.js?v=traveler-80";
 import { playerState, stateLabels } from "./player-state.js?v=comfort-76";
-import {activeLanguage} from './locale-core.js?v=stay-36';
-import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
-import {initializeRestaurantGuest} from './restaurant-guest.js?v=comfort-76';
+import {activeLanguage} from './locale-core.js?v=traveler-80';
+import {localizedOrderAliases} from './locale-answers.js?v=traveler-80';
+import {initializeRestaurantGuest} from './restaurant-guest.js?v=traveler-80';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;

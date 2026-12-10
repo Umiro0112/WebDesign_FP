@@ -1,0 +1,19 @@
+/* The visible traveler extends above the original, unchanged collision footprint. */
+.player-avatar-library{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+#app .player-avatar{position:relative;display:block;border:0!important;border-radius:0;background:none!important;overflow:visible;box-shadow:none;}
+.player-avatar-art{position:absolute;left:50%;bottom:-4px;width:46px;height:60px;max-width:none;overflow:visible;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 1px 1px #27362c35);}
+.avatar-face,.avatar-fringe{opacity:var(--avatar-face-opacity,1);}
+.avatar-back-hair,.avatar-backpack{opacity:var(--avatar-back-opacity,0);}
+.avatar-leg-left{transform-origin:27px 60px;animation:var(--avatar-left-gait,none);animation-play-state:var(--avatar-play-state,running);}
+.avatar-leg-right{transform-origin:38px 60px;animation:var(--avatar-right-gait,none);animation-play-state:var(--avatar-play-state,running);}
+.avatar-upper{animation:var(--avatar-bob,none);animation-play-state:var(--avatar-play-state,running);}
+.avatar-is-moving{--avatar-left-gait:traveler-step .32s ease-in-out infinite alternate;--avatar-right-gait:traveler-step .32s ease-in-out infinite alternate-reverse;--avatar-bob:traveler-bob .32s ease-in-out infinite alternate;}
+[data-facing="up"]>.player-avatar{--avatar-face-opacity:0;--avatar-back-opacity:1;}
+[data-facing="left"]>.player-avatar .player-avatar-art{transform:translateX(-50%) scaleX(-1);}
+[data-facing="left"]>.player-avatar,[data-facing="right"]>.player-avatar{--avatar-face-shift:3px;}
+.avatar-face{transform:translateX(var(--avatar-face-shift,0px));}
+.is-seated>.player-avatar{--avatar-left-gait:none;--avatar-right-gait:none;--avatar-bob:none;}
+#app[data-game-paused="true"] .player-avatar-art{--avatar-play-state:paused;}
+@keyframes traveler-step{from{transform:rotate(-12deg);}to{transform:rotate(12deg);}}
+@keyframes traveler-bob{from{transform:translateY(0);}to{transform:translateY(-1.5px);}}
+@media(prefers-reduced-motion:reduce){.player-avatar-art{--avatar-left-gait:none;--avatar-right-gait:none;--avatar-bob:none;}}

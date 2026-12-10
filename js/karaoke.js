@@ -2,12 +2,12 @@ import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
-import { karaokeReceptionQuiz } from "./karaoke-reception.js?v=tasks-64";
+import { karaokeReceptionQuiz } from "./karaoke-reception.js?v=traveler-80";
 import { playerState } from "./player-state.js?v=comfort-76";
 import { gamePrice } from "./game-prices.js?v=pause-18";
 
 import { karaokeSongs as songs, songCover } from "./karaoke-songs.js?v=songs-40";
-import { L, localeCodes } from "./locale-core.js?v=stay-36";
+import { L, localeCodes } from "./locale-core.js?v=traveler-80";
 
 const MOVE_SPEED = 188;
 const MOVE_KEYS = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };

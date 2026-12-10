@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passerby interaction test</title><link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/passerby.css"><link rel="stylesheet" href="../css/phrase-collection.css?v=collection-57"></head><body><main id="app" data-learning-language="Japanese"><section data-screen="game" class="is-active"><label>Test language<select id="language"><option>Japanese</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option></select></label><button id="open">Talk</button><button id="restart">Start test journey</button><output id="saved"></output><output id="money"></output><section class="dialogue-panel" data-panel="dialogue" aria-hidden="true"><button id="close">×</button><div class="dialogue-copy"><h2 data-dialogue-primary></h2><p data-dialogue-translation></p></div></section></section></main><script type="module">
-import {initializePasserby} from '../js/passerby.js?v=comfort-76';
-import {initializePhraseCollection} from '../js/phrase-collection.js?v=collection-57';
+import {initializePasserby} from '../js/passerby.js?v=traveler-80';
+import {initializePhraseCollection} from '../js/phrase-collection.js?v=traveler-80';
 import {playerState} from '../js/player-state.js?v=comfort-76';
 const app=document.querySelector('#app'),panel=app.querySelector('[data-panel]'),language=app.querySelector('#language');
 const person=document.createElement('select');person.id='person';person.setAttribute('aria-label','Test person');person.innerHTML='<option value="guide">Guide</option><option value="resident">Resident</option>';app.querySelector('#open').before(person);

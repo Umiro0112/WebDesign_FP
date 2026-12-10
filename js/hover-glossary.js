@@ -1,6 +1,8 @@
-import {restaurantFor} from './restaurant-regions.js?v=regional-77';
+import {bookTitleGlosses} from './book-glosses.js?v=traveler-80';
+import {marketFor} from './market-regions.js?v=traveler-80';
+import {restaurantFor} from './restaurant-regions.js?v=traveler-80';
 import {vocabulary} from './hover-vocabulary.js?v=context-51';
-import {L} from './locale-core.js?v=stay-36';
+import {L} from './locale-core.js?v=traveler-80';
 import {reviewedAt,reviewedMeaning,clauseAt} from './hover-context.js?v=context-51';
 const languages=['Japanese','Spanish','French','German','Chinese'];
 export const languageCode={Japanese:'ja',Spanish:'es',French:'fr',German:'de',Chinese:'zh-CN'};
@@ -11,6 +13,8 @@ const key=s=>s.normalize('NFKC').toLocaleLowerCase().trim();
 export function addGloss(source,english,language){if(source?.trim()&&english?.trim()&&!glossaries[language].has(key(source)))glossaries[language].set(key(source),english);}
 for(const row of vocabulary.trim().split('\n')){const [en,...labels]=row.split('|');for(const word of en.toLowerCase().match(/[a-z]+/g)||[])englishWords.add(word);labels.forEach((label,i)=>{if(label?.trim()){addGloss(label,en,languages[i]);compounds[languages[i]].add(key(label));}});}
 for(const language of languages.filter(l=>l!=='Japanese'))for(const item of restaurantFor(language).items){glossaries[language].set(key(item.ja),item.en);compounds[language].add(key(item.ja));}
+for(const language of languages.filter(l=>l!=='Japanese'))for(const item of marketFor(language).products){glossaries[language].set(key(item.ja),item.en);compounds[language].add(key(item.ja));}
+for(const language of languages)for(const [title,english] of bookTitleGlosses(language)){glossaries[language].set(key(title),english);compounds[language].add(key(title));}
 export function addPhrases(pairs){for(const [ja,en] of Object.entries(pairs)){for(const word of en.toLowerCase().match(/[a-z]+/g)||[])englishWords.add(word);for(const language of languages)if(!localGloss(L(ja,language),language))addGloss(L(ja,language),en,language);}}
 export function isEnglish(text,language){return !localGloss(text,language)&&englishWords.has(key(text));}
 export function localGloss(text,language,context=''){return reviewedMeaning(text,language,context)||glossaries[language]?.get(key(text));}

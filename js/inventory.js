@@ -1,7 +1,7 @@
 import { sceneTimeout as setTimeout } from "./scene-time.js?v=pause-18";
-import { productById } from "./catalog.js?v=stay-36";
+import { productById } from "./catalog.js?v=traveler-80";
 import { playerState, stateLabels } from "./player-state.js?v=comfort-76";
-import {createInventoryStore} from './inventory-store.js?v=stay-36';
+import {createInventoryStore} from './inventory-store.js?v=traveler-80';
 import {travelText,travelDocumentArt} from './travel-items.js?v=stay-36';
 
 const CAPACITY = 10;

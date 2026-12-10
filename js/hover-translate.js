@@ -1,4 +1,4 @@
-import {localGloss,languageCode} from './hover-glossary.js?v=context-51';
+import {localGloss,languageCode} from './hover-glossary.js?v=traveler-80';
 const memory=new Map(),pending=new Map();
 const CACHE_KEY='neighborhood-english-glosses-context-v2';
 try{for(const [k,v] of JSON.parse(localStorage.getItem(CACHE_KEY)||'[]'))if(typeof k==='string'&&typeof v==='string')memory.set(k,v);}catch{}
