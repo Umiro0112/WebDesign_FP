@@ -2,7 +2,7 @@ import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
-import { playerState } from "./player-state.js?v=night-69";
+import { playerState, stateLabels } from "./player-state.js?v=night-69";
 import {activeLanguage} from './locale-core.js?v=stay-36';
 import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
 import {initializeRestaurantGuest} from './restaurant-guest.js?v=mobile-70';
@@ -352,7 +352,7 @@ export function initializeRestaurant(app) {
         ${bilingualLine(orderPromptRound > 1 ? lines.orderQuestionAgain : lines.orderQuestion)}
         <form class="order-form" data-order-form>
           <label class="visually-hidden" for="restaurant-order-input">Your reply</label>
-          <div class="order-input-row"><input id="restaurant-order-input" name="order" autocomplete="off" placeholder="…" required><button class="primary-button bilingual-control" type="submit"><span lang="ja">注文する</span><small lang="en">Order</small></button></div>
+          <div class="order-input-row"><input id="restaurant-order-input" name="order" autocomplete="off" placeholder="…" enterkeyhint="send" autocapitalize="none" required><button class="primary-button bilingual-control" type="submit"><span lang="ja">注文する</span><small lang="en">Order</small></button></div>
         </form>
         <div class="order-feedback" data-order-feedback role="status"></div>`;
     }
@@ -372,8 +372,18 @@ export function initializeRestaurant(app) {
         </section>
         <section class="restaurant-dialogue-pane">${dialoguePaneMarkup()}</section>
       </div>`;
-    if (stage === "ordering") requestAnimationFrame(() => modalContent.querySelector("input")?.focus());
+    modalContent.parentElement.scrollTop=0;
+    if (stage === "ordering"&&!matchMedia('(pointer:coarse), (max-width:64rem)').matches) requestAnimationFrame(() => modalContent.querySelector("input")?.focus());
   }
+
+  function updateOrderViewport(){
+    const v=window.visualViewport;
+    overlay.style.setProperty('--order-viewport-height',`${v?.height||window.innerHeight}px`);
+    overlay.style.setProperty('--order-viewport-top',`${v?.offsetTop||0}px`);
+  }
+  window.visualViewport?.addEventListener('resize',updateOrderViewport);
+  window.visualViewport?.addEventListener('scroll',updateOrderViewport);
+  window.addEventListener('resize',updateOrderViewport);updateOrderViewport();
 
   function renderPaymentPanel() {
     modalContent.innerHTML = `
@@ -470,7 +480,12 @@ export function initializeRestaurant(app) {
   function confirmOrder(item) {
     if (stage !== "ordering" || orderedItem) return;
     // Reserve the meal cost before serving; checkout never charges twice.
-    if (!playerState.spend(item.price)) return;
+    if (!playerState.spend(item.price)) {
+      const feedback=modalContent.querySelector('[data-order-feedback]');
+      if(feedback){feedback.className='order-feedback is-error';feedback.textContent=stateLabels[activeLanguage()]?.insufficient||stateLabels.Japanese.insufficient;}
+      return;
+    }
+    modalContent.querySelector('input')?.blur();
     orderedItem = item;
     stage = "waiting";
     setBubble("accepted");
@@ -478,6 +493,7 @@ export function initializeRestaurant(app) {
     updateNearbyAction();
     renderServicePanel();
     sendStaffBack(1_250);
+    setTimeout(()=>{if(stage==='waiting'&&overlayMode==='service'&&!overlay.hidden)closeOverlay();},900);
     setTimeout(deliverOrder, DELIVERY_DELAY);
   }
 
