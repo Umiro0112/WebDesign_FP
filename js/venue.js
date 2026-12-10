@@ -2,8 +2,8 @@ import {bindHoldCircle,setHoldIcon} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
-import { initializeBookstore } from "./bookstore.js?v=night-69";
-import { playerState } from "./player-state.js?v=night-69";
+import { initializeBookstore } from "./bookstore.js?v=comfort-76";
+import { playerState } from "./player-state.js?v=comfort-76";
 import {activeLanguage} from './locale-core.js?v=stay-36';
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
@@ -201,7 +201,7 @@ export function initializeVenue(app, { inventory }) {
   }
   function beginPayment() {
     if (paymentProcessing || !selectedProduct || counterStage !== "payment") return;
-    if ((venueId !== "cafe" || cafeService === "takeaway") && !inventory.canAdd([{ productId: selectedProduct.id, quantity: 1 }])) { counterStage = "full"; renderCounter(); return; }
+    if (!inventory.canAdd([{ productId: selectedProduct.id, quantity: 1 }])) { counterStage = "full"; renderCounter(); return; }
     const cost = venueId === "cafe" ? cafeTotal() : selectedProduct.price;
     if (!playerState.afford(cost)) return;
     if (venueId === "cafe" && !playerState.spend(cost)) return;
@@ -223,10 +223,8 @@ export function initializeVenue(app, { inventory }) {
     }, 900);
   }
   function collectPickup() {
-    if (venueId === "cafe" && pendingPickup && cafePendingService === "here") {
-      cafeCarried = pendingPickup; pendingPickup = null; pickupReady = false; readyItem.hidden = true; closeOverlay(); showToast("商品を受け取りました。お席でお召し上がりください。"); updateNearby(); return;
-    }
     if (!pendingPickup || !inventory.addPurchased([{ productId: pendingPickup.id, quantity: 1 }], { alreadyPaid: true })) { modalContent.innerHTML = `<section class="venue-dialogue">${lineMarkup(commonSpeech.full)}</section>`; return; }
+    if(venueId==="cafe"&&cafePendingService==="here")cafeCarried=pendingPickup;
     showToast(`受け取りました：${pendingPickup.ja}`); pendingPickup = null; pickupReady = false; readyItem.hidden = true; closeOverlay(); updateNearby();
   }
 
@@ -260,6 +258,7 @@ export function initializeVenue(app, { inventory }) {
   }
   function sitAtCafe(seat) {
     if (cafeSeat || venueId !== "cafe" || !canMove()) return;
+    if(cafeCarried&&!inventory.has(cafeCarried.id))cafeCarried=null;
     cafeSeat = seat; cafeEat = 0; cafeEating = false; pressedDirections.clear();
     position = { x: seat.offsetLeft + seat.offsetWidth / 2, y: seat.offsetTop + seat.offsetHeight - 20 };
     player.classList.add("cafe-is-seated"); renderPlayer(); updateNearby();
@@ -277,10 +276,12 @@ export function initializeVenue(app, { inventory }) {
   let cafeLastFrame = performance.now();
   function cafeEatingLoop(now) {
     const delta = Math.min(.05, (now - cafeLastFrame) / 1000); cafeLastFrame = now;
+    if(cafeCarried&&!inventory.has(cafeCarried.id)){cafeCarried=null;cafeEating=false;if(cafeSeat){cafeSeat.querySelector('.cafe-table-meal').hidden=true;cafeSeat.querySelector('button').dataset.holdProxy='false';cafeSeat.querySelector('button').querySelector(':scope > span:last-child').textContent='立つ';}}
+
     if (venueId === "cafe" && isActive() && cafeSeat && cafeCarried && cafeEating && overlay.hidden && !inventory.isOpen()) {
       cafeEat = Math.min(1, cafeEat + delta / 3);
       cafeSeat.querySelector(".cafe-table-meal").style.setProperty("--cafe-eat", `${cafeEat * 100}%`);
-      if (cafeEat >= 1) { playerState.consume(cafeCarried); cafeCarried = null; cafeEating = false; setHoldIcon(cafeSeat.querySelector(".cafe-table-meal"),"✓");cafeSeat.querySelector(".cafe-table-meal").dataset.holdEnabled="false";cafeSeat.querySelector("button").dataset.holdProxy="false"; cafeSeat.querySelector("button").querySelector(":scope > span:last-child").textContent = "立つ"; showToast("ごちそうさまでした。"); }
+      if (cafeEat >= 1) { if(inventory.has(cafeCarried.id)&&playerState.consume(cafeCarried))inventory.take(cafeCarried.id); cafeCarried = null; cafeEating = false; setHoldIcon(cafeSeat.querySelector(".cafe-table-meal"),"✓");cafeSeat.querySelector(".cafe-table-meal").dataset.holdEnabled="false";cafeSeat.querySelector("button").dataset.holdProxy="false"; cafeSeat.querySelector("button").querySelector(":scope > span:last-child").textContent = "立つ"; showToast("ごちそうさまでした。"); }
     }
     requestAnimationFrame(cafeEatingLoop);
   }

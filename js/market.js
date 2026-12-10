@@ -3,7 +3,7 @@ import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { marketFixtures, productsForFixture, productById } from "./market-data.js?v=pause-18";
 import { marketShelf, marketPackage } from "./market-shelf.js?v=market-13";
-import { playerState } from "./player-state.js?v=night-69";
+import { playerState } from "./player-state.js?v=comfort-76";
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 

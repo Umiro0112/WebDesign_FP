@@ -1,7 +1,7 @@
 // Dialogue-only simulation. No real passport or payment data is collected.
-import { playerState } from "./player-state.js?v=night-69";
+import { playerState } from "./player-state.js?v=comfort-76";
 import {activeLanguage} from './locale-core.js?v=stay-36';
-import {initializeLocalizedConcierge} from './locale-concierge.js?v=night-69';
+import {initializeLocalizedConcierge} from './locale-concierge.js?v=comfort-76';
 export function initializeMallConcierge({ overlay, content, getPurchases }) {
   const localized=initializeLocalizedConcierge({overlay,content,getPurchases});
   let state = "welcome", tokens = [], feedback = "", receipt = null;

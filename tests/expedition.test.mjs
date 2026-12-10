@@ -30,7 +30,7 @@ for(let half=0;half<42;half++) {
 }
 assert.equal(winner.snapshot().journey.status,'won');near(winner.snapshot().journey.elapsed,JOURNEY_SECONDS);assert.ok(winner.snapshot().fullness>0&&winner.snapshot().mood>0);
 assert.equal(winner.continueJourney(),true);clock+=DAY_SECONDS*1000*100;winner.sync();assert.equal(winner.snapshot().journey.status,'endless');assert.ok(winner.snapshot().journey.elapsed>JOURNEY_SECONDS);
-winner.restartJourney('German');assert.equal(winner.snapshot().money,1000);assert.equal(winner.snapshot().fullness,80);assert.equal(journeyClock(winner.snapshot().journey).hour,8);
+winner.restartJourney('German');assert.equal(winner.snapshot().money,700);assert.equal(winner.snapshot().fullness,80);assert.equal(journeyClock(winner.snapshot().journey).hour,8);
 const follower=createPlayerState({now:()=>time});follower.acceptExternal(p.snapshot());const sharedElapsed=follower.snapshot().journey.elapsed;
 follower.stopJourney();p.acceptExternal(follower.snapshot());time+=600000;p.sync();near(p.snapshot().journey.elapsed,sharedElapsed);assert.equal(p.snapshot().journey.active,false);
 console.log('Expedition passed: five spring profiles, 80/24 daily depletion, night multipliers, background catch-up, exit/resume, both failures, two-meal 21-day survival, victory, endless mode and restart.');

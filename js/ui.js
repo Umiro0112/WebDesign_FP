@@ -1,20 +1,20 @@
 import {createTripLoading} from './trip-loading.js?v=trip-72';
 import { initializeGame } from "./game.js?v=mobile-66";
-import { initializeDialoguePractice } from "./dialogue-practice.js?v=night-69";
-import { initializeInventory } from "./inventory.js?v=night-69";
+import { initializeDialoguePractice } from "./dialogue-practice.js?v=comfort-76";
+import { initializeInventory } from "./inventory.js?v=comfort-76";
 import { initializeInteractionUI, initializeInteriorDialogueTriggers, initializeInteriorExits } from "./interaction-ui.js?v=mobile-70";
-import { initializeHotel } from "./hotel.js?v=name-73";
-import { initializeKaraoke } from "./karaoke.js?v=mobile-70";
-import { initializeMall } from "./mall.js?v=mobile-70";
+import { initializeHotel } from "./hotel.js?v=comfort-76";
+import { initializeKaraoke } from "./karaoke.js?v=comfort-76";
+import { initializeMall } from "./mall.js?v=comfort-76";
 import { readSavedPhrases } from "./lesson.js?v=collection-57";
 import {decorateSavedCard} from './phrase-collection.js?v=collection-57';
-import { initializeMarket } from "./market.js?v=mobile-70";
-import { initializeRestaurant } from "./restaurant.js?v=bubble-75";
-import { initializeStation } from "./station.js?v=mobile-70";
-import { initializeVenue } from "./venue.js?v=mobile-70";
-import { initializePlayerHUD, playerState } from "./player-state.js?v=night-69";
-import { initializeExpeditionUI } from "./expedition-ui.js?v=trip-72";
-import { initializePasserby } from "./passerby.js?v=night-69";
+import { initializeMarket } from "./market.js?v=comfort-76";
+import { initializeRestaurant } from "./restaurant.js?v=comfort-76";
+import { initializeStation } from "./station.js?v=comfort-76";
+import { initializeVenue } from "./venue.js?v=comfort-76";
+import { initializePlayerHUD, playerState } from "./player-state.js?v=comfort-76";
+import { initializeExpeditionUI } from "./expedition-ui.js?v=comfort-76";
+import { initializePasserby } from "./passerby.js?v=comfort-76";
 
 const screenNames = ["welcome", "language", "game"];
 

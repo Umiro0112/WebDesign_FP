@@ -32,6 +32,8 @@ export const stateLabels = {
   Chinese: { money: "货币", fullness: "饱腹值", mood: "心情", insufficient: "货币不足。完成对话练习可以赚取货币。", reward: "对话奖励", reading: "阅读", wait: "稍等一会儿再读这本书吧。", used: "已使用物品。", read: "阅读", use: "使用", cancel: "取消", discard: "丢弃", ask: "是否使用该物品？", askBook: "是否阅读这本书？", unavailable: "该物品暂时无法使用。" },
 };
 
+export const STARTING_MONEY=700;
+
 export function createPlayerState({ storage, now = () => Date.now() } = {}) {
   let saved;
   try { saved = JSON.parse(storage?.getItem(KEY) || "null"); } catch { /* New player. */ }
@@ -39,7 +41,7 @@ export function createPlayerState({ storage, now = () => Date.now() } = {}) {
   const initialJourney = () => ({ runStartedAt:0, elapsed: 0, active: false, paused:false, pausedAt:null, status: "ready", language: "Japanese", lastAt: now(), acknowledged: false });
   const journey = { ...initialJourney(), ...(saved?.journey || {}) };
   journey.elapsed = Math.max(0, number(journey.elapsed, 0)); journey.lastAt = number(journey.lastAt, now());
-  const state = { money: Math.max(0, Math.floor(number(saved?.money, 1000))), fullness: clamp(number(saved?.fullness, 80)), mood: clamp(number(saved?.mood, 75)), rewards: saved?.rewards || {}, reads: saved?.reads || {}, journey, updatedAt:number(saved?.updatedAt,0) };
+  const state = { money: Math.max(0, Math.floor(number(saved?.money, STARTING_MONEY))), fullness: clamp(number(saved?.fullness, 80)), mood: clamp(number(saved?.mood, 75)), rewards: saved?.rewards || {}, reads: saved?.reads || {}, journey, updatedAt:number(saved?.updatedAt,0) };
   const listeners = new Set(); let notice = () => {}, pendingSleep=null;
   function persist() { state.updatedAt = now(); try { storage?.setItem(KEY, JSON.stringify(state)); } catch { /* Retain in memory. */ } }
   function emit() { listeners.forEach((listener) => listener({ ...state })); }
@@ -128,7 +130,7 @@ export function createPlayerState({ storage, now = () => Date.now() } = {}) {
     startJourney(language) { sync(); if (["failed", "won"].includes(state.journey.status)) return false; state.journey.language = language; state.journey.status = state.journey.status === "endless" ? "endless" : "running"; state.journey.active = true; state.journey.lastAt = now(); persist(); emit(); return true; },
     setPaused(value) { if (!state.journey.active || !["running","endless"].includes(state.journey.status) || state.journey.paused === value) return false; if (value) { sync(); if (!state.journey.active) return false; state.journey.paused=true;state.journey.pausedAt=now(); } else { const duration=Math.max(0,now()-(state.journey.pausedAt??now()));for(const values of [state.rewards,state.reads])for(const key of Object.keys(values))values[key]+=duration;state.journey.paused=false;state.journey.pausedAt=null;state.journey.lastAt=now(); } persist();emit();return true; },
     stopJourney() { pendingSleep=null; state.journey.acknowledged = true; sync(); state.journey.active = false; state.journey.paused=false; state.journey.pausedAt=null; state.journey.acknowledged = true; persist(); emit(); },
-    restartJourney(language) { pendingSleep=null; Object.assign(state, { money:1000, fullness:80, mood:75, rewards:{}, reads:{}, journey:{ ...initialJourney(), runStartedAt:Math.max(now(),number(state.journey.runStartedAt,0)+1), language, status:"running", active:true } }); storage?.removeItem?.("neighborhood-item-inventory"); persist(); emit(); },
+    restartJourney(language) { pendingSleep=null; Object.assign(state, { money:STARTING_MONEY, fullness:80, mood:75, rewards:{}, reads:{}, journey:{ ...initialJourney(), runStartedAt:Math.max(now(),number(state.journey.runStartedAt,0)+1), language, status:"running", active:true } }); storage?.removeItem?.("neighborhood-item-inventory"); persist(); emit(); },
     continueJourney() { if (state.journey.status !== "won") return false; state.journey.status = "endless"; state.journey.active = true; state.journey.acknowledged = true; state.journey.lastAt = now(); persist(); emit(); return true; },
     tick(seconds) { advance(seconds); persist(); emit(); },
     save: persist, subscribe(listener) { listeners.add(listener); listener({ ...state }); return () => listeners.delete(listener); }, setNotice(callback) { notice = callback; } };
@@ -141,7 +143,7 @@ if (typeof window !== "undefined") window.addEventListener("storage", (event) =>
 export function initializePlayerHUD(app) {
   const header = app.querySelector(".game-header-actions");
   const hud = document.createElement("section"); hud.className = "player-stats";
-  hud.innerHTML = `<div class="wallet"><span aria-hidden="true">◈</span><strong data-player-money>1000</strong></div>${["fullness", "mood"].map((key) => `<div class="stat-meter"><label data-stat-label="${key}"></label><div class="stat-track" role="progressbar" data-stat-bar="${key}" aria-valuemin="0" aria-valuemax="100"><i></i></div><span data-stat-value="${key}"></span></div>`).join("")}`;
+  hud.innerHTML = `<div class="wallet"><span aria-hidden="true">◈</span><strong data-player-money>${STARTING_MONEY}</strong></div>${["fullness", "mood"].map((key) => `<div class="stat-meter"><label data-stat-label="${key}"></label><div class="stat-track" role="progressbar" data-stat-bar="${key}" aria-valuemin="0" aria-valuemax="100"><i></i></div><span data-stat-value="${key}"></span></div>`).join("")}`;
   header.prepend(hud);
   const toast = document.createElement("div"); toast.className = "player-state-notice"; toast.hidden = true; toast.setAttribute("role", "status"); app.querySelector('[data-screen="game"]').append(toast);
   const labels = () => stateLabels[app.dataset.learningLanguage] || stateLabels.Japanese;
