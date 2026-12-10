@@ -5,7 +5,7 @@ import { playerState } from "./player-state.js?v=night-69";
 import { gamePrice } from "./game-prices.js?v=pause-18";
 import {sleepCopy,sleepOpacity,SLEEP_DURATION} from './hotel-sleep.js?v=sleep-22';
 import {normalizeReply} from './locale-core.js?v=stay-36';
-import {checkInSentence,guestNameReply,nameHints} from './locale-answers.js?v=stay-36';
+import {checkInSentence} from './locale-answers.js?v=stay-36';
 import {travelText,travelDocumentArt} from './travel-items.js?v=stay-36';
 
 const MOVE_SPEED = 188;
@@ -33,7 +33,7 @@ export function initializeHotel(app, { inventory }) {
   const sleepVeil=document.createElement('div');sleepVeil.className='hotel-sleep-veil';sleepVeil.hidden=true;sleepVeil.dataset.hotelSleep='';sleepVeil.setAttribute('aria-hidden','true');app.append(sleepVeil);
   let sleepSession=null;
   const sleepWords=()=>sleepCopy[app.dataset.learningLanguage]||sleepCopy.Japanese;
-  let nameFailures = 0, quizTokens = [], quizFeedback = "";
+  let quizTokens = [], quizFeedback = "";
   const language=()=>app.dataset.learningLanguage||'Japanese';
   const t=key=>travelText(language(),key);
   let passportChecked=false;
@@ -75,7 +75,7 @@ export function initializeHotel(app, { inventory }) {
     let body = "";
     if (stage === "reservation") body = `${line("ご予約はございますか？", "Do you have a reservation?")}<div class="checkout-actions"><button class="primary-button" type="button" data-hotel-reservation="yes">はい <small>Yes</small></button><button class="secondary-button" type="button" data-hotel-reservation="no">いいえ <small>No, I need a room</small></button></div>`;
     else if (stage === "checkin-quiz") body = `${line("いらっしゃいませ。ご用件をお伺いします。", "")}<p>チェックインをお願いする表現を組み立ててください。</p><div class="practice-built-line">${quizTokens.map((index) => `<button type="button" data-hotel-remove-token="${index}">${checkInTokens()[index]}</button>`).join("") || "…"}</div><div class="practice-token-bank">${checkInTokens().map((token, index) => quizTokens.includes(index) ? "" : `<button type="button" data-hotel-token="${index}">${token}</button>`).join("")}</div><button class="primary-button" type="button" data-hotel-check-quiz>伝える</button><p class="hotel-quiz-feedback" role="status">${quizFeedback}</p>`;
-    else if (stage === "name") body = `${line(hasReservation ? "ご予約のお名前をお願いします。" : "お名前をお願いします。", "")}<form class="hotel-name-form" data-hotel-name-form novalidate><input type="text" data-hotel-name-input autocomplete="off" aria-label="お名前の返答" placeholder="…" maxlength="60" aria-describedby="hotel-name-feedback hotel-name-hint"><button class="primary-button" type="submit">伝える</button></form><p id="hotel-name-feedback" class="hotel-quiz-feedback" role="status"></p><p id="hotel-name-hint" class="hotel-name-hint" ${nameFailures >= 2 ? "" : "hidden"}>${nameHints[language()]}</p>`;
+    else if (stage === "name") body = `${line(hasReservation ? "ご予約のお名前をお願いします。" : "お名前をお願いします。", "")}<form class="hotel-name-form" data-hotel-name-form novalidate><input type="text" data-hotel-name-input autocomplete="off" aria-label="お名前の返答" placeholder="…" maxlength="60"><button class="primary-button" type="submit">伝える</button></form>`;
     else if(stage==='passport')body=`${line(t('passportAsk'),'')}${travelDocumentArt('passport',language())}<button class="primary-button" data-hotel-show-passport>${t('showPassport')}</button>`;
     else if(stage==='passport-reviewed')body=`${line(t('passportChecked'),'')}${travelDocumentArt('passport',language())}<button class="primary-button" data-hotel-passport-done>${t('next')}</button>`;
     else if(stage==='bag-full'||stage==='passport-missing')body=`${line(t(stage==='bag-full'?'keySpace':'passportSpace'),'')}<div class="checkout-actions"><button class="primary-button" data-hotel-open-bag>${t('openBag')}</button><button class="secondary-button" data-hotel-retry-document>${t('retry')}</button></div>`;
@@ -162,15 +162,7 @@ export function initializeHotel(app, { inventory }) {
     event.preventDefault();
     const input = event.target.querySelector("[data-hotel-name-input]");
     const value = input.value.normalize("NFKC").trim();
-    const response=guestNameReply(value,language());
-    if (!response.valid) {
-      nameFailures += 1;
-      input.classList.add("is-error"); input.setAttribute("aria-invalid", "true");
-      modalContent.querySelector("#hotel-name-feedback").textContent = "すみません、もう一度お願いします。文で答えてください。";
-      modalContent.querySelector("#hotel-name-hint").textContent=nameHints[language()]; modalContent.querySelector("#hotel-name-hint").hidden = nameFailures < 2;
-      input.focus(); input.select(); return;
-    }
-    guestName = escapeText(response.name); nameFailures = 0;passportChecked=false; stage = "passport"; renderFrontDesk();
+    guestName = escapeText(value);passportChecked=false;stage="passport";renderFrontDesk();
   });
   modalContent.addEventListener("click", (event) => {
     const token = event.target.closest("[data-hotel-token]"), removeToken = event.target.closest("[data-hotel-remove-token]");
@@ -183,7 +175,7 @@ export function initializeHotel(app, { inventory }) {
     if(event.target.closest('[data-hotel-retry-document]')){if(stage==='bag-full')completeCheckIn();else{stage='passport';renderFrontDesk();}return;}
     if(event.target.closest('[data-hotel-start-checkout]')){if(!checkedIn)return;stage='extras';renderCheckout();return;}
     const reservation = event.target.closest("[data-hotel-reservation]"), nightsButton = event.target.closest("[data-hotel-nights]"), roomButton = event.target.closest("[data-hotel-room-type]"), smokingButton = event.target.closest("[data-hotel-smoking]"), minibarButton = event.target.closest("[data-hotel-minibar]"), payment = event.target.closest("[data-hotel-payment]"), request = event.target.closest("[data-hotel-request]"), temp = event.target.closest("[data-hotel-temp]");
-    if (reservation) { hasReservation = reservation.dataset.hotelReservation === "yes"; guestName = ""; nameFailures = 0; quizTokens = []; quizFeedback = ""; stage = "checkin-quiz"; renderFrontDesk(); }
+    if (reservation) { hasReservation = reservation.dataset.hotelReservation === "yes"; guestName = "";  quizTokens = []; quizFeedback = ""; stage = "checkin-quiz"; renderFrontDesk(); }
     else if (nightsButton) { nights = Number(nightsButton.dataset.hotelNights); stage = "room-type"; renderFrontDesk(); }
     else if (roomButton) { roomType = roomButton.dataset.hotelRoomType; smoking=false; stage = language()!=='Japanese'?'confirm':'smoking'; renderFrontDesk(); }
     else if (smokingButton) { smoking = smokingButton.dataset.hotelSmoking === "yes"; stage = "confirm"; renderFrontDesk(); }
