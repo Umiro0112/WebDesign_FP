@@ -1,4 +1,4 @@
-import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
+import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { mallProductById, mallStores, productsForMallStore } from "./mall-data.js?v=pause-18";
 import { initializeMallConcierge } from "./mall-concierge.js?v=night-69";

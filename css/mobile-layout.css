@@ -131,3 +131,61 @@
   #app .karaoke-song-list{max-height:65dvh;}
   #app .karaoke-song-detail{display:grid;}
 }
+/* Hold gestures belong to the circular controls; captions never receive touches. */
+.hold-caption,.hold-symbol{display:none;}
+[data-hold-control]{-webkit-touch-callout:none;user-select:none;}
+#app[data-input-mode="touch"] [data-hold-control]{cursor:pointer;}
+#app[data-input-mode="touch"] [data-touch-hold="true"]>:is(.tap-hint,.key-lead,.key-to,kbd,span){display:none!important;}
+#app[data-input-mode="touch"] [data-hold-control]>.hold-symbol{display:grid!important;grid-area:1/1;z-index:1;font-size:1.2rem;place-items:center;pointer-events:none;}
+#app[data-input-mode="touch"] [data-hold-control]>.hold-caption{display:block!important;position:absolute;top:calc(100% + .4rem);bottom:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:9rem;padding:.2rem .45rem;border-radius:.45rem;background:#fff9e9;color:#354438;font-size:.68rem;line-height:1.35;text-align:center;pointer-events:none;}
+#app[data-input-mode="touch"] [data-hold-enabled="false"]>.hold-caption{display:none!important;}
+#app[data-input-mode="touch"] :is([data-karaoke-mic-action],[data-cafe-seat-action][data-hold-proxy="true"]){display:none!important;}
+#app[data-input-mode="touch"] .cafe-table-meal{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:74%;height:74%;min-width:44px;min-height:44px;}
+#app[data-input-mode="touch"] .karaoke-mic{z-index:9;}
+@media (max-width:48rem), (max-width:64rem) and (max-height:34rem){
+ #app :is(.mall-planter,.mall-skylight){display:none;}
+ #app .mall-info-sign{bottom:auto;top:-2.7rem;left:0;width:100%;padding:.3rem;font-size:.8rem;line-height:1.25;letter-spacing:0;}
+ #app .mall-info-sign::before,#app .mall-info-sign::after{display:none;}
+ #app .mall-info-monitor{width:2.4rem;height:1.6rem;}
+ #app .mall-info-leaflets>i{width:.45rem;height:1.2rem;}
+ #app .restaurant-hud{display:flex;align-items:center;gap:.65rem;top:.5rem;left:.5rem;right:.5rem;bottom:auto;width:auto;padding:.4rem .65rem;}
+ #app .restaurant-hud h2{font-size:.95rem;flex-shrink:0;margin:0;}
+ #app .restaurant-hud .restaurant-status{font-size:.65rem;margin:0;line-height:1.4;}
+ #app .restaurant-hud.is-hidden{display:none;}
+ #app .restaurant-hud .restaurant-order-summary{display:none;}
+}
+@media (max-width:48rem) and (orientation:portrait){
+ #app .restaurant-counter{left:12%;width:62%;top:12%;height:auto;aspect-ratio:5;}
+ #app .restaurant-stool{top:calc(12% + 12.4vw + .6rem);width:2.2rem;height:2.2rem;transform:none;}
+ #app .stool-one{left:16%;}#app .stool-two{left:36%;}#app .stool-three{left:56%;}
+ #app .dining-table{width:24%;height:auto;aspect-ratio:1.7;}
+ #app .table-one,#app .table-three{left:10%;right:auto;}
+ #app .table-two,#app .table-four{left:46%;right:auto;}
+ #app .table-one,#app .table-two{top:45%;}#app .table-three,#app .table-four{top:68%;}
+ #app .restaurant-cashier{width:16%;bottom:6.5rem;right:4%;height:auto;aspect-ratio:1.6;}
+ #app .cashier-register{left:10%;right:auto;top:-1.8rem;width:80%;height:2rem;}
+ #app .table-three .table-action,#app .table-four .table-action{bottom:calc(100% + .4rem);}
+ #app .mall-store{left:16%;right:auto;width:48%;height:13%;min-height:4rem;max-height:7rem;aspect-ratio:auto;}
+ #app .mall-store-fashion{top:8%;}#app .mall-store-gifts{top:26%;}#app .mall-store-lifestyle{top:44%;}
+ #app .mall-store::before{inset:2.2rem .5rem .5rem;}
+ #app .mall-store>span{font-size:.85rem;}
+ #app .mall-info-desk{min-width:0;right:6%;bottom:19%;width:28%;height:auto;aspect-ratio:1.5;}
+ #app .mall-info-desk>[data-mall-staff]{top:-2.6rem;width:2.5rem;height:2.5rem;}
+ #app .mall-info-sign{top:-5rem;}
+}
+@media (orientation:landscape) and (max-height:34rem) and (max-width:64rem){
+ #app .restaurant-counter{top:18%;left:9%;width:51%;height:16%;}
+ #app .restaurant-stool{top:37%;width:2rem;height:2rem;transform:none;}
+ #app .stool-one{left:16%;}#app .stool-two{left:33%;}#app .stool-three{left:50%;}
+ #app .dining-table{width:6rem;height:2.65rem;}
+ #app .table-one,#app .table-three{left:18%;}#app .table-two,#app .table-four{left:45%;}
+ #app .table-one,#app .table-two{top:50%;}#app .table-three,#app .table-four{top:72%;}
+ #app .restaurant-cashier{right:6%;bottom:29%;width:7rem;height:3rem;}
+ #app .mall-store{top:10%;height:27%;width:24%;}
+ #app .mall-store-fashion{left:6%;}#app .mall-store-gifts{left:38%;}#app .mall-store-lifestyle{left:70%;right:auto;}
+ #app .mall-info-desk{left:40%;right:auto;top:62%;bottom:auto;width:20%;height:18%;min-width:0;}
+ #app .mall-info-desk>[data-mall-staff]{top:-2.5rem;width:2.4rem;height:2.4rem;}
+ #app .mall-info-sign{left:112%;top:0;width:80%;font-size:.7rem;}
+}
+
+#app[data-input-mode="touch"] :is(.cafe-table-meal,.food-action)>.hold-caption{top:auto!important;bottom:calc(100% + .35rem);}

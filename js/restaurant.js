@@ -1,10 +1,11 @@
-import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
+import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
+import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { menuCategories, restaurantMenu } from "./restaurant-menu.js?v=pause-18";
 import { playerState } from "./player-state.js?v=night-69";
 import {activeLanguage} from './locale-core.js?v=stay-36';
 import {localizedOrderAliases} from './locale-answers.js?v=stay-36';
-import {initializeRestaurantGuest} from './restaurant-guest.js?v=night-69';
+import {initializeRestaurantGuest} from './restaurant-guest.js?v=mobile-70';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
@@ -655,12 +656,7 @@ export function initializeRestaurant(app) {
     if (readinessButton) answerReadiness(readinessButton.dataset.orderReadiness);
     else if (paymentButton) finishPayment(paymentButton.dataset.paymentMethod);
   });
-  foodAction.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    beginEating();
-    foodAction.setPointerCapture?.(event.pointerId);
-  });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => foodAction.addEventListener(eventName, stopEating));
+  bindHoldCircle(app,foodAction,{canStart:()=>stage==='served'&&overlay.hidden,start:beginEating,stop:stopEating,icon:'🍴'});
 
   document.addEventListener("keydown", (event) => {
     if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return;

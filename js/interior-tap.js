@@ -25,6 +25,7 @@ export function initializeInteriorTap(app,{room,scene,getPosition,setPosition,ca
   }
   room.addEventListener('click',event=>{
     if(!usesTouchMovement()||!available())return;
+    if(event.target.closest('[data-hold-control]')){clear();return;}
     const button=event.target.closest('button');
     if(button?.querySelector('kbd')){clear();return;}
     ensurePosition();

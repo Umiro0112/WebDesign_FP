@@ -12,13 +12,14 @@ export function initializeInteractionUI(app) {
       kbd.insertAdjacentHTML('afterend','<span class="key-to">to</span>');
     }
     const parent=kbd.parentElement,hint=parent.querySelector(':scope > .tap-hint');
-    const hold=parent.matches('[data-food-action],[data-karaoke-mic-action]')||parent.matches('[data-cafe-seat-action]')&&/食べ|Essen|Comer|Manger|吃/.test(parent.textContent);
+    const hold=parent.matches('[data-food-action],[data-karaoke-mic-action]')||parent.dataset.holdProxy==='true';
+    if(hold)parent.dataset.touchHold='true';else delete parent.dataset.touchHold;
     const text=(labels[app.dataset.learningLanguage]||labels.Japanese)[hold?1:0];if(hint&&hint.textContent!==text)hint.textContent=text;
   }
   function scan(root=app){if(root.matches?.('kbd'))formatSpaceKey(root);root.querySelectorAll?.('kbd').forEach(formatSpaceKey);}
   function sync(){app.dataset.inputMode=media.matches?'touch':'keyboard';scan();}
   sync();media.addEventListener('change',sync);
-  new MutationObserver(records=>{for(const record of records){if(record.type==='attributes'){sync();continue;}record.addedNodes.forEach(node=>{if(node.nodeType===Node.ELEMENT_NODE)scan(node.parentElement||node);});}}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['data-learning-language']});
+  new MutationObserver(records=>{for(const record of records){if(record.type==='attributes'){sync();continue;}const target=record.target.nodeType===Node.ELEMENT_NODE?record.target:record.target.parentElement;scan(target?.closest?.('button')||target||app);}}).observe(app,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['data-learning-language']});
 }
 
 export function initializeInteriorDialogueTriggers(app, { onTalk }) {

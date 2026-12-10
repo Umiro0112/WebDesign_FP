@@ -1,4 +1,5 @@
-import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
+import {marketGuide} from './market-guide.js?v=mobile-70';
+import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { marketFixtures, productsForFixture, productById } from "./market-data.js?v=pause-18";
 import { marketShelf, marketPackage } from "./market-shelf.js?v=market-13";
@@ -280,7 +281,8 @@ export function initializeMarket(app, { inventory, getLanguage }) {
   function returnStaff() { staff.style.removeProperty("left"); staff.style.removeProperty("right"); staff.style.removeProperty("top"); }
   function openConsultation() {
     overlayMode = "consultation"; overlay.hidden = false; pressedDirections.clear();
-    modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue">${lineMarkup({ Japanese: "いらっしゃいませ。何かお探しですか？", en: "" })}<div class="concierge-choices">${marketFixtures.map((fixture) => `<button class="secondary-button" type="button" data-market-guide="${fixture.id}">${fixture.request}</button>`).join("")}<button class="text-button" type="button" data-market-browse>自分で見てみたいです。</button></div></section>`;
+    const copy=marketGuide(app.dataset.learningLanguage);
+    modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue" data-locale-ignore><h2 class="dialogue-primary">${copy.hello}</h2><div class="concierge-choices">${marketFixtures.map((fixture,index) => `<button class="secondary-button" type="button" data-market-guide="${fixture.id}">${copy.requests[index]}</button>`).join("")}<button class="text-button" type="button" data-market-browse>${copy.browse}</button></div></section>`;
   }
   function guideToFixture(id) {
     if (guiding) return;
@@ -292,7 +294,7 @@ export function initializeMarket(app, { inventory, getLanguage }) {
       if (token !== visitToken || !isActive()) { guiding = false; return; }
       const fraction = Math.min(1, (now - began) / 3000), segment = Math.min(2, Math.floor(fraction * 3)), t = fraction * 3 - segment;
       position = { x: points[segment].x + (points[segment + 1].x - points[segment].x) * t, y: points[segment].y + (points[segment + 1].y - points[segment].y) * t }; renderPlayer(); staff.style.left = `${Math.max(20, position.x - 60)}px`; staff.style.right = "auto"; staff.style.top = `${position.y - 30}px`;
-      if (fraction < 1) requestAnimationFrame(tick); else { guiding = false; updateNearby(); overlayMode = "guide"; overlay.hidden = false; modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue">${lineMarkup({ Japanese: `「${marketFixtures.find((item) => item.id === id).label}」はこちらです。ごゆっくりご覧ください。`, en: "" })}<button class="primary-button" type="button" data-market-browse>ありがとうございます。</button></section>`; }
+      if (fraction < 1) requestAnimationFrame(tick); else { guiding = false; updateNearby(); overlayMode = "guide"; overlay.hidden = false; modalContent.innerHTML = `<section class="venue-dialogue concierge-dialogue" data-locale-ignore><h2 class="dialogue-primary">${marketGuide(app.dataset.learningLanguage,id).arrival}</h2><button class="primary-button" type="button" data-market-browse>${marketGuide(app.dataset.learningLanguage).thanks}</button></section>`; }
     }
     requestAnimationFrame(tick);
   }

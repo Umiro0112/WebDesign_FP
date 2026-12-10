@@ -1,4 +1,5 @@
-import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
+import {bindHoldCircle,setHoldIcon} from './hold-circle.js?v=mobile-70';
+import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
 import { initializeBookstore } from "./bookstore.js?v=night-69";
@@ -264,7 +265,7 @@ export function initializeVenue(app, { inventory }) {
     player.classList.add("cafe-is-seated"); renderPlayer(); updateNearby();
     const action = seat.querySelector("button"); action.hidden = false;
     action.querySelector(":scope > span:last-child").textContent = cafeCarried ? "長押しで食事" : "立つ";
-    const meal = seat.querySelector(".cafe-table-meal"); meal.hidden = !cafeCarried; meal.textContent = cafeCarried?.icon || "";
+    const meal = seat.querySelector(".cafe-table-meal"); meal.hidden = !cafeCarried;setHoldIcon(meal,cafeCarried?.icon||"");meal.dataset.holdEnabled=String(Boolean(cafeCarried));action.dataset.holdProxy=String(Boolean(cafeCarried));
   }
   function standFromCafeSeat() {
     if (!cafeSeat) return;
@@ -279,7 +280,7 @@ export function initializeVenue(app, { inventory }) {
     if (venueId === "cafe" && isActive() && cafeSeat && cafeCarried && cafeEating && overlay.hidden && !inventory.isOpen()) {
       cafeEat = Math.min(1, cafeEat + delta / 3);
       cafeSeat.querySelector(".cafe-table-meal").style.setProperty("--cafe-eat", `${cafeEat * 100}%`);
-      if (cafeEat >= 1) { playerState.consume(cafeCarried); cafeCarried = null; cafeEating = false; cafeSeat.querySelector(".cafe-table-meal").textContent = "✓"; cafeSeat.querySelector("button").querySelector(":scope > span:last-child").textContent = "立つ"; showToast("ごちそうさまでした。"); }
+      if (cafeEat >= 1) { playerState.consume(cafeCarried); cafeCarried = null; cafeEating = false; setHoldIcon(cafeSeat.querySelector(".cafe-table-meal"),"✓");cafeSeat.querySelector(".cafe-table-meal").dataset.holdEnabled="false";cafeSeat.querySelector("button").dataset.holdProxy="false"; cafeSeat.querySelector("button").querySelector(":scope > span:last-child").textContent = "立つ"; showToast("ごちそうさまでした。"); }
     }
     requestAnimationFrame(cafeEatingLoop);
   }
@@ -287,8 +288,7 @@ export function initializeVenue(app, { inventory }) {
   cafeSeats.forEach((seat) => {
     const action = seat.querySelector("button");
     action.addEventListener("click", () => { if (cafeSeat && !cafeCarried) standFromCafeSeat(); else if (!cafeSeat) sitAtCafe(seat); });
-    action.addEventListener("pointerdown", (event) => { if (cafeSeat === seat && cafeCarried) { event.preventDefault(); cafeEating = true; action.setPointerCapture?.(event.pointerId); } });
-    ["pointerup", "pointercancel", "lostpointercapture"].forEach((name) => action.addEventListener(name, () => { cafeEating = false; }));
+    bindHoldCircle(app,seat.querySelector('.cafe-table-meal'),{canStart:()=>cafeSeat===seat&&cafeCarried&&overlay.hidden&&!inventory.isOpen(),start:()=>{pressedDirections.clear();cafeEating=true;},stop:()=>{cafeEating=false;}});
   });
 
   zones.forEach((zone) => zone.addEventListener("click", () => { if (nearestZone === zone && canMove()) openZone(Number(zone.dataset.venueZone)); }));

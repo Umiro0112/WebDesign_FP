@@ -1,4 +1,5 @@
-import {initializeInteriorTap} from './interior-tap.js?v=touch-67';
+import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
+import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 import { karaokeReceptionQuiz } from "./karaoke-reception.js?v=tasks-64";
@@ -73,7 +74,7 @@ export function initializeKaraoke(app, { inventory }) {
     nearRoomExit = mode === "private" && distanceTo(roomExit) < 90;
     roomExitAction.hidden = !nearRoomExit;
     if (nearRoomExit) { roomExitAction.style.left = `${position.x}px`; roomExitAction.style.top = `${position.y - 30}px`; }
-    deskAction.hidden = !nearDesk; doorAction.hidden = !(nearDoor && checkedIn); tabletAction.hidden = !nearTablet; micAction.hidden = !(nearMic && currentSong);
+    deskAction.hidden = !nearDesk; doorAction.hidden = !(nearDoor && checkedIn); tabletAction.hidden = !nearTablet; micAction.hidden = !(nearMic && currentSong);mic.dataset.holdEnabled=String(Boolean(nearMic&&currentSong));
   }
   function total() { return gamePrice(party * (duration / 30 * 500 + (plan === "drink" ? 800 : 500)), "karaoke"); }
 
@@ -155,8 +156,7 @@ export function initializeKaraoke(app, { inventory }) {
     else if (event.target.closest("[data-karaoke-finish]")) { overlay.hidden = true; holdState.hidden = true; tvTitle.textContent = "おつかれさまでした"; tvSubtitle.textContent = "右側の扉から受付へお戻りください。"; }
   });
   deskAction.addEventListener("click", openDesk); doorAction.addEventListener("click", enterPrivateRoom); tablet.addEventListener("click", openCatalog); app.querySelector("[data-karaoke-close]").addEventListener("click", closeOverlay); roomExitAction.addEventListener("click", () => nearRoomExit && returnToReception());
-  micAction.addEventListener("pointerdown", (event) => { if (!nearMic || !currentSong || !canMove()) return; event.preventDefault(); pressed.clear(); singing = true; micAction.setPointerCapture?.(event.pointerId); });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) => micAction.addEventListener(type, () => { singing = false; }));
+  bindHoldCircle(app,mic,{canStart:()=>nearMic&&currentSong&&canMove(),start:()=>{pressed.clear();singing=true;},stop:()=>{singing=false;}});
   overlay.addEventListener("click", (event) => { if (event.target === overlay) closeOverlay(); });
   document.addEventListener("keydown", (event) => {
     if (!isActive() || app.dataset.inventoryOpen || event.target.matches("input, textarea, select")) return;

@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Night transition review</title><style>.light-review{position:fixed;left:4px;bottom:105px;z-index:500;display:flex;flex-wrap:wrap;gap:3px;max-width:90vw;padding:5px;background:#fff;border:1px solid #354d38}.light-review button{font:12px sans-serif;padding:6px}</style></head><body><script type="module">
 import {playerState,DAY_SECONDS,springCities} from '../js/player-state.js?v=night-69';
 const source=new DOMParser().parseFromString(await(await fetch('../index.html',{cache:'no-store'})).text(),'text/html');for(const link of source.querySelectorAll('link[rel="stylesheet"]')){link.href=new URL(link.getAttribute('href'),new URL('../',location.href));document.head.append(link);}
-const app=source.querySelector('#app');document.body.append(app);await import('../js/main.js?v=night-69');
+const app=source.querySelector('#app');document.body.append(app);await import('../js/main.js?v=mobile-70');
 const controls=document.createElement('nav');controls.className='light-review';controls.dataset.localeIgnore='';controls.setAttribute('aria-label','Lighting test controls');
 function phase(name){const lang=app.dataset.learningLanguage||'Chinese';playerState.restartJourney(lang);playerState.change(20,25);if(name!=='day')playerState.tick((springCities[lang].sunset-8+(name==='night'?2:0))/24*DAY_SECONDS);}
 for(const name of ['day','dusk','night']){const b=document.createElement('button');b.textContent='Test '+name;b.onclick=()=>phase(name);controls.append(b);}
