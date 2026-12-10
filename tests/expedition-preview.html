@@ -2,7 +2,7 @@
 <main id="app" data-learning-language="Chinese"><section data-screen="game" class="screen game-screen is-active"><header class="game-header"><b>21-day clock test</b><div class="game-header-actions"></div></header><section style="padding:2rem;display:grid;align-content:start;gap:1rem"><p>Isolated test server only. These controls simulate elapsed time using the production clock engine.</p><select id="language"><option value="Chinese">中文</option><option value="Japanese">日本語</option><option value="Spanish">Español</option><option value="French">Français</option><option value="German">Deutsch</option></select><button id="start">New test journey</button><button id="night">Advance to night with supplies</button><button id="fail-food">Run out of food</button><button id="fail-mood">Run out of mood</button><button id="win">Complete 21 days with two meals per day</button><button id="advance">Advance one day</button><output id="result"></output></section></section></main>
 <script type="module">
 import {playerState,initializePlayerHUD,DAY_SECONDS,springCities} from '../js/player-state.js?v=night-69';
-import {initializeExpeditionUI} from '../js/expedition-ui.js?v=night-69';
+import {initializeExpeditionUI} from '../js/expedition-ui.js?v=trip-72';
 const app=document.querySelector('#app'),result=document.querySelector('#result');
 if(playerState.snapshot().journey.status!=='ready'){app.dataset.learningLanguage=playerState.snapshot().journey.language;document.querySelector('#language').value=app.dataset.learningLanguage;}
 initializePlayerHUD(app);

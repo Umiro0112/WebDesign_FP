@@ -16,7 +16,7 @@ export function initializeExpeditionUI(app,{onExit,onRestart,onContinue}) {
   app.querySelector('.game-header-actions').before(tasksEl);
   let lastTasks='';
   const group=document.createElement('div');group.className='journey-controls';
-  group.innerHTML='<div class="expedition-clock" role="img"><span class="clock-dial" aria-hidden="true"><i></i><b>☀</b></span><span class="clock-copy"><strong data-journey-day></strong><span data-journey-phase></span></span></div><button type="button" class="journey-pause-button" data-journey-pause><span aria-hidden="true">Ⅱ</span></button>';
+  group.innerHTML='<div class="expedition-clock" role="img"><span class="clock-dial" aria-hidden="true"><i></i></span><span class="clock-copy"><strong data-journey-day></strong><span data-journey-phase></span></span></div><button type="button" class="journey-pause-button" data-journey-pause><span aria-hidden="true">Ⅱ</span></button>';
   app.querySelector('.game-header-actions').prepend(group);
   const clockEl=group.querySelector('.expedition-clock'),pauseButton=group.querySelector('[data-journey-pause]');
   const dialog=document.createElement('dialog');dialog.className='expedition-dialog';dialog.dataset.journeyDialog='';app.append(dialog);
@@ -73,7 +73,6 @@ export function initializeExpeditionUI(app,{onExit,onRestart,onContinue}) {
     clockEl.querySelector('[data-journey-phase]').textContent=label;
     clockEl.querySelector('.clock-dial').style.background=`conic-gradient(#414c70 0deg ${sunrise*15}deg,#edcf78 ${sunrise*15}deg ${(sunset-.75)*15}deg,#d69364 ${(sunset-.75)*15}deg ${(sunset+.75)*15}deg,#414c70 ${(sunset+.75)*15}deg 360deg)`;
     clockEl.querySelector('.clock-dial i').style.transform=`rotate(${hour*15}deg)`;
-    clockEl.querySelector('.clock-dial b').textContent=phase==='night'?'☾':phase==='dusk'?'◒':'☀';
     app.dataset.dayPhase=phase;const phaseColor=phaseColors[phase]||phaseColors.day;phaseVeil.style.backgroundColor=phaseColor;app.style.setProperty('--day-phase-color',phaseColor);app.style.setProperty('--night-shade','0');
     const paused=Boolean(state.journey.active&&state.journey.paused);
     setScenePaused(paused);app.dataset.gamePaused=String(paused);cover.hidden=!paused;

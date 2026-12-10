@@ -1,3 +1,4 @@
+import {createTripLoading} from './trip-loading.js?v=trip-72';
 import { initializeGame } from "./game.js?v=mobile-66";
 import { initializeDialoguePractice } from "./dialogue-practice.js?v=night-69";
 import { initializeInventory } from "./inventory.js?v=night-69";
@@ -12,7 +13,7 @@ import { initializeRestaurant } from "./restaurant.js?v=order-71";
 import { initializeStation } from "./station.js?v=mobile-70";
 import { initializeVenue } from "./venue.js?v=mobile-70";
 import { initializePlayerHUD, playerState } from "./player-state.js?v=night-69";
-import { initializeExpeditionUI } from "./expedition-ui.js?v=night-69";
+import { initializeExpeditionUI } from "./expedition-ui.js?v=trip-72";
 import { initializePasserby } from "./passerby.js?v=night-69";
 
 const screenNames = ["welcome", "language", "game"];
@@ -61,11 +62,13 @@ const encounters = {
 };
 
 export function initializeUI(app) {
+  const tripLoading=createTripLoading(app);
+  function exitToWelcome(){playerState.restartJourney(selectedLanguage);playerState.stopJourney();showScreen("welcome");window.location.reload();}
   let selectedLanguage = playerState.snapshot().journey.language || "Japanese";
   app.dataset.learningLanguage = selectedLanguage;
   initializePlayerHUD(app);
   const journeyUI = initializeExpeditionUI(app, {
-    onExit: () => { playerState.stopJourney(); showScreen("welcome"); },
+    onExit: exitToWelcome,
     onRestart: () => { playerState.restartJourney(selectedLanguage); window.location.reload(); },
     onContinue: () => { showScreen("game"); },
   });
@@ -285,16 +288,16 @@ export function initializeUI(app) {
     const panelButton = event.target.closest("[data-panel-target]");
     const actionButton = event.target.closest("[data-action]");
 
+    if(tripLoading.busy)return;
     if (languageButton) {
       selectedLanguage = languageButton.dataset.language;
       app.dataset.learningLanguage = selectedLanguage;
-      if (!playerState.startJourney(selectedLanguage)) { playerState.restartJourney(selectedLanguage); window.location.reload(); return; }
+      playerState.restartJourney(selectedLanguage);
+      playerState.setPaused(true);
       app.querySelectorAll("[data-selected-language]").forEach((label) => {
         label.textContent = { Japanese: "日本語", Spanish: "Español", French: "Français", German: "Deutsch", Chinese: "中文" }[selectedLanguage] || selectedLanguage;
       });
-      showScene("map");
-      showScreen("game");
-      game.reset();
+      tripLoading.start(()=>{showScene("map");showScreen("game");game.reset();playerState.setPaused(false);});
       return;
     }
 
@@ -313,7 +316,7 @@ export function initializeUI(app) {
 
     const actions = {
       "choose-language": () => showScreen("language"),
-      "go-home": () => { playerState.stopJourney(); journeyUI.close(); showScreen("welcome"); },
+      "go-home": exitToWelcome,
       "close-panel": closePanel,
       "game-interact": game.interact,
     };
