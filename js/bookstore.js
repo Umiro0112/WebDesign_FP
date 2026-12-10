@@ -1,6 +1,6 @@
-import {bookEnglishTitle,bookEnglishDescription} from './book-glosses.js?v=traveler-80';
-export {bookEnglishDescription} from './book-glosses.js?v=traveler-80';
-import {activeLanguage} from './locale-core.js?v=traveler-80';
+import {bookEnglishTitle,bookEnglishDescription} from './book-glosses.js?v=scale-83';
+export {bookEnglishDescription} from './book-glosses.js?v=scale-83';
+import {activeLanguage} from './locale-core.js?v=scale-83';
 import { sceneTimeout as setTimeout } from "./scene-time.js?v=pause-18";
 import { venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
 import { playerState } from "./player-state.js?v=comfort-76";

@@ -1,7 +1,7 @@
 /* The visible traveler extends above the original, unchanged collision footprint. */
 .player-avatar-library{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
 #app .player-avatar{position:relative;display:block;border:0!important;border-radius:0;background:none!important;overflow:visible;box-shadow:none;}
-.player-avatar-art{position:absolute;left:50%;bottom:-4px;width:46px;height:60px;max-width:none;overflow:visible;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 1px 1px #27362c35);}
+.player-avatar-art{position:absolute;left:50%;bottom:-4px;width:calc(var(--traveler-height,108px) * .8);height:var(--traveler-height,108px);max-width:none;overflow:visible;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 1px 1px #27362c35);}
 .avatar-face,.avatar-fringe{opacity:var(--avatar-face-opacity,1);}
 .avatar-back-hair,.avatar-backpack{opacity:var(--avatar-back-opacity,0);}
 .avatar-leg-left{transform-origin:27px 60px;animation:var(--avatar-left-gait,none);animation-play-state:var(--avatar-play-state,running);}
@@ -17,3 +17,14 @@
 @keyframes traveler-step{from{transform:rotate(-12deg);}to{transform:rotate(12deg);}}
 @keyframes traveler-bob{from{transform:translateY(0);}to{transform:translateY(-1.5px);}}
 @media(prefers-reduced-motion:reduce){.player-avatar-art{--avatar-left-gait:none;--avatar-right-gait:none;--avatar-bob:none;}}
+
+/* Street sprites share the world scale; interior figures read against full-size furniture. */
+.player>.player-avatar{--traveler-height:84px;}
+#app .restaurant-player.is-seated{transform:translate(-50%,-50%);}
+@media(max-width:600px){.player-avatar{--traveler-height:88px;}.player>.player-avatar{--traveler-height:76px;}}
+@media(orientation:landscape) and (max-height:500px){.player-avatar{--traveler-height:80px;}.player>.player-avatar{--traveler-height:72px;}}
+
+/* Keep the menu on the tabletop instead of covering the seated traveler. */
+.dining-table.has-seated-player>.table-action{top:.65rem;bottom:auto;}
+.restaurant-stool.has-seated-player>.table-action{bottom:calc(100% + .8rem);}
+@media(max-width:600px),(orientation:landscape) and (max-height:500px){.dining-table.has-seated-player>.table-action{top:-2.45rem;}}

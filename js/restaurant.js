@@ -2,11 +2,11 @@ import {nearestFreePosition} from './safe-position.js?v=unstuck-74';
 import {bindHoldCircle} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import {restaurantFor,regionalDishArt} from "./restaurant-regions.js?v=traveler-80";
+import {restaurantFor,regionalDishArt} from "./restaurant-regions.js?v=scale-83";
 import { playerState, stateLabels } from "./player-state.js?v=comfort-76";
-import {activeLanguage} from './locale-core.js?v=traveler-80';
-import {localizedOrderAliases} from './locale-answers.js?v=traveler-80';
-import {initializeRestaurantGuest} from './restaurant-guest.js?v=traveler-80';
+import {activeLanguage} from './locale-core.js?v=scale-83';
+import {localizedOrderAliases} from './locale-answers.js?v=scale-83';
+import {initializeRestaurantGuest} from './restaurant-guest.js?v=scale-83';
 
 const ORDER_DELAY = 10_000;
 const DELIVERY_DELAY = 15_000;
@@ -442,6 +442,7 @@ export function initializeRestaurant(app) {
   function seatAt(table) {
     if (stage !== "exploring" || !table) return;
     selectedTable = table;
+    table.classList.add("has-seated-player");
     stage = "seated";
     position = {
       x: table.offsetLeft + table.offsetWidth / 2,
@@ -547,6 +548,7 @@ export function initializeRestaurant(app) {
     mealDisplay.classList.add("is-eaten");
     foodAction.hidden = true;
     player.classList.remove("is-seated");
+    selectedTable.classList.remove("has-seated-player");
     position = {
       x: selectedTable.offsetLeft + selectedTable.offsetWidth / 2,
       y: Math.min(room.clientHeight-45,selectedTable.offsetTop+selectedTable.offsetHeight+42),

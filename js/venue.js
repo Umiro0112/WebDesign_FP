@@ -2,9 +2,9 @@ import {bindHoldCircle,setHoldIcon} from './hold-circle.js?v=mobile-70';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
 import { venueConfigs, venueProductById, productsForVenueZone } from "./venue-data.js?v=pause-18";
-import { initializeBookstore } from "./bookstore.js?v=traveler-80";
+import { initializeBookstore } from "./bookstore.js?v=scale-83";
 import { playerState } from "./player-state.js?v=comfort-76";
-import {activeLanguage} from './locale-core.js?v=traveler-80';
+import {activeLanguage} from './locale-core.js?v=scale-83';
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 

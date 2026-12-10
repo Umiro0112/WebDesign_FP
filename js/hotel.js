@@ -4,8 +4,8 @@ import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
 import { playerState } from "./player-state.js?v=comfort-76";
 import { gamePrice } from "./game-prices.js?v=pause-18";
 import {sleepCopy,sleepOpacity,SLEEP_DURATION} from './hotel-sleep.js?v=sleep-22';
-import {normalizeReply} from './locale-core.js?v=traveler-80';
-import {checkInSentence} from './locale-answers.js?v=traveler-80';
+import {normalizeReply} from './locale-core.js?v=scale-83';
+import {checkInSentence} from './locale-answers.js?v=scale-83';
 import {travelText,travelDocumentArt} from './travel-items.js?v=stay-36';
 
 const MOVE_SPEED = 188;

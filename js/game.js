@@ -1,6 +1,6 @@
 import {findWalkPath} from './walk-path.js?v=mobile-66';
 import { sceneTime as performance, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import {initializeStreetLife} from './street-life.js?v=world-63';
+import {initializeStreetLife} from './street-life.js?v=scale-83';
 import {WORLD} from './world-layout.js?v=world-63';
 import {blocksMapSpace,isTypingControl,encounterDistance,pickEncounter} from './map-interaction.js?v=entry-60';
 const MOVE_KEYS = {

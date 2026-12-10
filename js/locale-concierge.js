@@ -1,4 +1,4 @@
-import {activeLanguage,L,normalizeReply} from './locale-core.js?v=traveler-80';
+import {activeLanguage,L,normalizeReply} from './locale-core.js?v=scale-83';
 import {playerState} from './player-state.js?v=comfort-76';
 // Authored service conversations: directions match the single-floor game map.
 const rows=String.raw`

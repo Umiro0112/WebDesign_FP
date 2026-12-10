@@ -1,14 +1,17 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {createTrafficSimulation,trafficSignals,trafficRoutes,createPedestrian,pedestrianRoutes} from '../js/street-traffic.js';
+import {createTrafficSimulation,trafficSignals,trafficRoutes,createPedestrian,pedestrianRoutes,VEHICLE_SIZE} from '../js/street-traffic.js';
 for(let t=0;t<104;t+=.1){const s=trafficSignals(t);assert.ok(!(s.horizontal==='green'&&s.vertical==='green'));}
 const traffic=createTrafficSimulation();traffic.step(12);
-let first=traffic.snapshot().cars[0];assert.equal(first.route,'west');assert.equal(first.waiting,'signal');assert.equal(first.x,3400);assert.equal(first.speed,0);assert.equal(traffic.snapshot().signals.horizontal,'red');
-traffic.step(.5);assert.equal(traffic.snapshot().cars[0].x,3400);
-traffic.step(2);assert.ok(traffic.snapshot().cars[0].x<3400);assert.equal(traffic.snapshot().signals.horizontal,'green');
+let first=traffic.snapshot().cars[0];assert.equal(first.route,'west');assert.equal(first.waiting,'signal');assert.equal(first.x,3430);assert.equal(first.speed,0);assert.equal(traffic.snapshot().signals.horizontal,'red');
+traffic.step(.5);assert.equal(traffic.snapshot().cars[0].x,3430);
+traffic.step(2);assert.ok(traffic.snapshot().cars[0].x<3430);assert.equal(traffic.snapshot().signals.horizontal,'green');
+// The enlarged westbound car stops before the far-side crossing (x=3357).
+assert.ok(first.x-VEHICLE_SIZE.length/2>=3357+16);
+assert.ok(VEHICLE_SIZE.width<60,'car fits a single lane');
 const hold=createTrafficSimulation(),person={x:3500,y:1480};hold.step(11,[person]);
 const held=hold.snapshot().cars.find(c=>c.route==='west');
-assert.equal(held.waiting,'pedestrian');assert.ok(held.x-person.x>=59.99);assert.equal(held.speed,0);
+assert.equal(held.waiting,'pedestrian');assert.ok(held.x-person.x>=VEHICLE_SIZE.length/2+23.99);assert.equal(held.speed,0);
 hold.step(4);assert.ok(hold.snapshot().cars.find(c=>c.id===held.id).x<held.x);
 const simulation=createTrafficSimulation();let spawns=new Set();
 for(let t=0;t<400;t+=.1){

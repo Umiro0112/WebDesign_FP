@@ -1,8 +1,8 @@
-import {marketGuide} from './market-guide.js?v=traveler-80';
+import {marketGuide} from './market-guide.js?v=scale-83';
 import {initializeInteriorTap} from './interior-tap.js?v=mobile-70';
 import { sceneTime as performance, sceneTimeout as setTimeout, clearSceneTimeout as clearTimeout, sceneFrame as requestAnimationFrame } from "./scene-time.js?v=pause-18";
-import {marketFor,marketProductById} from './market-regions.js?v=traveler-80';
-import { marketShelf, marketPackage } from "./market-shelf.js?v=traveler-80";
+import {marketFor,marketProductById} from './market-regions.js?v=scale-83';
+import { marketShelf, marketPackage } from "./market-shelf.js?v=scale-83";
 import { playerState } from "./player-state.js?v=comfort-76";
 
 import { interiorSpawn } from "./interior-spawn.js?v=side-doors-8";
